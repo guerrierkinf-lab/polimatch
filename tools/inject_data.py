@@ -1,4 +1,5 @@
-"""Injecte data/dataset.json (const DATA=) et data/communes.json (const CC=) dans index.html.
+"""Injecte data/dataset.json (const DATA=), data/communes.json (const CC=) et
+data/postaux.json (const CP=) dans index.html.
 
 Usage : python3 tools/inject_data.py [dossier_data]
 """
@@ -12,5 +13,6 @@ def put(s,name,path):
     return pat.sub(lambda m:'const '+name+'='+js+';\n',s,count=1)
 s=put(s,'DATA',f'{D}/dataset.json')
 s=put(s,'CC',f'{D}/communes.json')
+s=put(s,'CP',f'{D}/postaux.json')
 open('index.html','w',encoding='utf-8').write(s)
 print('index.html mis à jour')
