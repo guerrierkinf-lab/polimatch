@@ -17,11 +17,13 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 
 - `const DATA={V,D,P,N}` : `V` scrutins (totaux et voix par groupe), `D` députés `[id, nom, groupe, département, circonscription, votes]` (votes : une lettre par scrutin, `+` pour, `-` contre, `0` abstention, `.` absent), `P` présidents de groupe, `N` effectifs.
 - `const CC={...}` : communes par département et circonscription.
+- `const CP={...}` : codes postaux, dans le même ordre que `CC` (format décrit dans `tools/build_postaux.py`).
 - `Q` : fiche de chaque scrutin (`th` thème, `q` question, `c` contexte court, `m` mesures, `a` arguments, `n` note, `src` sources). Les clés sont les numéros de scrutin.
 - `GM`, `GORD` : couleurs et ordre des groupes. `TH` : thèmes.
 - Écrans : accueil (`ob`), quiz (`qz`), matchs (`ms`), détail d'un groupe (`gd`), résultats (`res`), élections (`el`).
 - `EL` : page élections (dates, candidats, propositions par thème avec source). Mise à jour à la main ; changer `EL.maj` à chaque relecture. Remplacer les candidats déclarés par la liste officielle du Conseil constitutionnel, attendue le 9 mars 2027.
-- Mode nuit : variables CSS sous `:root[data-theme=dark]`, choix gardé dans `localStorage` (`pm-theme`), réglage du téléphone par défaut. Ne pas écrire de couleur en dur.
+- Partie en cours : réponses gardées dans `localStorage` (`pm-partie`), sur l'appareil seulement. « Recommencer » les efface ; elles sont ignorées si la liste des scrutins change.
+- Mode nuit : variables CSS sous `:root[data-theme=dark]`, choix gardé dans `localStorage` (`pm-theme`), réglage du téléphone par défaut. Ne pas écrire de couleur en dur ; pour un texte à la couleur d'un groupe, utiliser `var(--t-XXX)` (contraste d'au moins 4,5 en mode jour).
 
 ## Règles de calcul
 
@@ -39,13 +41,14 @@ sh tools/download_data.sh              # télécharge dans ./data
 python3 tools/build_dataset.py data    # data/dataset.json (vérifie que les totaux de groupes égalent les totaux officiels)
 pip install openpyxl
 python3 tools/build_communes.py data   # data/communes.json
-python3 tools/inject_data.py data      # réécrit les lignes DATA et CC de index.html
+python3 tools/build_postaux.py data    # ajoute les communes fusionnées ou renommées, puis data/postaux.json
+python3 tools/inject_data.py data      # réécrit les lignes DATA, CC et CP de index.html
 ```
 
 ## Ajouter ou changer une question
 
 1. Choisir un scrutin sur https://www.assemblee-nationale.fr (scrutin public sur un texte entier ou un article, pas une motion de censure) et ajouter son numéro à `SEL` dans `tools/build_dataset.py`.
-2. Relancer les 4 commandes ci-dessus.
+2. Relancer les commandes ci-dessus.
 3. Ajouter sa fiche dans `Q` de `index.html` (lire le dossier législatif avant d'écrire la question et le contexte ; la question doit être précise et neutre).
 4. Choisir des votes qui divisent : sur beaucoup de textes, centre et droite votent pareil.
 
@@ -59,7 +62,7 @@ python3 -m http.server 8000   # puis http://localhost:8000
 
 - Un oui à tout rapproche du bloc majoritaire, car la plupart des textes retenus ont été adoptés.
 - Pour certains textes (Corse, rétention, réponses immédiates), le contexte vient du texte déposé ou de la version finale ; la version votée peut différer.
-- La table des circonscriptions date de 2017 ; une commune fusionnée depuis peut manquer (le site propose alors le choix manuel).
+- La table des circonscriptions date de 2017 ; les communes fusionnées ou renommées depuis sont ajoutées à partir du Code officiel géographique, sauf une trentaine de cas douteux (le site propose alors le choix manuel).
 - Photos des députés : servies par l'Assemblée, avec repli sur les initiales.
 
-Données : Assemblée nationale (data.assemblee-nationale.fr), ministère de l'Intérieur (data.gouv.fr). Outil de découverte, pas un sondage ni une consigne de vote.
+Données : Assemblée nationale (data.assemblee-nationale.fr), ministère de l'Intérieur (data.gouv.fr), INSEE et La Poste (codes postaux, via `@etalab/decoupage-administratif`, Licence Ouverte). Outil de découverte, pas un sondage ni une consigne de vote.
