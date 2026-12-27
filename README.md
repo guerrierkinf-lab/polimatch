@@ -1,6 +1,6 @@
 # PoliMatch
 
-Quiz politique façon appli de rencontre : on swipe oui ou non sur 23 vrais votes de l'Assemblée nationale (17e législature), puis on découvre l'accord avec chaque groupe et chaque député, et avec le député de sa circonscription.
+Quiz politique façon appli de rencontre : on swipe oui ou non sur 25 vrais votes de l'Assemblée nationale (17e législature), puis on découvre l'accord avec chaque groupe et chaque député, et avec le député de sa circonscription.
 
 Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `main`, dossier racine). Chaque push sur `main` met le site à jour en 1 à 2 minutes.
 
@@ -19,7 +19,9 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 - `const CC={...}` : communes par département et circonscription.
 - `Q` : fiche de chaque scrutin (`th` thème, `q` question, `c` contexte court, `m` mesures, `a` arguments, `n` note, `src` sources). Les clés sont les numéros de scrutin.
 - `GM`, `GORD` : couleurs et ordre des groupes. `TH` : thèmes.
-- Écrans : accueil (`ob`), quiz (`qz`), matchs (`ms`), détail d'un groupe (`gd`), résultats (`res`).
+- Écrans : accueil (`ob`), quiz (`qz`), matchs (`ms`), détail d'un groupe (`gd`), résultats (`res`), élections (`el`).
+- `EL` : page élections (dates, candidats, propositions par thème avec source). Mise à jour à la main ; changer `EL.maj` à chaque relecture. Remplacer les candidats déclarés par la liste officielle du Conseil constitutionnel, attendue le 9 mars 2027.
+- Mode nuit : variables CSS sous `:root[data-theme=dark]`, choix gardé dans `localStorage` (`pm-theme`), réglage du téléphone par défaut. Ne pas écrire de couleur en dur.
 
 ## Règles de calcul
 

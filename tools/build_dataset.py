@@ -7,7 +7,7 @@ ajouter la fiche correspondante dans l'objet Q de index.html.
 """
 import json,glob,collections,re,sys,os
 DATA_DIR=sys.argv[1] if len(sys.argv)>1 else 'data'
-SEL=[8280,1308,1624,1194,2653,2458,2957,2958,4758,6023,6736,7454,7987,7980,8279,8431,10102,1303,3054,2880,3260,8611,8610]
+SEL=[8280,1308,1624,1194,2653,2458,2957,2958,4758,6023,6736,7454,7987,7980,8279,8431,10102,1303,3054,2880,3260,8611,8610,9202,3182]
 G={'PO845407':'EPR','PO845413':'LFI','PO845401':'RN','PO845485':'LIOT','PO845439':'ECOS','PO845419':'SOC','PO845470':'HOR','PO845454':'DEM','PO845425':'DR','PO872880':'UDR','PO847173':'UDR','PO840056':'NI','PO845514':'GDR'}
 dep={};pres={}
 for f in glob.glob(f'{DATA_DIR}/amo/json/acteur/*.json'):

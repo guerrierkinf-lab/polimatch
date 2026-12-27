@@ -1,7 +1,7 @@
 {
   "name": "PoliMatch",
   "short_name": "PoliMatch",
-  "description": "Qui vote comme toi à l'Assemblée nationale ? 23 vrais votes, un swipe à la fois.",
+  "description": "Qui vote comme toi à l'Assemblée nationale ? 25 vrais votes, un swipe à la fois.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
