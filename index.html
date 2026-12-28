@@ -338,6 +338,13 @@ input,select,textarea{font-size:16px!important}
 .rpanel{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .bnxt{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 16px 4px var(--card),0 6px 20px rgba(253,38,122,.3)}
 
+/* ===== RENCARD ===== */
+body.rdon .stk{height:clamp(260px,calc(var(--H,100vh) - 262px),470px)}
+.rdt{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:.82rem;font-weight:600;line-height:1.35}.rdt:last-child{border-bottom:none;padding-bottom:0}
+.rdt>span:first-child{flex:1}.rdt small{display:block;font-size:.7rem;font-weight:500;color:var(--muted);margin-top:2px}
+.rdt .mind{font-size:.72rem;white-space:nowrap}
+.rdc{display:flex;gap:10px;width:100%}.rdc div{flex:1;background:var(--sub);border-radius:14px;padding:11px 8px;font-size:.7rem;line-height:1.4;color:var(--muted)}.rdc b{display:block;font-size:1.25rem;font-weight:800;color:var(--text)}
+
 /* ===== MODE NUIT ===== (--t-XXX : couleur de texte de chaque groupe, assombrie en mode jour pour rester lisible) */
 :root{--txt2:#4b525d;--pk:#fff0f5;--track:#e9ebee;--ghost:#e9ebee;--ok:#0a7d57;--no:#d3203a;--warn:#a86800;--t-LFI:#cd331f;--t-GDR:#cb2e4a;--t-ECOS:#257e4e;--t-SOC:#d91347;--t-LIOT:#8d6a0f;--t-DEM:#9c6511;--t-EPR:#a85c00;--t-HOR:#2770bc;--t-DR:#296fc2;--t-UDR:#5065d6;--t-RN:#3f65de;--t-NI:#697077}
 :root[data-theme=dark]{color-scheme:dark;--bg:#12141a;--card:#1c2029;--border:#323845;--text:#f1f3f7;--muted:#a3abb9;--sub:#262b36;--accent:#ff5c9a;--txt2:#c6ccd8;--pk:#3a1f2d;--track:#323845;--ghost:#262b36;--ok:#3fe0a8;--no:#ff7d8d;--warn:#ffc05c;--t-LFI:#e0442f;--t-GDR:#d0314d;--t-ECOS:#2e9e62;--t-SOC:#f0507a;--t-LIOT:#d4a017;--t-DEM:#e8a030;--t-EPR:#ff8c00;--t-HOR:#4a90d9;--t-DR:#3b82d6;--t-UDR:#7b8be0;--t-RN:#4c6fe0;--t-NI:#8D949A}
@@ -349,12 +356,6 @@ input,select,textarea{font-size:16px!important}
 [data-theme=dark] .toast{background:#f1f3f7;color:#12141a}
 [data-theme=dark] .bm{border-color:#6b2f4b}
 .thb{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:1.1rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-/* ===== RENCARD ===== */
-body.rdon .stk{height:clamp(260px,calc(var(--H,100vh) - 262px),470px)}
-.rdt{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:.82rem;font-weight:600;line-height:1.35}.rdt:last-child{border-bottom:none;padding-bottom:0}
-.rdt>span:first-child{flex:1}.rdt small{display:block;font-size:.7rem;font-weight:500;color:var(--muted);margin-top:2px}
-.rdt .mind{font-size:.72rem;white-space:nowrap}
-.rdc{display:flex;gap:10px;width:100%}.rdc div{flex:1;background:var(--sub);border-radius:14px;padding:11px 8px;font-size:.7rem;line-height:1.4;color:var(--muted)}.rdc b{display:block;font-size:1.25rem;font-weight:800;color:var(--text)}
 /* ===== PAGE ÉLECTIONS ===== */
 .elmaj{font-size:.74rem;color:var(--muted);line-height:1.55}
 .eld{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--border)}.eld:last-child{border-bottom:none;padding-bottom:0}
