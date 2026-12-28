@@ -349,6 +349,12 @@ input,select,textarea{font-size:16px!important}
 [data-theme=dark] .toast{background:#f1f3f7;color:#12141a}
 [data-theme=dark] .bm{border-color:#6b2f4b}
 .thb{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:1.1rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+/* ===== LE CHIFFRE À CONNAÎTRE ===== */
+.fig{border:1.5px solid var(--border);border-radius:14px;padding:13px 14px;font-size:.79rem;line-height:1.5;color:var(--txt2)}
+.fig p{margin-top:5px}.fig .fk{font-size:1.35rem;font-weight:800;line-height:1.2;letter-spacing:-.4px;color:var(--text);margin-top:5px}
+.fig .fu{color:var(--text);font-weight:600;margin-top:2px}.fig .fnt{font-size:.74rem;color:var(--muted)}
+.fig a{color:var(--text);font-weight:600;display:inline-block;padding:3px 0}
+.figd summary{cursor:pointer;font-size:.74rem;font-weight:600;color:var(--txt2);padding:9px 0;list-style-position:inside}
 /* ===== PAGE ÉLECTIONS ===== */
 .elmaj{font-size:.74rem;color:var(--muted);line-height:1.55}
 .eld{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--border)}.eld:last-child{border-bottom:none;padding-bottom:0}
@@ -479,6 +485,7 @@ input,select,textarea{font-size:16px!important}
       <div class="rtitle" id="rtitle"></div>
     </div>
     <div id="rctx" style="background:var(--sub);border-radius:11px;padding:11px 13px;border:1px solid var(--border)"></div>
+    <div id="rfig" class="fig off"><div class="rsub">Le chiffre à connaître</div><div id="rfigB"></div><p class="fnt">Il éclaire le sujet. Il ne dit pas s'il fallait répondre oui ou non.</p></div>
     <div class="rsub">Comment les groupes ont voté</div>
     <div id="pgrid"></div>
     <button class="bnxt" id="bnxt" onclick="nxtQ()">Question suivante →</button>
@@ -720,6 +727,64 @@ const Q={
   n:"Loi du 6 novembre 2025. Les élections ont eu lieu le 28 juin 2026 ; la réforme de la Constitution prévue par l'accord n'a pas abouti.",
   src:[["Vie-publique — élections du 28 juin 2026","https://www.vie-publique.fr/en-bref/303820-nouvelle-caledonie-elections-provinciales-le-28-juin-2026"],["Les Nouvelles calédoniennes — le vote de l'Assemblée","https://www.lnc.nc/article/nouvelle-caledonie/politique/l-assemblee-approuve-le-report-des-provinciales-vote-final-au-senat-mercredi"],["Public Sénat — le vote définitif","https://www.publicsenat.fr/actualites/politique/nouvelle-caledonie-le-parlement-vote-definitivement-le-report-des-elections-provinciales"]]}
 };
+// « Le chiffre à connaître », montré seulement APRÈS la réponse (écran de réponse et résultats).
+// k chiffre, u ce qu'il compte (avec l'année), t complément, l limite du chiffre, s sources [nom, date de parution, lien].
+// Règles : décrire le sujet du vote, jamais l'effet attendu ; rester juste pour « oui » comme pour « non » ; voir README.
+const IN='https://www.insee.fr/fr/statistiques/';
+const FI={
+ 3306:{k:"193 600 foyers",u:"ont payé l'impôt sur la fortune immobilière (IFI) en 2025, pour 2,3 milliards d'euros au total.",
+  t:"En 2017, dernière année de l'ISF, 358 000 foyers le payaient.",
+  l:"L'IFI ne porte que sur l'immobilier, l'ISF portait sur presque tout le patrimoine. Les deux impôts ne se comparent pas directement.",
+  s:[["DGFiP, IFI 2025","avril 2026","https://www.impots.gouv.fr/actualite/bulletin-dgfip-statistiques-ndeg45-limpot-sur-la-fortune-immobiliere-en-2025"],["La finance pour tous, ISF 2017","août 2019","https://www.lafinancepourtous.com/2019/08/20/ifi-2018-132-722-contribuables-pour-un-impot-moyen-de-9-730-e/"]]},
+ 881:{k:"47,9 %",u:"du patrimoine des ménages appartient aux 10 % les mieux dotés, début 2024.",
+  t:"La moitié des ménages possède moins de 205 000 €. Pour être dans les 10 %, il faut plus de 858 000 €.",
+  l:"Patrimoine brut, sans déduire les emprunts. Le texte vise un groupe bien plus étroit que ces 10 %.",
+  s:[["Insee, répartition du patrimoine","avril 2026",IN+"2502915"],["Insee, montants de patrimoine","décembre 2025",IN+"8672665"]]},
+ 3209:{k:"69,5 milliards d'euros",u:"d'impôt sur les sociétés en 2025.",
+  t:"À titre de comparaison, la TVA a rapporté 208,8 milliards la même année.",
+  l:"Donnée provisoire, avant crédits d'impôt. Elle ne dit pas ce que rapporterait un autre taux.",
+  s:[["Insee, impôts de 1995 à 2025","août 2026",IN+"2381408"]]},
+ 3479:{k:"2 190 € net par mois",u:"C'est le salaire médian du secteur privé en 2024 : la moitié des salariés gagne moins, l'autre moitié gagne plus.",
+  t:"Un salarié sur dix gagne plus de 4 334 €.",
+  l:"Salaires nets, ramenés à un temps plein. Le seuil de 2 SMIC de la question se calcule, lui, sur le salaire brut.",
+  s:[["Insee, salaires du privé en 2024","octobre 2025",IN+"8657156"]]},
+ 3089:{k:"38,9 heures par semaine",u:"C'est la durée habituelle de travail des salariés à temps complet en 2025.",
+  t:"La durée légale est de 35 heures.",
+  l:"C'est une moyenne déclarée, cadres compris (42 heures pour eux). Elle ne compte pas les seules heures supplémentaires payées.",
+  s:[["Insee, durée du travail","juillet 2026",IN+"8733071"]]},
+ 4758:{k:"62 ans et 11 mois",u:"C'est l'âge moyen de départ à la retraite en 2024.",
+  t:"Il a augmenté de 2 ans et 5 mois depuis 2010.",
+  l:"Pour les retraités vivant en France. Le budget de la Sécu contient bien d'autres mesures que les retraites.",
+  s:[["Drees, les retraités et les retraites","octobre 2026","https://www.vie-publique.fr/rapport/305111-les-retraites-et-les-retraites-edition-2026"]]},
+ 10102:{k:"38,6 millions de logements",u:"en France au 1er janvier 2026, dont 2,9 millions sont vacants (7,6 %).",
+  t:"57,3 % des ménages sont propriétaires de leur résidence principale. 17,3 % des logements sont loués par un bailleur public.",
+  l:"France hors Mayotte. Un logement vacant n'est pas forcément habitable, ni situé là où l'on cherche.",
+  s:[["Insee, parc de logements","septembre 2026",IN+"9055697"]]},
+ 4754:{k:"945 000 renouvellements",u:"de titres de séjour accordés en 2025.",
+  t:"Fin 2025, près de 4,5 millions de titres et documents provisoires étaient valides.",
+  l:"Données provisoires, tous titres confondus. La question ne porte que sur les titres de longue durée. Hors citoyens européens.",
+  s:[["Ministère de l'Intérieur, titres de séjour en 2025","juin 2026","https://www.immigration.interieur.gouv.fr/documentation/etudes-et-statistiques/titres-de-sejour-en-2025-protections-subsidiaires-ont-plus-que-double.html"]]},
+ 3599:{k:"454 111 personnes",u:"bénéficiaient de l'aide médicale d'État fin 2025, soit 2,4 % de moins qu'un an plus tôt.",
+  t:"L'État a dépensé 1,465 milliard d'euros pour cette aide en 2025, soins urgents compris.",
+  l:"Ce nombre ne mesure pas tous les étrangers en situation irrégulière : tous n'ont pas droit à cette aide ou ne la demandent pas.",
+  s:[["Sénat, budget de la santé 2027","2026","https://www.senat.fr/rap/l26-156-328/l26-156-328_mono.html"]]},
+ 3260:{k:"681 000 Algériens",u:"vivent en France en 2025, soit 10,8 % des étrangers.",
+  t:"Un étranger n'a pas la nationalité française. Un immigré est né étranger à l'étranger, et a pu devenir français depuis.",
+  l:"Donnée provisoire. Les personnes qui ont aussi la nationalité française ne sont pas comptées.",
+  s:[["Insee, étrangers par nationalité","juin 2026",IN+"2381750"]]},
+ 2958:{k:"34,5 jours",u:"C'est la durée moyenne de rétention en métropole en 2024.",
+  t:"Elle était de 17,5 jours en 2019. Il y a eu 16 222 placements en métropole en 2024.",
+  l:"Moyenne pour toutes les personnes retenues. La question ne vise que celles condamnées pour des faits graves.",
+  s:[["Sénat, rapport sur la rétention","octobre 2025","https://www.senat.fr/rap/r25-004/r25-004-syn.pdf"]]},
+ 1308:{k:"9 070 naissances",u:"à Mayotte en 2025. Trois bébés sur quatre ont une mère étrangère.",
+  t:"Plus d'un bébé sur deux a au moins un parent français.",
+  l:"La question porte sur les enfants dont les deux parents sont étrangers : moins d'un bébé sur deux.",
+  s:[["Insee, naissances à Mayotte","février 2026",IN+"8743599"]]}
+};
+FI[697]=FI[1308];
+const nb=t=>esc(t).replace(/(\d) (?=\d|€|%|million|milliard)/g,'$1\u00a0');   // pas de coupure dans un nombre
+const fig=n=>{const f=FI[n];return f?`<div class="fk">${nb(f.k)}</div><p class="fu">${nb(f.u)}</p><p>${nb(f.t)}</p><p class="fnt"><strong>À garder en tête :</strong> ${nb(f.l)}</p>
+  <p class="fnt">Source : ${f.s.map(x=>`<a href="${x[2]}" target="_blank" rel="noopener">${esc(x[0])} ↗</a> (${esc(x[1])})`).join(' ; ')}</p>`:'';};
 const LVMAP={lfi:'LFI',ps:'SOC',verts:'ECOS',pcf:'GDR',renaissance:'EPR',modem:'DEM',horizons:'HOR',lr:'DR',rn:'RN'};
 Object.keys(QT).forEach(n=>Q[n]=QT[n]);   // questions tirées de tools/questions_theme.txt
 const MINV=8, IX={};DATA.V.forEach((v,i)=>IX[v.n]=i);
@@ -1068,6 +1133,7 @@ function rev(dir){
   vEl.className='rvd '+(a>0?'vdo':'vdn');vEl.textContent=a>0?'✔ OUI':'✗ NON';
   document.getElementById('rtitle').textContent=m.q;
   document.getElementById('rctx').innerHTML=`<div style="font-size:.62rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)">Scrutin n° ${v.n} · ${fdate(v.d)}</div><div style="font-size:.79rem;color:var(--text);line-height:1.5;margin-top:3px">${resultTxt(v)}.${m.r?` ${SENS}`:''}</div><div style="font-size:.72rem;color:var(--muted);line-height:1.5;margin-top:5px">${esc(m.c)}</div>`;
+  document.getElementById('rfig').classList.toggle('off',!FI[v.n]);document.getElementById('rfigB').innerHTML=fig(v.n);
   const g=document.getElementById('pgrid');g.innerHTML='';
   GORD.forEach(k=>{
     const l=groupLine(k,cur);if(!l)return;
@@ -1078,7 +1144,7 @@ function rev(dir){
     g.appendChild(row);
   });
   document.getElementById('bnxt').textContent=cur+1>=NV?'Voir mes matches 🎯':'Question suivante →';
-  document.getElementById('rov').classList.add('open');
+  document.getElementById('rov').classList.add('open');document.querySelector('#rov .rpanel').scrollTop=0;
 }
 function nxtQ(){
   document.getElementById('rov').classList.remove('open');
@@ -1295,7 +1361,7 @@ function showRes(){
     const same=[],diff=[];GORD.forEach(g=>{const p=gPos(g,i)*sg(i);if(p===0)return;(p===a?same:diff).push(g);});
     item.innerHTML=`<div class="hq">${esc(Q[v.n].q)}</div><div class="hm"><span class="hvt" style="${a>0?'background:rgba(38,226,160,.16);color:var(--ok)':'background:rgba(255,68,88,.12);color:var(--no)'}">${a>0?'OUI':'NON'}</span>
       ${same.length?`<span style="font-size:.6rem;color:var(--muted)">Avec :</span>${same.map(p=>`<span class="htag" style="color:var(--t-${p});border-color:${GM[p].c}55">${p}</span>`).join('')}`:''}
-      ${diff.length?`<span style="font-size:.6rem;color:var(--muted)">Contre :</span>${diff.map(p=>`<span class="htag" style="color:var(--muted);border-color:var(--border)">${p}</span>`).join('')}`:''}</div>`;
+      ${diff.length?`<span style="font-size:.6rem;color:var(--muted)">Contre :</span>${diff.map(p=>`<span class="htag" style="color:var(--muted);border-color:var(--border)">${p}</span>`).join('')}`:''}</div>${FI[v.n]?`<details class="figd"><summary>Le chiffre à connaître</summary><div class="fig">${fig(v.n)}</div></details>`:''}`;
     hd.appendChild(item);
   });
 }
