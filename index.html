@@ -957,8 +957,8 @@ function paintTh(){
 }
 let rcFrom='ob',rcSave=null,delOk=false;
 function withL(l,a,f){const o=[L,NV,kind,rec,ans];setL(l,kind,rec);ans=a;const x=f();setL(o[0],o[2],o[3]);ans=o[4];return x;}
-function rcBars(l,t,max){
-  const sc=withL(l,l.map(i=>t[DATA.V[i].n]),()=>GORD.map(g=>({g,...scoreOf(i=>gPos(g,i))}))).filter(x=>x.n>=MINV).sort((a,b)=>b.pct-a.pct);
+function rcBars(l,t,max,pos=gPos){
+  const sc=withL(l,l.map(i=>t[DATA.V[i].n]),()=>GORD.map(g=>({g,...scoreOf(i=>pos(g,i))}))).filter(x=>x.n>=MINV).sort((a,b)=>b.pct-a.pct);
   if(!sc.length)return `<p class="lbl2" style="margin:0">Pas encore assez de réponses : il en faut au moins ${MINV} pour comparer.</p>`;
   return sc.slice(0,max).map(x=>`<div class="crow" title="${esc(GM[x.g].n)} : ${x.k}/${x.n} votes dans le même sens"><span class="cdt2" style="background:${GM[x.g].c}"></span><span class="cnm">${x.g}</span><div class="ctr"><div class="cfill" style="background:${GM[x.g].c};width:${Math.round(x.pct)}%"></div></div><span class="cpct">${Math.round(x.pct)}%</span></div>`).join('');
 }
@@ -1239,10 +1239,10 @@ function calcM(){
 // ============================================================
 // DÉTAIL D'UN GROUPE
 // ============================================================
-function voteRows(g,vt){   // toi et le groupe, vote par vote, pour la liste L
+function voteRows(g,vt,pos=gPos){   // toi et le groupe, vote par vote, pour la liste L
   const gm=GM[g];vt.innerHTML='';
   L.forEach((j,i)=>{const v=DATA.V[j];
-    const p=gPos(g,i)*sg(i),a=ans[i]*sg(i),l=groupLine(g,i);
+    const p=pos(g,i)*sg(i),a=ans[i]*sg(i),l=groupLine(g,i);
     const it=document.createElement('div');it.className='hi';
     const same=p!==0&&p===a;
     it.innerHTML=`<div class="hq">${esc(Q[v.n].q)}</div><div class="hm">
@@ -1295,13 +1295,24 @@ function saveRdv(g,a){
   try{localStorage.setItem(RK,JSON.stringify(Object.fromEntries(Object.keys(o).map(k=>[k,{q:o[k].q,a:o[k].a}]))));}catch(e){}
 }
 function clearRdv(){rdvMem={};try{localStorage.removeItem(RK);}catch(e){}}
-const posOf=(g,i)=>DIR[i][GORD.indexOf(g)];   // 1 = le groupe répond « oui » à la question posée, 0 = pas de position
-// RT questions par thème où le groupe a une position, jamais vues d'abord. Parmi 300 tirages, garde celui où le groupe
-// répond « oui » aussi souvent que « non » : répondre pareil à tout donne alors environ 50 %, soit une coïncidence.
+// Position d'un groupe pour le rencard, dans le sens du vote : la règle des matches, ou au moins 3 voix unanimes. Sans cela,
+// les petits groupes (GDR, LIOT) auraient trop peu de votes. Quand 5 voix ou plus sont exprimées, 3 voix unanimes
+// tirées au hasard donnent la majorité du groupe dans plus de 99 % des cas.
+function posV(g,i){const [p,c]=DATA.V[i].g[g]||[0,0];return p+c>=5||(p+c>=3&&!(p&&c))?Math.sign(p-c):0;}
+const posR=(g,k)=>posV(g,L[k]);   // même usage que gPos : k = rang dans L
+const posOf=(g,i)=>posV(g,i)*(Q[DATA.V[i].n].r?-1:1);   // 1 = le groupe répond « oui » à la question posée
+// RT questions par thème où le groupe a une position, d'abord les votes à 5 voix ou plus. Un thème à court de questions
+// jamais vues est complété par les autres thèmes ; une question déjà vue ne revient que s'il n'en reste aucune autre.
+// Parmi 300 tirages, garde celui où le groupe répond « oui » aussi souvent que « non » : répondre pareil à tout donne
+// alors environ 50 %, soit une coïncidence.
 function drawRdv(g,seen){
-  let b=null,bt=9e9;
+  let b=null,bt=9e9;const tot=RT*Object.keys(TH).length,big=i=>DIR[i][GORD.indexOf(g)]?0:1;
   for(let j=0;j<300;j++){
-    const l=[];Object.keys(TH).forEach(t=>{const p=shuf(POOL[t].filter(i=>posOf(g,i)));l.push(...p.filter(i=>!seen.has(i)).concat(p.filter(i=>seen.has(i))).slice(0,RT));});
+    const l=[],rest={},cnt={},old=[];
+    Object.keys(TH).forEach(t=>{const p=shuf(POOL[t].filter(i=>posOf(g,i))),f=p.filter(i=>!seen.has(i)).sort((x,y)=>big(x)-big(y));
+      l.push(...f.slice(0,RT));rest[t]=f.slice(RT);cnt[t]=Math.min(RT,f.length);old.push(...p.filter(i=>seen.has(i)));});
+    while(l.length<tot){const t=Object.keys(TH).filter(t=>rest[t].length).sort((a,b)=>cnt[a]-cnt[b])[0];if(!t)break;l.push(rest[t].shift());cnt[t]++;}
+    l.push(...shuf(old).slice(0,tot-l.length));
     const y=l.reduce((r,i)=>r+posOf(g,i),0)/l.length,t=tilt(l)+20*y*y;if(t<bt){b=l;bt=t;}
   }
   return shuf(b);
@@ -1331,15 +1342,15 @@ function paintRdv(){
   document.getElementById('rdChips').innerHTML=GORD.slice().sort((a,b)=>gScore[b].pct-gScore[a].pct).map(g=>{const d=o[g];
     return `<button type="button" class="chip" aria-label="Rencard avec ${esc(GM[g].n)}" onclick="startRdv('${g}')"><span class="cdt" style="background:${GM[g].c};margin-right:6px"></span>${g}${!d?'':d.a.length<d.l.length?` · ${d.a.length}/${d.l.length}`:` · ${Math.round(100*rdvK(g,d.l,d.a)/d.l.length)} % ✓`}</button>`;}).join('');
 }
-const rdvK=(g,l,a)=>l.filter((i,k)=>posOf(g,i)*(Q[DATA.V[i].n].r?-1:1)===a[k]).length;   // nombre d'accords
+const rdvK=(g,l,a)=>l.filter((i,k)=>posV(g,i)===a[k]).length;   // nombre d'accords
 // 30 questions : au hasard on tombe d'accord 15 fois ; 21 accords ou plus n'arrivent qu'une fois sur cinquante environ.
 function verdict(k,n){return k/n>=.7?2:k*2>n?1:0;}
 function endRdv(){
   const g=rdv.g,l=L,a=ans,gm=GM[g],s=gScore[g],m=!!tier(s.pct,s.n),uid='rd_'+g,n=l.length,k=rdvK(g,l,a),v=verdict(k,n),pct=Math.round(100*k/n);
   const mL=rdv.m[0],mA=rdv.m[3],mK=rdv.m[1];backToMatch();S('ms');S('gd');
-  const by=(ll,aa,t)=>{const x=ll.map((i,j)=>j).filter(j=>POOL[t].includes(ll[j])&&posOf(g,ll[j]));return {n:x.length,k:rdvK(g,x.map(j=>ll[j]),x.map(j=>aa[j]))};};
-  const th=Object.keys(TH).map(t=>({t,r:by(l,a,t),m:by(mL,mA,t)})),nm=x=>x.map(y=>TH[y.t].l).join(', ');
-  const ok=th.filter(x=>x.r.k*2>x.r.n),ko=th.filter(x=>x.r.k*2<=x.r.n);
+  const by=(ll,aa,t,ps)=>{const x=ll.map((i,j)=>j).filter(j=>POOL[t].includes(ll[j])&&ps(ll[j]));return {n:x.length,k:rdvK(g,x.map(j=>ll[j]),x.map(j=>aa[j]))};};
+  const th=Object.keys(TH).map(t=>({t,r:by(l,a,t,i=>posOf(g,i)),m:by(mL,mA,t,i=>DIR[i][GORD.indexOf(g)])})),nm=x=>x.map(y=>TH[y.t].l).join(', ');
+  const ok=th.filter(x=>x.r.k*2>x.r.n),ko=th.filter(x=>x.r.n&&x.r.k*2<=x.r.n);
   const tit=v===2?(m?'Vrai match !':'Bonne surprise !'):v===1?'C\'est partagé':m?'Plutôt une coïncidence':'Pas d\'atomes crochus';
   let txt=v===2?'L\'accord tient sur l\'ensemble des sujets, pas seulement sur un thème.':v===1?'Vous êtes d\'accord un peu plus d\'une fois sur deux : c\'est trop peu pour conclure à un vrai match.':
     'Vous n\'êtes pas plus souvent d\'accord que si tu avais répondu à pile ou face.'+(m?' Ton match vient surtout des questions sur lesquelles tu es tombé.':'');
@@ -1353,12 +1364,12 @@ function endRdv(){
     <div class="rdc"><div><b>${s.n>=MINV?Math.round(s.pct)+' %':'?'}</b>au match<br>(${s.k} sur ${s.n})</div><div><b>${pct} %</b>au rencard<br>(${k} sur ${n})</div></div>
     <div class="ddvs" style="max-width:340px">${ok.length?`<strong style="color:var(--text)">Plutôt d'accord :</strong> ${nm(ok)}.`:''}${ok.length&&ko.length?'<br>':''}${ko.length?`<strong style="color:var(--text)">Plutôt pas d'accord :</strong> ${nm(ko)}.`:''}</div>`;
   setTimeout(()=>animHeart(uid,gm.c,pct,150,140,false),80);
-  document.getElementById('rdTh').innerHTML=th.map(x=>`<div class="rdt"><span>${TH[x.t].l}<small>${x.m.n?`Au match : ${x.m.k} sur ${x.m.n}`:'Pas abordé au match'}</small></span><span class="mind ${x.r.k*2>x.r.n?'my':'mn'}">${x.r.k} accord${x.r.k>1?'s':''} sur ${x.r.n}</span></div>`).join('');
+  document.getElementById('rdTh').innerHTML=th.map(x=>`<div class="rdt"><span>${TH[x.t].l}<small>${x.m.n?`Au match : ${x.m.k} sur ${x.m.n}`:'Pas abordé au match'}</small></span><span class="mind ${!x.r.n?'':x.r.k*2>x.r.n?'my':'mn'}">${x.r.n?`${x.r.k} accord${x.r.k>1?'s':''} sur ${x.r.n}`:'Pas de nouvelle question'}</span></div>`).join('');
   const map={};l.forEach((i,j)=>map[DATA.V[i].n]=a[j]);
-  document.getElementById('rdOth').innerHTML=rcBars(l,map,3);
-  withL(l,a,()=>voteRows(g,document.getElementById('rdVotes')));
+  document.getElementById('rdOth').innerHTML=rcBars(l,map,3,posR);
+  withL(l,a,()=>voteRows(g,document.getElementById('rdVotes'),posR));
   const T=loadT(),old=l.filter(i=>mL.includes(i)||T[DATA.V[i].n]).length;
-  document.getElementById('rdMeth').innerHTML=`Les questions sont tirées au hasard, ${RT} par thème, parmi les votes où ce groupe a pris une position claire. La règle est la même pour les 11 groupes, et le groupe répond aussi souvent « oui » que « non », ou presque. À partir de 70 % d'accord, c'est un vrai match ; à 50 % ou moins, pas mieux que le hasard.${old?` ${old>1?`${old} questions avaient déjà été posées`:'Une question avait déjà été posée'}, faute d'assez de votes de ce groupe.`:''}<br><br>Avec ${RT} questions par thème, le détail par sujet reste une indication. ${n} votes ne résument pas un parti : ce n'est pas une consigne de vote.`;
+  document.getElementById('rdMeth').innerHTML=`Les questions sont tirées au hasard parmi les votes où ce groupe a pris une position claire : au moins 5 voix, ou au moins 3 voix toutes dans le même sens. Il y en a ${RT} par thème ; si un thème n'en a plus assez de nouvelles, les autres complètent. La règle est la même pour les 11 groupes, et le groupe répond aussi souvent « oui » que « non », ou presque. À partir de 70 % d'accord, c'est un vrai match ; à 50 % ou moins, pas mieux que le hasard.${old?` ${old>1?`${old} questions avaient déjà été posées`:'Une question avait déjà été posée'}, car tu as déjà répondu à presque tous les votes de ce groupe.`:''}<br><br>Avec environ ${RT} questions par thème, le détail par sujet reste une indication. ${n} votes ne résument pas un parti : ce n'est pas une consigne de vote.`;
   if(v===2)confetti();
   V('rd');
 }
