@@ -21,6 +21,7 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 - `const CC={...}` : communes par département et circonscription.
 - `const CP={...}` : codes postaux, dans le même ordre que `CC` (format décrit dans `tools/build_postaux.py`).
 - `Q` : fiche détaillée des 25 votes du quiz classique (`th` thème, `q` question, `c` contexte court, `m` mesures, `a` arguments, `n` note, `src` sources). Les clés sont les numéros de scrutin.
+- `FI` : « Le chiffre à connaître », par numéro de scrutin (voir plus bas).
 - `GM`, `GORD` : couleurs et ordre des groupes. `TH` : thèmes.
 - Écrans : accueil (`ob`), quiz (`qz`), matchs (`ms`), détail d'un groupe (`gd`), récapitulatif par thème (`rc`), verdict d'un rencard (`rd`), résultats (`res`), élections (`el`).
 - `EL` : page élections (dates, candidats, propositions par thème avec source). Mise à jour à la main ; changer `EL.maj` à chaque relecture. Remplacer les candidats déclarés par la liste officielle du Conseil constitutionnel, attendue le 9 mars 2027.
@@ -70,6 +71,17 @@ python3 tools/inject_data.py data      # réécrit DATA et QT, et CC et CP si le
 2. Relancer les commandes ci-dessus.
 3. Ajouter sa fiche dans `Q` de `index.html` (lire le dossier législatif avant d'écrire la question et le contexte ; la question doit être précise et neutre ; `r:1` si « oui » veut dire voter contre), puis lancer `python3 tools/biais.py`.
 4. Choisir des votes qui divisent : sur beaucoup de textes, centre et droite votent pareil.
+
+## Ajouter ou mettre à jour un chiffre à connaître
+
+L'encart apparaît après la réponse, jamais avant (ni sur la carte, ni sous le bouton « i »), et dans les résultats. Il est facultatif : pas de chiffre vraiment lié à la question, pas d'encart. Dans `FI` de `index.html` :
+
+1. Décrire ce sur quoi porte le vote (combien de personnes, combien d'euros, quelle durée), jamais l'effet supposé d'un « oui » ou d'un « non ».
+2. Ne jamais écrire « donc », « seulement », « déjà », ni renvoyer à la réponse : le texte doit rester juste si la question est retournée (`r:1`).
+3. Donner l'année, une limite du chiffre (`l`) et la source primaire avec sa date de parution. Ne pas confondre « immigré » et « étranger ».
+4. Le volet « Plus de détails » (`d` et `g`) donne l'évolution, la répartition et les définitions. Mêmes règles, et chaque valeur doit se trouver dans une des sources de `s`.
+5. Le volet « Comment lire ce chiffre » (`a`) donne un constat tiré des chiffres, puis deux lectures opposées, de longueur proche, sans nommer de parti. La lecture plutôt de gauche et la lecture plutôt de droite passent en premier environ une fois sur deux chacune.
+6. Relire une fois par an : les chiffres de l'Insee sur les impôts, le logement et la population sont remplacés chaque année.
 
 ## Tester en local
 

@@ -358,6 +358,17 @@ body.rdon .stk{height:clamp(240px,calc(var(--H,100vh) - 314px),470px)}
 .thb .on{background:var(--card);color:var(--text);box-shadow:0 1px 5px rgba(0,0,0,.22)}
 [data-theme=dark] .thb .on{background:#4a5266;color:#fff}
 @media (max-width:359px){#ob .logo{font-size:2.2rem!important}.thb span{padding:0 8px}.thb span:not(.on) b{display:none}}
+/* ===== LE CHIFFRE À CONNAÎTRE ===== */
+.fig{border:1.5px solid var(--border);border-radius:14px;padding:13px 14px;font-size:.79rem;line-height:1.5;color:var(--txt2)}
+.fig p{margin-top:5px}.fig .fk{font-size:1.35rem;font-weight:800;line-height:1.2;letter-spacing:-.4px;color:var(--text);margin-top:5px}
+.fig .fu{color:var(--text);font-weight:600;margin-top:2px}.fig .fnt{font-size:.74rem;color:var(--muted)}
+.fig a{color:var(--text);font-weight:600;display:inline-block;padding:3px 0}
+.figd summary{cursor:pointer;font-size:.74rem;font-weight:600;color:var(--txt2);padding:9px 0;list-style-position:inside}
+.figm{margin-top:9px}.figm summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-radius:11px;background:var(--sub);color:var(--text);font-weight:700;font-size:.79rem;list-style:none}
+.figm summary::-webkit-details-marker{display:none}.figm summary::after{content:'+';font-size:1.1rem}.figm[open] summary::after{content:'−'}
+.figm p{margin-top:10px}.figm ul{margin:5px 0 0 17px}.figm li{margin-bottom:6px}
+.figm table{width:100%;border-collapse:collapse;margin-top:13px}.figm caption{text-align:left;font-weight:700;color:var(--text);padding-bottom:3px}
+.figm th,.figm td{padding:6px 0;border-bottom:1px solid var(--border);font-weight:400;text-align:left;vertical-align:top}.figm td{text-align:right;font-weight:700;color:var(--text);padding-left:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
 /* ===== SANS AVIS, ANNULER, VOLETS ===== */
 .acts2{display:flex;justify-content:space-between;gap:10px;margin-top:-6px}
 .acts2 button{flex:1;min-height:44px;border:1.5px solid var(--border);border-radius:99px;background:var(--card);color:var(--txt2);font:600 .82rem 'DM Sans',sans-serif;cursor:pointer;touch-action:manipulation}
@@ -505,6 +516,7 @@ body.rdon .stk{height:clamp(240px,calc(var(--H,100vh) - 314px),470px)}
       <div class="rtitle" id="rtitle"></div>
     </div>
     <div id="rctx" style="background:var(--sub);border-radius:11px;padding:11px 13px;border:1px solid var(--border)"></div>
+    <div id="rfig" class="fig off"><div class="rsub">Le chiffre à connaître</div><div id="rfigB"></div><p class="fnt">Il éclaire le sujet. Il ne dit pas s'il fallait répondre oui ou non.</p></div>
     <div class="rsub">Comment les groupes ont voté</div>
     <div id="pgrid"></div>
     <button class="bnxt" id="bnxt" onclick="nxtQ()">Question suivante →</button>
@@ -763,6 +775,102 @@ const Q={
   n:"Loi du 6 novembre 2025. Les élections ont eu lieu le 28 juin 2026 ; la réforme de la Constitution prévue par l'accord n'a pas abouti.",
   src:[["Vie-publique — élections du 28 juin 2026","https://www.vie-publique.fr/en-bref/303820-nouvelle-caledonie-elections-provinciales-le-28-juin-2026"],["Les Nouvelles calédoniennes — le vote de l'Assemblée","https://www.lnc.nc/article/nouvelle-caledonie/politique/l-assemblee-approuve-le-report-des-provinciales-vote-final-au-senat-mercredi"],["Public Sénat — le vote définitif","https://www.publicsenat.fr/actualites/politique/nouvelle-caledonie-le-parlement-vote-definitivement-le-report-des-elections-provinciales"]]}
 };
+// « Le chiffre à connaître », montré seulement APRÈS la réponse (écran de réponse et résultats).
+// k chiffre, u ce qu'il compte (avec l'année), t complément, l limite du chiffre, a volet « Comment lire ce chiffre » [constat, lecture, lecture opposée], d tableaux du volet « Plus de détails » [titre, lignes], g définitions, s sources [nom, date de parution, lien].
+// Règles : décrire le sujet du vote, jamais l'effet attendu ; rester juste pour « oui » comme pour « non » ; voir README.
+const IN='https://www.insee.fr/fr/statistiques/';
+const FI={
+ 3306:{k:"193 600 foyers",u:"ont payé l'impôt sur la fortune immobilière (IFI) en 2025, pour 2,3 milliards d'euros au total.",
+  t:"En 2017, dernière année de l'ISF, 358 198 foyers le payaient.",
+  l:"L'IFI ne porte que sur l'immobilier, l'ISF portait sur presque tout le patrimoine. Les deux impôts ne se comparent pas directement.",
+  a:["L'IFI touche près de deux fois moins de foyers que l'ISF en 2017, car il ne compte que l'immobilier. Depuis 2018, leur nombre remonte : 132 722 au départ, 193 600 en 2025.", "Pour certains, un patrimoine élevé devrait être taxé de la même façon, qu'il soit en immeubles ou en actions.", "Pour d'autres, taxer aussi les placements peut freiner l'investissement ou pousser des foyers à quitter la France."],
+  d:[["Foyers imposés",[["ISF 2015","342 942"],["ISF 2016","351 152"],["ISF 2017","358 198"],["IFI 2018","132 722"],["IFI 2024","186 100"],["IFI 2025","193 600"]]],["L'IFI en 2025",[["Montant total","2,33 milliards €"],["Évolution sur un an","+ 8,0 %"],["Seuil d'entrée","1,3 million €"],["Taux","de 0,5 à 1,5 %"]]]],
+  g:"Le seuil porte sur la valeur nette de l'immobilier, hors biens professionnels. Le barème n'a pas changé depuis 2018.",
+  s:[["DGFiP, IFI 2025","avril 2026","https://www.impots.gouv.fr/actualite/bulletin-dgfip-statistiques-ndeg45-limpot-sur-la-fortune-immobiliere-en-2025"],["DGFiP, statistiques 2017","juin 2018","https://www.economie.gouv.fr/files/files/directions_services/dgfip/Rapport/2017/RA2017_cahierstats_0719.pdf"],["Sénat, bilan de la fin de l'ISF","octobre 2019","https://www.senat.fr/rap/r19-042-1/r19-042-16.html"]]},
+ 881:{k:"1 600 à 1 800 foyers",u:"seraient concernés par cet impôt, selon l'économiste Gabriel Zucman.",
+  t:"Le texte vise les patrimoines de plus de 100 millions d'euros. Le Sénat a repris cette estimation en 2025.",
+  l:"Estimation de l'économiste qui a proposé cet impôt. Ce n'est pas un comptage de l'administration.",
+  a:["Très peu de foyers sont visés, mais leurs patrimoines sont très élevés. Ce que l'impôt rapporterait est discuté : de 2 à 25 milliards d'euros par an selon les économistes et les règles retenues.", "Pour certains, l'impôt ne doit pas prendre chaque année une part d'un patrimoine qui ne rapporte pas toujours d'argent.", "Pour d'autres, un minimum d'impôt est juste, car les plus grandes fortunes peuvent réduire ce qu'elles paient."],
+  d:[["Ce que l'impôt rapporterait par an",[["Selon Gabriel Zucman","15 à 25 milliards €"],["Selon Antoine Levy, en tenant compte de l'impôt déjà payé par les entreprises","2 à 3 milliards €"]]],["Part du patrimoine des ménages en 2024",[["Les 1 % les mieux dotés","15,4 %"],["Les 10 %","47,9 %"],["Les 50 %","92,8 %"]]]],
+  g:"Les deux montants viennent d'économistes entendus par le Sénat. La part du patrimoine est calculée par l'Insee avant de retirer les emprunts. L'Insee ne donne pas de chiffre pour les plus de 100 millions d'euros dans ces tableaux.",
+  s:[["Sénat, rapport sur l'impôt plancher de 2 %","juin 2025","https://www.senat.fr/rap/l24-689/l24-689_mono.html"],["Insee, répartition du patrimoine","avril 2026",IN+"2502915"]]},
+ 3209:{k:"69,5 milliards d'euros",u:"d'impôt sur les sociétés en 2025.",
+  t:"C'est un peu plus qu'en 2024 (68 milliards), mais moins qu'en 2022 (78 milliards).",
+  l:"Donnée provisoire, avant crédits d'impôt. Elle ne dit pas ce que rapporterait un autre taux.",
+  a:["Le montant de cet impôt change beaucoup d'une année à l'autre : 56 milliards en 2020, 78 en 2022, 69,5 en 2025. Il dépend du taux, mais aussi des bénéfices des entreprises.", "Pour certains, un taux plus haut ferait davantage participer les entreprises qui font des bénéfices au budget commun.", "Pour d'autres, un taux stable et plus bas aide les entreprises à investir, à embaucher et à rester en France."],
+  d:[["Impôt sur les sociétés, en milliards €",[["2020","56,0"],["2021","62,0"],["2022","78,0"],["2023","67,5"],["2024","68,0"],["2025","69,5"]]]],
+  g:"Les montants sont comptés avant crédits d'impôt. 2024 est semi-définitif et 2025 provisoire.",
+  s:[["Insee, impôts de 1995 à 2025","août 2026",IN+"2381408"]]},
+ 3479:{k:"2 190 € net par mois",u:"C'est le salaire médian du secteur privé en 2024 : la moitié des salariés gagne moins, l'autre moitié gagne plus.",
+  t:"Un salarié sur dix gagne plus de 4 334 €.",
+  l:"Salaires nets, ramenés à un temps plein. Le seuil de 2 SMIC de la question se calcule, lui, sur le salaire brut.",
+  a:["La moitié des salariés du privé gagne moins de 2 190 € net. Le salaire moyen est plus haut, 2 733 €, car les salaires élevés tirent la moyenne vers le haut.", "Pour certains, ces baisses gardent en France des emplois qualifiés, qui coûteraient sinon plus cher aux employeurs.", "Pour d'autres, il vaut mieux réserver l'argent public aux bas salaires, où le coût du travail pèse le plus."],
+  d:[["Salaire net par mois en 2024",[["1 salarié sur 10 gagne moins de","1 492 €"],["La moitié gagne moins de","2 190 €"],["Salaire moyen","2 733 €"],["1 salarié sur 10 gagne plus de","4 334 €"]]],["Évolution en 2024",[["Salaire moyen, hausse des prix déduite","+ 0,8 %"],["Écart moyen femmes-hommes","13,0 %"]]]],
+  g:"Médiane : autant de salariés au-dessus qu'en dessous. Équivalent temps plein : un mi-temps est compté comme s'il était payé à plein temps.",
+  s:[["Insee, salaires du privé en 2024","octobre 2025",IN+"8657156"]]},
+ 3089:{k:"38,9 heures par semaine",u:"C'est la durée habituelle de travail des salariés à temps complet en 2025.",
+  t:"La durée légale est de 35 heures.",
+  l:"C'est une moyenne déclarée, cadres compris (42 heures pour eux). Elle ne compte pas les seules heures supplémentaires payées.",
+  a:["À temps complet, la semaine habituelle dépasse de près de 4 heures la durée légale de 35 heures. Les cadres déclarent environ 4 à 5 heures de plus que les autres salariés.", "Pour certains, cet avantage coûte au budget et n'aide pas les salariés qui ne font pas d'heures supplémentaires.", "Pour d'autres, ne pas imposer ces heures récompense ceux qui travaillent plus et augmente leur salaire net."],
+  d:[["Durée habituelle par semaine en 2025",[["Cadres","42,0 h"],["Professions intermédiaires","38,2 h"],["Ouvriers","37,6 h"],["Employés","37,3 h"],["Ensemble à temps complet","38,9 h"]]],["Pour comparer",[["Salariés à temps partiel","23,2 h"],["Indépendants","41,3 h"],["Durée annuelle à temps complet","1 656 h"]]]],
+  g:"Durée déclarée par les personnes interrogées, France hors Mayotte. Ce sont des moyennes : elles ne disent pas combien de salariés font des heures supplémentaires.",
+  s:[["Insee, durée du travail","juillet 2026",IN+"8733071"]]},
+ 4758:{k:"62 ans et 11 mois",u:"C'est l'âge moyen de départ à la retraite en 2024.",
+  t:"Il a augmenté de 2 ans et 5 mois depuis 2010.",
+  l:"Pour les retraités vivant en France. Le budget de la Sécu contient bien d'autres mesures que les retraites.",
+  a:["L'âge moyen de départ est un peu inférieur à 63 ans, et il augmente depuis 2010. Les retraites représentent 13,5 % de la richesse produite en un an.", "Pour certains, suspendre la réforme des retraites alourdit la dépense, que les actifs devront financer.", "Pour d'autres, la suspendre évite de demander un effort de plus à ceux qui ont commencé à travailler tôt."],
+  d:[["Départ à la retraite",[["Âge moyen en 2024","62 ans et 11 mois"],["Hausse depuis 2010","2 ans et 5 mois"]]],["Les retraites fin 2024",[["Retraités","17,3 millions"],["Pension moyenne brute","1 752 € par mois"],["Pension moyenne nette","1 626 € par mois"],["Dépenses de retraite","395 milliards €"],["Part du PIB","13,5 %"]]]],
+  g:"Âge conjoncturel : l'âge moyen de départ calculé avec les comportements de l'année. Les pensions sont celles des retraités vivant en France, sans la réversion.",
+  s:[["Drees, les retraités et les retraites","octobre 2026","https://www.vie-publique.fr/rapport/305111-les-retraites-et-les-retraites-edition-2026"]]},
+ 10102:{k:"38,6 millions de logements",u:"en France au 1er janvier 2026, dont 2,9 millions sont vacants (7,6 %).",
+  t:"57,3 % des ménages sont propriétaires de leur résidence principale. 17,3 % des logements sont loués par un bailleur public.",
+  l:"France hors Mayotte. Un logement vacant n'est pas forcément habitable, ni situé là où l'on cherche.",
+  a:["Le nombre de logements augmente encore, mais moins vite que dans les années 2000. La part des logements vacants baisse depuis 2019, de 8,1 % à 7,6 %.", "Pour certains, construire plus et donner plus de pouvoir aux maires peut aider les ménages à trouver un logement.", "Pour d'autres, assouplir les règles risque d'affaiblir le logement social ou la protection des locataires."],
+  d:[["Les logements au 1er janvier 2026",[["Résidences principales","82,7 %"],["Résidences secondaires ou occasionnelles","3,8 millions"],["Logements vacants","2,9 millions"]]],["Part des logements vacants",[["2019","8,1 %"],["2026","7,6 %"]]],["Hausse du nombre de logements par an",[["2000 à 2009","+ 1,2 %"],["2010 à 2015","+ 1,1 %"],["Depuis 2016","+ 0,8 %"]]]],
+  g:"Vacant : inoccupé, car proposé à la vente ou à la location, en attente d'occupation ou gardé vide par son propriétaire.",
+  s:[["Insee, parc de logements","septembre 2026",IN+"9055697"]]},
+ 4754:{k:"945 000 renouvellements",u:"de titres de séjour accordés en 2025.",
+  t:"Fin 2025, près de 4,5 millions de titres et documents provisoires étaient valides.",
+  l:"Données provisoires, tous titres confondus. La question ne porte que sur les titres de longue durée. Hors citoyens européens.",
+  a:["En 2025, il y a eu environ deux fois et demie plus de renouvellements que de premiers titres. Le motif familial représente à lui seul plus d'un tiers des renouvellements.", "Pour certains, chaque renouvellement doit rester l'occasion de vérifier que la personne remplit les conditions.", "Pour d'autres, un renouvellement automatique évite des pertes de droits et d'emploi dues aux retards."],
+  d:[["Titres de séjour en 2025",[["Premiers titres","377 000"],["Évolution sur un an","+ 9,2 %"],["Renouvellements","945 000"],["Évolution sur un an","+ 6,4 %"]]],["Dont renouvellements",[["Motif familial","361 210"],["Longue durée","103 451"]]]],
+  g:"Un premier titre est donné à une personne qui n'en avait pas. Un renouvellement prolonge le séjour d'une personne qui en avait déjà un.",
+  s:[["Ministère de l'Intérieur, titres de séjour en 2025","juin 2026","https://www.immigration.interieur.gouv.fr/documentation/etudes-et-statistiques/titres-de-sejour-en-2025-protections-subsidiaires-ont-plus-que-double.html"]]},
+ 3599:{k:"454 111 personnes",u:"bénéficiaient de l'aide médicale d'État fin 2025, soit 2,4 % de moins qu'un an plus tôt.",
+  t:"Les soins couverts ont coûté 1,465 milliard d'euros en 2025, soins urgents compris. Le budget voté par l'État était de 1,208 milliard.",
+  l:"Les personnes soignées seulement en urgence ne sont pas comptées. Ce nombre ne mesure pas tous les étrangers en situation irrégulière.",
+  a:["Le nombre de bénéficiaires a baissé en 2025, mais le coût moyen par personne a augmenté de 7,5 %. Le Sénat explique surtout la hausse de la dépense par le coût des soins.", "Pour certains, une participation peut faire renoncer aux soins des personnes très pauvres, avec un coût plus élevé ensuite.", "Pour d'autres, une participation est une question d'égalité avec les assurés, qui en paient déjà une à chaque consultation."],
+  d:[["Bénéficiaires en fin d'année",[["2024","465 208"],["2025","454 111"],["Dont outre-mer en 2025","32 679"]]],["Coût des soins en 2025",[["Aide de droit commun","1 340 millions €"],["Soins urgents","124,7 millions €"],["Moyenne par bénéficiaire","2 912 €"],["Évolution de cette moyenne","+ 7,5 %"]]]],
+  g:"L'aide couvre les soins des étrangers en situation irrégulière, sous conditions. L'État finance l'aide de droit commun et verse 70 millions pour les soins urgents. L'Assurance maladie paie le reste de ces soins urgents.",
+  s:[["Sénat, budget de la santé 2027","2026","https://www.senat.fr/rap/l26-156-328/l26-156-328_mono.html"]]},
+ 3260:{k:"650 000 Algériens",u:"environ avaient un titre de séjour ou un document provisoire fin 2024.",
+  t:"L'accord de 1968 fixe les règles de leur séjour. Ils ont 15,6 % de tous les titres et documents de séjour.",
+  l:"Ce chiffre compte les personnes. Il ne dit pas ce qui changerait pour elles sans l'accord.",
+  a:["L'accord crée des règles à part. Certaines sont plus favorables que pour les autres étrangers, comme le délai pour faire venir sa famille. D'autres le sont moins, comme l'accès à certaines cartes de séjour.", "Pour certains, un accord de 1968 n'a plus de raison d'être et les mêmes règles devraient valoir pour tous.", "Pour d'autres, l'accord tient compte de liens particuliers, et y mettre fin peut abîmer la relation avec l'Algérie."],
+  d:[["Avec l'accord, pour les Algériens",[["Demander à faire venir sa famille","après 12 mois"],["Carte de 10 ans, si marié à un Français","après 1 an"],["Carte « talent »","pas accessible"]]],["Pour les autres étrangers, hors Union européenne",[["Demander à faire venir sa famille","après 18 mois"],["Carte de 10 ans, si marié à un Français","après 3 ans"],["Carte « talent »","possible"]]]],
+  g:"Le nombre exact est 649 991 au 31 décembre 2024, selon le ministère de l'Intérieur. Il est repris dans un rapport de l'Assemblée dont l'auteur souhaite mettre fin à ces règles à part. L'Insee compte autrement : 681 000 Algériens vivent en France en 2025, enfants compris.",
+  s:[["Assemblée nationale, rapport n° 1963","octobre 2025","https://www.assemblee-nationale.fr/dyn/opendata/RINFANR5L17B1963.html"],["Insee, étrangers par nationalité","juin 2026",IN+"2381750"]]},
+ 2958:{k:"34,5 jours",u:"C'est la durée moyenne de rétention en métropole en 2024.",
+  t:"Elle était de 17,5 jours en 2019. Il y a eu 16 222 placements en métropole en 2024.",
+  l:"Moyenne pour toutes les personnes retenues. Elle ne dit pas combien de personnes condamnées pour des faits graves atteignent les 90 jours.",
+  a:["En métropole, la durée moyenne a presque doublé entre 2019 et 2024. À 34,5 jours, elle reste sous la limite de 90 jours. En outre-mer, elle est bien plus courte.", "Pour certains, allonger la durée prive plus longtemps de liberté des personnes qui ont déjà purgé leur peine.", "Pour d'autres, l'allonger donne le temps d'obtenir les papiers nécessaires au départ de personnes dangereuses."],
+  d:[["Durée moyenne de rétention",[["Métropole, 2019","17,5 jours"],["Métropole, 2024","34,5 jours"],["Outre-mer, 2024","5,9 jours"]]],["Placements en 2024",[["Métropole","16 222"],["Outre-mer","13 893"],["Places dans les 27 centres","2 187"]]]],
+  g:"La rétention retient un étranger le temps d'organiser son départ. Ce n'est pas une peine de prison. Quand le rapport du Sénat a été publié, en octobre 2025, la durée maximale était de 90 jours, et de 180 jours pour les profils terroristes.",
+  s:[["Sénat, rapport sur la rétention","octobre 2025","https://www.senat.fr/rap/r25-004/r25-004-syn.pdf"],["Assemblée nationale, rapport n° 3178","septembre 2026","https://www.assemblee-nationale.fr/dyn/opendata/RINFANR5L17B3178.html"]]},
+ 1308:{k:"9 070 naissances",u:"à Mayotte en 2025. Trois bébés sur quatre ont une mère étrangère.",
+  t:"Plus d'un bébé sur deux a au moins un parent français.",
+  l:"La question porte sur les enfants dont les deux parents sont étrangers : moins d'un bébé sur deux.",
+  a:["La plupart des bébés nés à Mayotte ont une mère étrangère, mais plus de la moitié ont aussi au moins un parent français. Les naissances ont peu augmenté en 2025.", "Pour certains, un enfant né et élevé à Mayotte doit pouvoir devenir français comme ailleurs dans le pays.", "Pour d'autres, des règles plus strictes peuvent rendre l'île moins attirante pour l'immigration irrégulière."],
+  d:[["Mayotte en 2025",[["Naissances","9 070"],["Évolution sur un an","+ 1,8 %"],["Enfants par femme","3,5"],["Bébés dont la mère est étrangère","3 sur 4"],["Bébés avec au moins un parent français","plus de 1 sur 2"]]]],
+  g:"Une même naissance peut compter dans les deux dernières lignes : une mère étrangère et un père français, par exemple. Ces chiffres ne disent pas combien d'enfants deviennent français.",
+  s:[["Insee, naissances à Mayotte","février 2026",IN+"8743599"]]}
+};
+FI[697]=FI[1308];
+const nb=t=>esc(t).replace(/(\d) (?=\d|€|%|million|milliard)/g,'$1\u00a0');   // pas de coupure dans un nombre
+const fig=n=>{const f=FI[n];return f?`<div class="fk">${nb(f.k)}</div><p class="fu">${nb(f.u)}</p><p>${nb(f.t)}</p><p class="fnt"><strong>À garder en tête :</strong> ${nb(f.l)}</p>
+  <details class="figm"><summary>Comment lire ce chiffre</summary><p><strong>Ce que montrent les chiffres.</strong> ${nb(f.a[0])}</p><p><strong>Deux lectures possibles.</strong></p><ul><li>${nb(f.a[1])}</li><li>${nb(f.a[2])}</li></ul></details>
+  <details class="figm"><summary>Plus de détails</summary>${f.d.map(([h,l])=>`<table><caption>${esc(h)}</caption><tbody>${l.map(x=>`<tr><th scope="row">${nb(x[0])}</th><td>${nb(x[1])}</td></tr>`).join('')}</tbody></table>`).join('')}<p class="fnt">${nb(f.g)}</p></details>
+  <p class="fnt">Source : ${f.s.map(x=>`<a href="${x[2]}" target="_blank" rel="noopener">${esc(x[0])} ↗</a> (${esc(x[1])})`).join(' ; ')}</p>`:'';};
 const LVMAP={lfi:'LFI',ps:'SOC',verts:'ECOS',pcf:'GDR',renaissance:'EPR',modem:'DEM',horizons:'HOR',lr:'DR',rn:'RN'};
 Object.keys(QT).forEach(n=>Q[n]=QT[n]);   // questions tirées de tools/questions_theme.txt
 const MINV=8, IX={};DATA.V.forEach((v,i)=>IX[v.n]=i);
@@ -1136,6 +1244,7 @@ function rev(dir){
   vEl.className='rvd '+(a>0?'vdo':a<0?'vdn':'vds');vEl.textContent=a>0?'✔ OUI':a<0?'✗ NON':'SANS AVIS';
   document.getElementById('rtitle').textContent=m.q;
   document.getElementById('rctx').innerHTML=`<div style="font-size:.62rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)">Scrutin n° ${v.n} · ${fdate(v.d)}</div><div style="font-size:.79rem;color:var(--text);line-height:1.5;margin-top:3px">${resultTxt(v)}.${m.r?` ${SENS}`:''} ${esc(auteur(v))}</div><div style="font-size:.72rem;color:var(--muted);line-height:1.5;margin-top:5px">${esc(m.c)}${m.n?`<br>${esc(m.n)}`:''}</div>`;
+  document.getElementById('rfig').classList.toggle('off',!FI[v.n]);document.getElementById('rfigB').innerHTML=fig(v.n);
   const g=document.getElementById('pgrid');g.innerHTML='';
   GORD.forEach(k=>{
     const l=groupLine(k,cur);if(!l)return;
@@ -1146,7 +1255,7 @@ function rev(dir){
     g.appendChild(row);
   });
   document.getElementById('bnxt').textContent=cur+1>=NV?'Voir mes matches 🎯':'Question suivante →';
-  document.getElementById('rov').classList.add('open');
+  document.getElementById('rov').classList.add('open');document.querySelector('#rov .rpanel').scrollTop=0;
 }
 function nxtQ(){
   document.getElementById('rov').classList.remove('open');
@@ -1459,7 +1568,7 @@ function showRes(){
     item.innerHTML=`<div class="hq">${esc(Q[v.n].q)}</div><div class="hm"><span class="hvt" style="${VST(a)}">${VTX(a)}</span>
       ${same.length?`<span style="font-size:.6rem;color:var(--muted)">${a?'Avec':'Ont répondu oui'} :</span>${same.map(p=>`<span class="htag" style="color:var(--t-${p});border-color:${GM[p].c}55">${p}</span>`).join('')}`:''}
       ${diff.length?`<span style="font-size:.6rem;color:var(--muted)">${a?'Contre':'Ont répondu non'} :</span>${diff.map(p=>`<span class="htag" style="color:var(--muted);border-color:var(--border)">${p}</span>`).join('')}`:''}</div>
-      <details class="ctxd"><summary>Résultat du vote</summary><p>${resultTxt(v)}. ${esc(auteur(v))}</p>${Q[v.n].n?`<p>${esc(Q[v.n].n)}</p>`:''}</details>`;
+      <details class="ctxd"><summary>Résultat du vote</summary><p>${resultTxt(v)}. ${esc(auteur(v))}</p>${Q[v.n].n?`<p>${esc(Q[v.n].n)}</p>`:''}</details>${FI[v.n]?`<details class="figd"><summary>Le chiffre à connaître</summary><div class="fig">${fig(v.n)}</div></details>`:''}`;
     hd.appendChild(item);
   });
 }
