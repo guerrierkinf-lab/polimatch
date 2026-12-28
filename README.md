@@ -74,7 +74,8 @@ L'encart apparaît après la réponse, jamais avant (ni sur la carte, ni sous le
 2. Ne jamais écrire « donc », « seulement », « déjà », ni renvoyer à la réponse : le texte doit rester juste si la question est retournée (`r:1`).
 3. Donner l'année, une limite du chiffre (`l`) et la source primaire avec sa date de parution. Ne pas confondre « immigré » et « étranger ».
 4. Le volet « Plus de détails » (`d` et `g`) donne l'évolution, la répartition et les définitions. Mêmes règles, et chaque valeur doit se trouver dans une des sources de `s`.
-5. Relire une fois par an : les chiffres de l'Insee sur les impôts, le logement et la population sont remplacés chaque année.
+5. La mini-analyse (`a`) donne un constat tiré des chiffres, puis deux lectures opposées, de longueur proche, sans nommer de parti. La lecture plutôt de gauche et la lecture plutôt de droite passent en premier environ une fois sur deux chacune.
+6. Relire une fois par an : les chiffres de l'Insee sur les impôts, le logement et la population sont remplacés chaque année.
 
 ## Tester en local
 
