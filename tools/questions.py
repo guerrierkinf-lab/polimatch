@@ -1,4 +1,6 @@
-"""Lit tools/questions_theme.txt : {numéro de scrutin: (thème, question, contexte)}."""
+"""Lit tools/questions_theme.txt : {numéro de scrutin: (thème, question, contexte, retournée)}.
+
+retournée : le numéro est précédé d'un « - », « oui » veut dire voter CONTRE."""
 import os
 def lire():
     q={};th=None
@@ -6,8 +8,8 @@ def lire():
         l=l.strip()
         if not l or l[0]=='#':continue
         if l[0]=='[':th=l[1:-1];continue
-        n,a,c=l.split('|');n=int(n)
+        n,a,c=l.split('|');r=n[0]=='-';n=int(n.lstrip('-'))
         assert n not in q,f'scrutin {n} en double'
         assert th in('soc','sec','eco','env','imm','ins') and a.endswith('?'),l
-        q[n]=(th,a,c)
+        q[n]=(th,a,c,r)
     return q

@@ -31,7 +31,9 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 
 ## Règles de calcul
 
-- Réponse : +1 (oui) ou -1 (non). Position d'un groupe : majorité entre pour et contre, avec au moins 5 voix ; sinon pas de position. Le champ `positionMajoritaire` des données de l'Assemblée est faux dans certains cas : toujours recalculer à partir de `decompteVoix`.
+- Réponse : +1 (pour) ou -1 (contre), toujours dans le sens du vote, aussi dans `localStorage`. « Oui » veut dire pour, sauf pour les questions retournées (`r:1`), où « oui » veut dire contre ; `sg(k)` fait la traduction à la saisie et à l'affichage.
+- Équilibre : 86 questions sur 259 sont retournées et `draw()` garde le plus équilibré de 300 tirages, pour que répondre toujours « oui » ou toujours « non » ne rapproche d'aucun groupe. `python3 tools/biais.py` le contrôle et échoue hors de 40 à 60 % par groupe et par thème.
+- Position d'un groupe : majorité entre pour et contre, avec au moins 5 voix ; sinon pas de position. Le champ `positionMajoritaire` des données de l'Assemblée est faux dans certains cas : toujours recalculer à partir de `decompteVoix`.
 - Accord = part des votes communs où la réponse égale la position. Les abstentions et absences sont ignorées.
 - Niveaux : Coup de coeur à partir de 80 %, Super Like à partir de 65 %, Match à partir de 50 %, avec au moins 8 votes (`MINV`).
 - Députés : au moins 8 votes communs, classés par borne basse de Wilson.
@@ -52,14 +54,15 @@ python3 tools/inject_data.py data      # réécrit DATA et QT, et CC et CP si le
 
 ## Ajouter une question courte (thèmes, classique 50 et 100)
 
-1. Ajouter une ligne `numéro|question|en clair` sous le bon thème dans `tools/questions_theme.txt`. « Oui » doit toujours vouloir dire voter pour. Écrire à partir du texte officiel de l'amendement, pas de l'argumentaire de ses auteurs.
+1. Ajouter une ligne `numéro|question|en clair` sous le bon thème dans `tools/questions_theme.txt`. « Oui » veut dire voter pour. Avec un `-` devant le numéro, « oui » veut dire voter contre : la question doit alors être l'exact contraire du vote. Écrire à partir du texte officiel de l'amendement, pas de l'argumentaire de ses auteurs.
 2. Lancer `amendements.py`, `build_dataset.py` puis `inject_data.py`. Un même numéro d'amendement sert à plusieurs textes : `amendements.py` exige le même numéro, la même date, le même résultat et le même auteur, et s'arrête s'il reste un doute.
+3. Lancer `python3 tools/biais.py`. S'il échoue, retourner une ou plusieurs questions du thème.
 
 ## Changer une question du quiz classique de 25
 
 1. Choisir un scrutin sur https://www.assemblee-nationale.fr (scrutin public sur un texte entier ou un article, pas une motion de censure) et ajouter son numéro à `SEL` dans `tools/build_dataset.py`.
 2. Relancer les commandes ci-dessus.
-3. Ajouter sa fiche dans `Q` de `index.html` (lire le dossier législatif avant d'écrire la question et le contexte ; la question doit être précise et neutre).
+3. Ajouter sa fiche dans `Q` de `index.html` (lire le dossier législatif avant d'écrire la question et le contexte ; la question doit être précise et neutre ; `r:1` si « oui » veut dire voter contre), puis lancer `python3 tools/biais.py`.
 4. Choisir des votes qui divisent : sur beaucoup de textes, centre et droite votent pareil.
 
 ## Tester en local
@@ -70,9 +73,8 @@ python3 -m http.server 8000   # puis http://localhost:8000
 
 ## Limites connues
 
-- Dans les votes sur amendements, les groupes du centre ont voté contre la plupart des propositions retenues : un non à tout rapproche d'eux. C'est écrit dans la partie « Méthode » de l'application.
+- L'équilibre des questions n'est pas parfait : répondre toujours « oui » donne entre 39 et 60 % d'accord selon le groupe et le tirage (44 à 58 % pour le quiz classique de 25). Les groupes qui votent presque toujours ensemble (DEM, EPR et HOR surtout) restent difficiles à départager.
 - Aucun thème n'a 100 questions ; Sécurité, Immigration et Institutions en ont moins de 50.
-- Quiz classique de 25 : un oui à tout rapproche du bloc majoritaire, car la plupart des textes retenus ont été adoptés.
 - Pour certains textes (Corse, rétention, réponses immédiates), le contexte vient du texte déposé ou de la version finale ; la version votée peut différer.
 - La table des circonscriptions date de 2017 ; les communes fusionnées ou renommées depuis sont ajoutées à partir du Code officiel géographique, sauf une trentaine de cas douteux (le site propose alors le choix manuel).
 - Photos des députés : servies par l'Assemblée, avec repli sur les initiales.
