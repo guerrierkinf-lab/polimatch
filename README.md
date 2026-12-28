@@ -37,7 +37,7 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 - Position d'un groupe : majorité entre pour et contre, avec au moins 5 voix ; sinon pas de position. Le champ `positionMajoritaire` des données de l'Assemblée est faux dans certains cas : toujours recalculer à partir de `decompteVoix`.
 - Accord = part des votes communs où la réponse égale la position. Les abstentions et absences sont ignorées.
 - Niveaux : Coup de cœur à partir de 85 %, Super Like à partir de 75 %, Match à partir de 65 % (répondre au hasard donne environ 50 %).
-- Un groupe n'est classé (`ranked()`) que s'il a pris position sur au moins un tiers des questions répondues, et jamais moins de 8 (`minG()`). Toujours passer par `ranked()` pour désigner un groupe en tête. À moins de 5 points d'écart, les groupes sont affichés ensemble.
+- Un groupe n'est classé (`ranked()`) que s'il a pris position sur au moins la moitié des questions répondues (25 votes suffisent), et jamais moins de 8 (`minG()`). Toujours passer par `ranked()` pour désigner un groupe en tête. À moins de 5 points d'écart, les groupes sont affichés ensemble.
 - « Sans avis » vaut 0 : gardé dans `pm-partie`, jamais dans `pm-themes`, ignoré dans les calculs.
 - Le bouton « i » ne montre ni le résultat, ni l'auteur de l'amendement, ni le champ `n` de `Q` : ils s'affichent après la réponse. Ne pas mettre le résultat dans `c`, `m` ou `a`.
 - Députés : au moins 8 votes communs, classés par borne basse de Wilson.

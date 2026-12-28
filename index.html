@@ -563,7 +563,7 @@ input,select,textarea{font-size:16px!important}
     <div style="font-size:.74rem;color:var(--muted);line-height:1.7">
       Données : votes nominatifs publiés par l'Assemblée nationale (data.assemblee-nationale.fr), <strong style="color:var(--text)"><span id="mN">25</span> scrutins</strong> de 2024 à 2026, 17<sup>e</sup> législature.<br>
       La position d'un groupe est celle de la <strong style="color:var(--text)">majorité de ses voix exprimées</strong> (pour ou contre). Les abstentions et absences sont ignorées. Les députés sont rattachés à leur groupe actuel ; leurs votes sont ceux du jour du scrutin.<br>
-      Les textes retenus ne représentent pas toute l'activité parlementaire : un vote « pour » sur un ensemble de loi ne dit pas ce que l'on pense de chaque article. Ce n'est pas un sondage ni une consigne de vote.<br>Le quiz par thème et les quiz classiques de 50 et 100 questions utilisent surtout des votes sur des <strong style="color:var(--text)">amendements</strong>, des modifications proposées en cours de débat. <br>Pour ne favoriser aucun camp, une partie des questions est posée à l'inverse du vote (« Faut-il garder… » quand l'amendement supprimait) et chaque tirage est équilibré : répondre toujours « oui » ou toujours « non » donne environ 50 % d'accord avec chaque groupe. Le bouton « i » signale ces questions. Les groupes qui votent presque toujours ensemble restent difficiles à départager.<br>Un groupe n'est classé que s'il a pris position sur au moins un tiers des questions auxquelles tu as répondu, et jamais moins de 8. Les réponses « sans avis » ne comptent pas.<br><a href="https://github.com/guerrierkinf-lab/polimatch/issues/new" target="_blank" rel="noopener" style="color:inherit">Signaler une erreur ↗</a> (compte GitHub nécessaire)<br>La circonscription de ta ville vient de la table officielle du ministère de l'Intérieur (découpage inchangé depuis 2012) ; les communes fusionnées depuis et les codes postaux viennent de l'INSEE et de La Poste (publiés par Etalab) ; quelques communes peuvent manquer. Les groupes sont ceux de la 17<sup>e</sup> législature en décembre 2026.
+      Les textes retenus ne représentent pas toute l'activité parlementaire : un vote « pour » sur un ensemble de loi ne dit pas ce que l'on pense de chaque article. Ce n'est pas un sondage ni une consigne de vote.<br>Le quiz par thème et les quiz classiques de 50 et 100 questions utilisent surtout des votes sur des <strong style="color:var(--text)">amendements</strong>, des modifications proposées en cours de débat. <br>Pour ne favoriser aucun camp, une partie des questions est posée à l'inverse du vote (« Faut-il garder… » quand l'amendement supprimait) et chaque tirage est équilibré : répondre toujours « oui » ou toujours « non » donne environ 50 % d'accord avec chaque groupe. Le bouton « i » signale ces questions. Les groupes qui votent presque toujours ensemble restent difficiles à départager.<br>Un groupe n'est classé que s'il a pris position sur au moins la moitié des questions auxquelles tu as répondu (25 votes suffisent, et jamais moins de 8). Les réponses « sans avis » ne comptent pas.<br><a href="https://github.com/guerrierkinf-lab/polimatch/issues/new" target="_blank" rel="noopener" style="color:inherit">Signaler une erreur ↗</a> (compte GitHub nécessaire)<br>La circonscription de ta ville vient de la table officielle du ministère de l'Intérieur (découpage inchangé depuis 2012) ; les communes fusionnées depuis et les codes postaux viennent de l'INSEE et de La Poste (publiés par Etalab) ; quelques communes peuvent manquer. Les groupes sont ceux de la 17<sup>e</sup> législature en décembre 2026.
     </div>
   </div>
   <button class="btn" onclick="openEl('res')">Présidentielle 2027 : dates, candidats, programmes →</button>
@@ -782,9 +782,9 @@ function computeAll(){
     return {d,n:s.n,k:s.k,pct:s.pct,lb:wilson(s.pct/100,s.n)};
   }).filter(x=>x.n>=MINV);
 }
-// Un groupe n'est classé que s'il a pris position sur assez de questions répondues : 8 au moins, et un tiers.
-const minG=()=>Math.max(MINV,Math.ceil(ans.filter(x=>x).length/3));
-const ranked=()=>GORD.filter(g=>gScore[g]&&gScore[g].n>=minG()).sort((a,b)=>gScore[b].pct-gScore[a].pct);
+// Un groupe n'est classé que s'il a pris position sur la moitié des questions répondues (25 votes suffisent, 8 au moins).
+const minN=n=>Math.max(MINV,Math.min(25,Math.ceil(n/2))),minG=()=>minN(ans.filter(x=>x).length);
+const ranked=()=>GORD.filter(g=>gScore[g]&&gScore[g].n>=minG()).sort((a,b)=>gScore[b].pct-gScore[a].pct||gScore[b].n-gScore[a].n);   // à égalité, le plus de votes d'abord
 function tier(p,n){if(n<minG())return null;return p>=85?'c':p>=75?'s':p>=65?'m':null;}
 
 // ============================================================
@@ -960,7 +960,7 @@ function paintTh(){
 let rcFrom='ob',rcSave=null,delOk=false;
 function withL(l,a,f){const o=[L,NV,kind,rec,ans];setL(l,kind,rec);ans=a;const x=f();setL(o[0],o[2],o[3]);ans=o[4];return x;}
 function rcBars(l,t,max){
-  const sc=withL(l,l.map(i=>t[DATA.V[i].n]),()=>GORD.map(g=>({g,...scoreOf(i=>gPos(g,i))}))).filter(x=>x.n>=Math.max(MINV,Math.ceil(l.length/3))).sort((a,b)=>b.pct-a.pct);
+  const sc=withL(l,l.map(i=>t[DATA.V[i].n]),()=>GORD.map(g=>({g,...scoreOf(i=>gPos(g,i))}))).filter(x=>x.n>=minN(l.length)).sort((a,b)=>b.pct-a.pct);
   if(!sc.length)return `<p class="lbl2" style="margin:0">Pas encore assez de réponses : il en faut au moins ${MINV} pour comparer.</p>`;
   return sc.slice(0,max).map(x=>`<div class="crow" title="${esc(GM[x.g].n)} : ${x.k}/${x.n} votes dans le même sens"><span class="cdt2" style="background:${GM[x.g].c}"></span><span class="cnm">${x.g}</span><div class="ctr"><div class="cfill" style="background:${GM[x.g].c};width:${Math.round(x.pct)}%"></div></div><span class="cpct">${Math.round(x.pct)}%</span></div>`).join('');
 }
