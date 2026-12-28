@@ -349,6 +349,12 @@ input,select,textarea{font-size:16px!important}
 [data-theme=dark] .toast{background:#f1f3f7;color:#12141a}
 [data-theme=dark] .bm{border-color:#6b2f4b}
 .thb{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:1.1rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+/* ===== RENCARD ===== */
+body.rdon .stk{height:clamp(260px,calc(var(--H,100vh) - 262px),470px)}
+.rdt{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:.82rem;font-weight:600;line-height:1.35}.rdt:last-child{border-bottom:none;padding-bottom:0}
+.rdt>span:first-child{flex:1}.rdt small{display:block;font-size:.7rem;font-weight:500;color:var(--muted);margin-top:2px}
+.rdt .mind{font-size:.72rem;white-space:nowrap}
+.rdc{display:flex;gap:10px;width:100%}.rdc div{flex:1;background:var(--sub);border-radius:14px;padding:11px 8px;font-size:.7rem;line-height:1.4;color:var(--muted)}.rdc b{display:block;font-size:1.25rem;font-weight:800;color:var(--text)}
 /* ===== PAGE ÉLECTIONS ===== */
 .elmaj{font-size:.74rem;color:var(--muted);line-height:1.55}
 .eld{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--border)}.eld:last-child{border-bottom:none;padding-bottom:0}
@@ -380,6 +386,7 @@ input,select,textarea{font-size:16px!important}
     <div class="logo">polimatch</div>
     <button class="thb" onclick="togTheme()" aria-label="Mode nuit"></button>
   </div>
+  <div id="rdBar" class="off" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px"><strong id="rdBarT" style="font-size:.86rem;line-height:1.3"></strong><button class="btn-g" style="width:auto;flex:none;padding:10px 16px;font-size:.78rem" onclick="quitRdv()">Quitter</button></div>
   <div class="pgr"><div class="pgt"><div class="pgf" id="pgF"></div></div><div class="pgc" id="pgC"></div></div>
 </div>
 
@@ -492,6 +499,11 @@ input,select,textarea{font-size:16px!important}
     <div style="font-size:.83rem;color:var(--muted);line-height:1.6;max-width:330px" id="mSub"></div>
   </div>
   <div id="mArea"></div>
+  <div class="cbox">
+    <div class="slbl">Le rencard : vrai match ou coïncidence ?</div>
+    <p style="font-size:.84rem;line-height:1.55;margin-bottom:12px">Un match peut venir d'un seul sujet. Choisis un groupe et réponds à 18 autres questions, 3 par thème, pour voir si l'accord tient sur tout le reste.</p>
+    <div class="elths" id="rdChips"></div>
+  </div>
   <div class="cbox off" id="rcAsk">
     <div class="slbl">Récapitulatif par thème</div>
     <p style="font-size:.84rem;line-height:1.55;margin-bottom:12px" id="rcAskT"></p>
@@ -524,9 +536,20 @@ input,select,textarea{font-size:16px!important}
 <div class="sc off" id="gd">
   <button class="btn-g" style="width:auto;align-self:flex-start;padding:9px 16px" onclick="back2M()">← Retour</button>
   <div class="ddres" id="gdHero"></div>
+  <button class="btn" id="gdRdv" onclick="startRdv(gdG)"></button>
   <div class="cbox"><div class="slbl">Vote par vote : toi vs le groupe</div><div id="gdVotes"></div></div>
   <div class="cbox"><div class="slbl" id="gdDepT">Ses députés</div><div id="gdDeps" style="display:flex;flex-direction:column;gap:8px"></div><button class="btn-g" id="gdMore" style="margin-top:10px;display:none" onclick="moreDeps()">Voir plus</button></div>
   <button class="btn-g" onclick="back2M()">← Retour aux matches</button>
+</div>
+
+<div class="sc off" id="rd">
+  <button class="btn-g" style="width:auto;align-self:flex-start;padding:9px 16px" onclick="closeRdv()">← Retour aux matches</button>
+  <div class="ddres" id="rdHero"></div>
+  <div class="cbox"><div class="slbl">Sujet par sujet</div><div id="rdTh"></div></div>
+  <div class="cbox"><div class="slbl">Et les autres groupes ?</div><p class="lbl2" style="margin:0 0 12px">Les 3 groupes les plus proches de toi sur ces mêmes questions. Certains votent presque toujours pareil : un bon rencard avec l'un ressemble alors à un bon rencard avec l'autre.</p><div id="rdOth"></div></div>
+  <div class="cbox"><div class="slbl">Le rencard, question par question</div><div id="rdVotes"></div></div>
+  <div class="cbox"><div class="slbl">Comment on décide</div><p style="font-size:.76rem;color:var(--muted);line-height:1.6" id="rdMeth"></p></div>
+  <button class="btn" onclick="closeRdv()">Choisir un autre rencard</button>
 </div>
 
 <div class="sc off" id="res">
@@ -859,9 +882,10 @@ let showEach=true;
 // ============================================================
 const SK='pm-partie',TK='pm-themes';
 const ids=l=>l.map(i=>DATA.V[i].n).join();
-function saveQ(){try{localStorage.setItem(SK,JSON.stringify({q:ids(L),a:ans,e:showEach,d:myDep?myDep[0]:null,k:kind}));}catch(e){}
+function saveQ(){if(rdv){saveRdv(rdv.g,ans);return;}
+  try{localStorage.setItem(SK,JSON.stringify({q:ids(L),a:ans,e:showEach,d:myDep?myDep[0]:null,k:kind}));}catch(e){}
   if(kind){const t=loadT();t[vk(ans.length-1).n]=ans[ans.length-1];try{localStorage.setItem(TK,JSON.stringify(t));}catch(e){}}}
-function clearQ(){try{localStorage.removeItem(SK);}catch(e){}paintResume();}
+function clearQ(){try{localStorage.removeItem(SK);}catch(e){}clearRdv();paintResume();}
 function loadQ(){
   try{const s=JSON.parse(localStorage.getItem(SK));if(!s||typeof s.q!=='string')return null;
     const l=s.q.split(',').map(n=>IX[n]);   // ignorée si une des questions n'existe plus
@@ -916,7 +940,7 @@ function draw1(k,n){
   while(l.length<n){const t=Object.keys(TH).filter(t=>rest[t].length).sort((a,b)=>cnt[a]-cnt[b])[0];l.push(rest[t].pop());cnt[t]++;}
   return shuf(l);
 }
-function start(){setL(draw(pickK,pickN),pickK);go();}
+function start(){clearRdv();setL(draw(pickK,pickN),pickK);go();}
 
 // ============================================================
 // RÉCAPITULATIF PAR THÈME (réponses gardées sur l'appareil seulement)
@@ -1059,7 +1083,7 @@ function sw(dir){
   const c=document.getElementById('aC');if(!c)return;
   busy=true;document.getElementById('qiov').classList.remove('open');
   c.classList.add(dir==='non'?'fl':'fr');
-  setTimeout(()=>{c.remove();if(showEach)rev(dir);else{ans.push((dir==='oui'?1:-1)*sg(cur));saveQ();cur++;upPg();if(cur>=NV)calcM();else{document.getElementById('stk').appendChild(mk());busy=false;}}},340);
+  setTimeout(()=>{c.remove();if(showEach&&!rdv)rev(dir);else{ans.push((dir==='oui'?1:-1)*sg(cur));saveQ();cur++;upPg();if(cur>=NV)calcM();else{document.getElementById('stk').appendChild(mk());busy=false;}}},340);
 }
 function rev(dir){
   const v=vk(cur),m=Q[v.n],a=dir==='oui'?1:-1;
@@ -1157,6 +1181,7 @@ function depCard(x){
   return a;
 }
 function calcM(){
+  if(rdv){endRdv();return;}
   S('qz');document.getElementById('hdr').style.display='none';
   computeAll();
   const list=GORD.map(g=>({g,pct:gScore[g].pct,n:gScore[g].n,t:tier(gScore[g].pct,gScore[g].n)})).sort((a,b)=>b.pct-a.pct);
@@ -1205,6 +1230,7 @@ function calcM(){
     a.classList.toggle('off',!kind||rec||n<=NV);
     document.getElementById('rcAskT').textContent=`Tu as maintenant répondu à ${nq(n)} dans ${nth(d)}. Veux-tu voir toutes tes réponses par thème regroupées ?`;}
   document.getElementById('rsNew').textContent=kind||rec?'Faire un autre quiz':'🔄 Recommencer';
+  paintRdv();
   if(cr)confetti();
   V('ms');
 }
@@ -1212,16 +1238,8 @@ function calcM(){
 // ============================================================
 // DÉTAIL D'UN GROUPE
 // ============================================================
-function openGD(g){
-  gdG=g;const gm=GM[g],s=gScore[g],uid='gd_'+g;
-  S('ms');
-  document.getElementById('gdHero').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div style="width:13px;height:13px;border-radius:50%;background:${gm.c}"></div><div style="font-family:'DM Sans',sans-serif;font-size:1.15rem;font-weight:900">${gm.n}</div></div>
-    <div style="font-size:.7rem;color:var(--muted)">${gm.b} · ${DATA.N[g]} député·es${DATA.P[g]?` · président·e : ${esc(DATA.P[g])}`:''}</div>
-    <div id="gdHz"><div style="position:relative;width:180px;height:170px;margin:0 auto" class="hwrap">${hSVG(uid,gm.c,180,170)}<div id="dr_${uid}" style="position:absolute;top:0;left:0;width:180px;height:170px;pointer-events:none"></div></div></div>
-    <div class="ddv">${s.k} votes sur ${s.n} dans le même sens</div>
-    <div class="ddvs">Le % du cœur est la part des votes où tu aurais voté comme le groupe. Seuls les scrutins où le groupe a pris une position claire comptent.</div>`;
-  setTimeout(()=>animHeart(uid,gm.c,s.pct,180,170,true),80);
-  const vt=document.getElementById('gdVotes');vt.innerHTML='';
+function voteRows(g,vt){   // toi et le groupe, vote par vote, pour la liste L
+  const gm=GM[g];vt.innerHTML='';
   L.forEach((j,i)=>{const v=DATA.V[j];
     const p=gPos(g,i)*sg(i),a=ans[i]*sg(i),l=groupLine(g,i);
     const it=document.createElement('div');it.className='hi';
@@ -1233,6 +1251,18 @@ function openGD(g){
       <span style="font-size:.6rem;color:var(--muted)">${l?l.txt:''}</span></div>`;
     vt.appendChild(it);
   });
+}
+function openGD(g){
+  gdG=g;const gm=GM[g],s=gScore[g],uid='gd_'+g;
+  S('ms');
+  document.getElementById('gdHero').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div style="width:13px;height:13px;border-radius:50%;background:${gm.c}"></div><div style="font-family:'DM Sans',sans-serif;font-size:1.15rem;font-weight:900">${gm.n}</div></div>
+    <div style="font-size:.7rem;color:var(--muted)">${gm.b} · ${DATA.N[g]} député·es${DATA.P[g]?` · président·e : ${esc(DATA.P[g])}`:''}</div>
+    <div id="gdHz"><div style="position:relative;width:180px;height:170px;margin:0 auto" class="hwrap">${hSVG(uid,gm.c,180,170)}<div id="dr_${uid}" style="position:absolute;top:0;left:0;width:180px;height:170px;pointer-events:none"></div></div></div>
+    <div class="ddv">${s.k} votes sur ${s.n} dans le même sens</div>
+    <div class="ddvs">Le % du cœur est la part des votes où tu aurais voté comme le groupe. Seuls les scrutins où le groupe a pris une position claire comptent.</div>`;
+  setTimeout(()=>animHeart(uid,gm.c,s.pct,180,170,true),80);
+  voteRows(g,document.getElementById('gdVotes'));
+  {const d=loadRdv()[g];document.getElementById('gdRdv').textContent=!d?`Rencard avec ${g} : vrai match ou coïncidence ?`:d.a.length<d.l.length?`Reprendre le rencard avec ${g} (${d.a.length}/${d.l.length})`:`Revoir mon rencard avec ${g}`;}
   const arr=dScore.filter(x=>x.d[2]===g).sort((a,b)=>b.lb-a.lb);
   document.getElementById('gdDepT').textContent=`Les députés de ${g} les plus proches de toi (${arr.length}/${DATA.N[g]} ont voté sur au moins ${MINV} scrutins)`;
   gdList=arr;gdShown=0;document.getElementById('gdDeps').innerHTML='';moreDeps();
@@ -1246,6 +1276,91 @@ function moreDeps(){
   document.getElementById('gdMore').style.display=gdShown<gdList.length?'block':'none';
 }
 function back2M(){S('gd');S('res');V('ms');}
+
+// ============================================================
+// RENCARD : l'accord avec un groupe tient-il sur tous les thèmes ?
+// Mêmes règles pour les 11 groupes. Les réponses restent à part : ni les matches ni le récapitulatif ne changent.
+// ============================================================
+const RK='pm-rencards',RT=3;   // {groupe: {q: numéros de scrutin, a: réponses}} ; RT : questions par thème
+let rdv=null;   // rencard en cours : {g: groupe, m: [L, kind, rec, ans] du match, rendus à la sortie}
+function loadRdv(){
+  const o={};try{const t=JSON.parse(localStorage.getItem(RK))||{};GORD.forEach(g=>{const d=t[g];if(!d||typeof d.q!=='string'||!Array.isArray(d.a))return;
+    const l=d.q.split(',').map(n=>IX[n]);if(l.some(i=>i===undefined)||d.a.length>l.length||!d.a.every(x=>x===1||x===-1))return;o[g]={q:d.q,l,a:d.a};});}catch(e){}
+  return rdvMem=Object.assign({},rdvMem,o);
+}
+let rdvMem={};   // copie en mémoire, si le navigateur refuse localStorage
+function saveRdv(g,a){
+  const o=loadRdv();o[g]={q:ids(L),l:L,a:a.slice()};
+  try{localStorage.setItem(RK,JSON.stringify(Object.fromEntries(Object.keys(o).map(k=>[k,{q:o[k].q,a:o[k].a}]))));}catch(e){}
+}
+function clearRdv(){rdvMem={};try{localStorage.removeItem(RK);}catch(e){}}
+const posOf=(g,i)=>DIR[i][GORD.indexOf(g)];   // 1 = le groupe répond « oui » à la question posée, 0 = pas de position
+// 3 questions par thème où le groupe a une position, jamais vues d'abord. Parmi 300 tirages, garde celui où le groupe
+// répond « oui » aussi souvent que « non » : répondre pareil à tout donne alors environ 50 %, soit une coïncidence.
+function drawRdv(g,seen){
+  let b=null,bt=9e9;
+  for(let j=0;j<300;j++){
+    const l=[];Object.keys(TH).forEach(t=>{const p=shuf(POOL[t].filter(i=>posOf(g,i)));l.push(...p.filter(i=>!seen.has(i)).concat(p.filter(i=>seen.has(i))).slice(0,RT));});
+    const y=l.reduce((r,i)=>r+posOf(g,i),0)/l.length,t=tilt(l)+20*y*y;if(t<bt){b=l;bt=t;}
+  }
+  return shuf(b);
+}
+function startRdv(g){
+  const d=loadRdv()[g],t=loadT();
+  rdv={g,m:[L,kind,rec,ans]};
+  const seen=new Set(L.concat(Object.keys(t).map(n=>IX[n])));
+  setL(d?d.l:drawRdv(g,seen),'');ans=d?d.a.slice():[];cur=ans.length;busy=false;
+  if(cur>=NV){endRdv();return;}
+  S('ms');S('gd');
+  document.getElementById('rdBarT').textContent=`Rencard avec ${g}`;document.getElementById('rdBar').classList.remove('off');document.body.classList.add('rdon');
+  document.getElementById('hdr').style.display='flex';V('qz');
+  const old=document.getElementById('aC');if(old)old.remove();
+  upPg();document.getElementById('stk').appendChild(mk());
+}
+function backToMatch(){   // rend la partie du match et range l'écran de quiz
+  const m=rdv.m;rdv=null;setL(m[0],m[1],m[2]);ans=m[3];cur=NV;busy=false;
+  document.getElementById('rdBar').classList.add('off');document.body.classList.remove('rdon');document.getElementById('hdr').style.display='none';
+  document.getElementById('qiov').classList.remove('open');const c=document.getElementById('aC');if(c)c.remove();
+  S('qz');paintRdv();
+}
+function quitRdv(){if(!rdv||busy)return;backToMatch();V('ms');}
+function closeRdv(){S('rd');V('ms');}
+function paintRdv(){
+  const o=loadRdv();
+  document.getElementById('rdChips').innerHTML=GORD.slice().sort((a,b)=>gScore[b].pct-gScore[a].pct).map(g=>{const d=o[g];
+    return `<button type="button" class="chip" aria-label="Rencard avec ${esc(GM[g].n)}" onclick="startRdv('${g}')"><span class="cdt" style="background:${GM[g].c};margin-right:6px"></span>${g}${!d?'':d.a.length<d.l.length?` · ${d.a.length}/${d.l.length}`:` · ${Math.round(100*rdvK(g,d.l,d.a)/d.l.length)} % ✓`}</button>`;}).join('');
+}
+const rdvK=(g,l,a)=>l.filter((i,k)=>posOf(g,i)*(Q[DATA.V[i].n].r?-1:1)===a[k]).length;   // nombre d'accords
+// 18 questions : au hasard on tombe d'accord 9 fois ; 13 accords ou plus n'arrivent qu'une fois sur vingt.
+function verdict(k,n){return k/n>=.7?2:k*2>n?1:0;}
+function endRdv(){
+  const g=rdv.g,l=L,a=ans,gm=GM[g],s=gScore[g],m=!!tier(s.pct,s.n),uid='rd_'+g,n=l.length,k=rdvK(g,l,a),v=verdict(k,n),pct=Math.round(100*k/n);
+  const mL=rdv.m[0],mA=rdv.m[3],mK=rdv.m[1];backToMatch();S('ms');S('gd');
+  const by=(ll,aa,t)=>{const x=ll.map((i,j)=>j).filter(j=>POOL[t].includes(ll[j])&&posOf(g,ll[j]));return {n:x.length,k:rdvK(g,x.map(j=>ll[j]),x.map(j=>aa[j]))};};
+  const th=Object.keys(TH).map(t=>({t,r:by(l,a,t),m:by(mL,mA,t)})),nm=x=>x.map(y=>TH[y.t].l).join(', ');
+  const ok=th.filter(x=>x.r.k*2>x.r.n),ko=th.filter(x=>x.r.k*2<=x.r.n);
+  const tit=v===2?(m?'Vrai match !':'Bonne surprise !'):v===1?'C\'est partagé':m?'Plutôt une coïncidence':'Pas d\'atomes crochus';
+  let txt=v===2?'L\'accord tient sur l\'ensemble des sujets, pas seulement sur un thème.':v===1?'Vous êtes d\'accord un peu plus d\'une fois sur deux : c\'est trop peu pour conclure à un vrai match.':
+    'Vous n\'êtes pas plus souvent d\'accord que si tu avais répondu à pile ou face.'+(m?' Ton match vient surtout des questions sur lesquelles tu es tombé.':'');
+  if(mK){const o=th.filter(x=>x.t!==mK),kk=o.reduce((r,x)=>r+x.r.k,0),nn=o.reduce((r,x)=>r+x.r.n,0);
+    txt+=` Ton quiz portait seulement sur « ${TH[mK].l} ». En dehors de ce thème, vous êtes d'accord sur ${kk} questions sur ${nn}.`;}
+  document.getElementById('rdHero').innerHTML=`<div style="font-size:.8rem;font-weight:700;color:var(--muted)">Ton rencard avec</div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="flex:none;width:13px;height:13px;border-radius:50%;background:${gm.c}"></div><div style="font-size:1.1rem;font-weight:800">${gm.n}</div></div>
+    <div style="position:relative;width:150px;height:140px;margin:0 auto" class="hwrap">${hSVG(uid,gm.c,150,140)}</div>
+    <h1 style="font-size:1.5rem;font-weight:800;letter-spacing:-.5px;line-height:1.2">${tit}</h1>
+    <div class="ddvs" style="max-width:340px">${txt}</div>
+    <div class="rdc"><div><b>${s.n>=MINV?Math.round(s.pct)+' %':'?'}</b>au match<br>(${s.k} sur ${s.n})</div><div><b>${pct} %</b>au rencard<br>(${k} sur ${n})</div></div>
+    <div class="ddvs" style="max-width:340px">${ok.length?`<strong style="color:var(--text)">Plutôt d'accord :</strong> ${nm(ok)}.`:''}${ok.length&&ko.length?'<br>':''}${ko.length?`<strong style="color:var(--text)">Plutôt pas d'accord :</strong> ${nm(ko)}.`:''}</div>`;
+  setTimeout(()=>animHeart(uid,gm.c,pct,150,140,false),80);
+  document.getElementById('rdTh').innerHTML=th.map(x=>`<div class="rdt"><span>${TH[x.t].l}<small>${x.m.n?`Au match : ${x.m.k} sur ${x.m.n}`:'Pas abordé au match'}</small></span><span class="mind ${x.r.k*2>x.r.n?'my':'mn'}">${x.r.k} accord${x.r.k>1?'s':''} sur ${x.r.n}</span></div>`).join('');
+  const map={};l.forEach((i,j)=>map[DATA.V[i].n]=a[j]);
+  document.getElementById('rdOth').innerHTML=rcBars(l,map,3);
+  withL(l,a,()=>voteRows(g,document.getElementById('rdVotes')));
+  const T=loadT(),old=l.filter(i=>mL.includes(i)||T[DATA.V[i].n]).length;
+  document.getElementById('rdMeth').innerHTML=`Les questions sont tirées au hasard, ${RT} par thème, parmi les votes où ce groupe a pris une position claire. La règle est la même pour les 11 groupes, et le groupe répond aussi souvent « oui » que « non », ou presque. À partir de 70 % d'accord, c'est un vrai match ; à 50 % ou moins, pas mieux que le hasard.${old?` ${old>1?`${old} questions avaient déjà été posées`:'Une question avait déjà été posée'}, faute d'assez de votes de ce groupe.`:''}<br><br>Avec ${RT} questions par thème, le détail par sujet reste une indication. ${n} votes ne résument pas un parti : ce n'est pas une consigne de vote.`;
+  if(v===2)confetti();
+  V('rd');
+}
 
 // ============================================================
 // RÉSULTATS
@@ -1324,7 +1439,8 @@ function restart(keep){   // keep : retour à l'accueil sans effacer la partie e
   document.querySelectorAll('.chip.on,.vchip.on').forEach(c=>c.classList.remove('on'));
     document.getElementById('rov').classList.remove('open');document.getElementById('qiov').classList.remove('open');
   const old=document.getElementById('aC');if(old)old.remove();
-  ['qz','ms','gd','res','el','rc'].forEach(S);paintTh();V('ob');
+  rdv=null;document.getElementById('rdBar').classList.add('off');document.body.classList.remove('rdon');
+  ['qz','ms','gd','res','el','rc','rd'].forEach(S);paintTh();V('ob');
 }
 function V(id){const e=document.getElementById(id);if(!e)return;e.classList.remove('off');e.style.display='flex';window.scrollTo(0,0);}
 function S(id){const e=document.getElementById(id);if(!e)return;e.classList.add('off');e.style.display='none';}
