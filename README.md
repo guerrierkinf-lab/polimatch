@@ -27,7 +27,7 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 - Partie en cours : réponses gardées dans `localStorage` (`pm-partie`), sur l'appareil seulement. « Recommencer » les efface ; elles sont ignorées si une des questions n'existe plus.
 - Session : `L` (positions dans `DATA.V` des questions posées), `NV` (leur nombre), `ans` (réponses, dans l'ordre de `L`), `kind` (thème, ou vide en classique). `draw()` tire les questions : les 25 votes de base en classique, complétés en équilibrant les thèmes pour 50 et 100 ; par thème, les questions sans réponse d'abord.
 - Réponses par thème : gardées dans `localStorage` (`pm-themes`, `{numéro de scrutin: 1 ou -1}`), sur l'appareil seulement. Le récapitulatif est proposé, jamais imposé.
-- Rencard : après un match, 18 questions avec un groupe au choix (3 par thème, jamais vues d'abord, parmi ses votes à position claire). `drawRdv()` équilibre les « oui » et les « non » du groupe ; le vote des groupes reste caché jusqu'au verdict. `rdv` garde la partie du match pendant ce temps et la rend à la sortie. Réponses dans `localStorage` (`pm-rencards`), à part des matches et du récapitulatif, effacées par un nouveau quiz.
+- Rencard : après un match, 30 questions avec un groupe au choix (5 par thème, jamais vues d'abord, parmi ses votes à position claire). `drawRdv()` équilibre les « oui » et les « non » du groupe ; le vote des groupes reste caché jusqu'au verdict. `rdv` garde la partie du match pendant ce temps et la rend à la sortie. Réponses dans `localStorage` (`pm-rencards`), à part des matches et du récapitulatif, effacées par un nouveau quiz.
 - Mode nuit : variables CSS sous `:root[data-theme=dark]`, choix gardé dans `localStorage` (`pm-theme`), réglage du téléphone par défaut. Ne pas écrire de couleur en dur ; pour un texte à la couleur d'un groupe, utiliser `var(--t-XXX)` (contraste d'au moins 4,5 en mode jour).
 
 ## Règles de calcul
@@ -37,7 +37,7 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 - Position d'un groupe : majorité entre pour et contre, avec au moins 5 voix ; sinon pas de position. Le champ `positionMajoritaire` des données de l'Assemblée est faux dans certains cas : toujours recalculer à partir de `decompteVoix`.
 - Accord = part des votes communs où la réponse égale la position. Les abstentions et absences sont ignorées.
 - Niveaux : Coup de coeur à partir de 80 %, Super Like à partir de 65 %, Match à partir de 50 %, avec au moins 8 votes (`MINV`).
-- Rencard (`verdict()`) : vrai match à partir de 70 % d'accord sur les 18 questions, partagé au-dessus de 50 %, coïncidence à 50 % ou moins. Mêmes seuils pour les 11 groupes. En répondant au hasard, on obtient un vrai match environ une fois sur vingt.
+- Rencard (`verdict()`) : vrai match à partir de 70 % d'accord sur les 30 questions, partagé au-dessus de 50 %, coïncidence à 50 % ou moins. Mêmes seuils pour les 11 groupes. En répondant au hasard, on obtient un vrai match environ une fois sur cinquante.
 - Députés : au moins 8 votes communs, classés par borne basse de Wilson.
 - Groupe NI (non inscrits) exclu de la comparaison. Motions de censure exclues. Amendements acceptés seulement si leur texte officiel est retrouvé avec certitude (voir plus bas).
 - Le groupe UDR a deux identifiants d'organe (`PO872880` et `PO847173`), tous deux rattachés à UDR.

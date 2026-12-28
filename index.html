@@ -502,7 +502,7 @@ body.rdon .stk{height:clamp(260px,calc(var(--H,100vh) - 262px),470px)}
   <div id="mArea"></div>
   <div class="cbox">
     <div class="slbl">Le rencard : vrai match ou coïncidence ?</div>
-    <p style="font-size:.84rem;line-height:1.55;margin-bottom:12px">Un match peut venir d'un seul sujet. Choisis un groupe et réponds à 18 autres questions, 3 par thème, pour voir si l'accord tient sur tout le reste.</p>
+    <p style="font-size:.84rem;line-height:1.55;margin-bottom:12px">Un match peut venir d'un seul sujet. Choisis un groupe et réponds à 30 autres questions, 5 par thème (environ 4 minutes), pour voir si l'accord tient sur tout le reste.</p>
     <div class="elths" id="rdChips"></div>
   </div>
   <div class="cbox off" id="rcAsk">
@@ -1282,7 +1282,7 @@ function back2M(){S('gd');S('res');V('ms');}
 // RENCARD : l'accord avec un groupe tient-il sur tous les thèmes ?
 // Mêmes règles pour les 11 groupes. Les réponses restent à part : ni les matches ni le récapitulatif ne changent.
 // ============================================================
-const RK='pm-rencards',RT=3;   // {groupe: {q: numéros de scrutin, a: réponses}} ; RT : questions par thème
+const RK='pm-rencards',RT=5;   // {groupe: {q: numéros de scrutin, a: réponses}} ; RT : questions par thème
 let rdv=null;   // rencard en cours : {g: groupe, m: [L, kind, rec, ans] du match, rendus à la sortie}
 function loadRdv(){
   const o={};try{const t=JSON.parse(localStorage.getItem(RK))||{};GORD.forEach(g=>{const d=t[g];if(!d||typeof d.q!=='string'||!Array.isArray(d.a))return;
@@ -1296,7 +1296,7 @@ function saveRdv(g,a){
 }
 function clearRdv(){rdvMem={};try{localStorage.removeItem(RK);}catch(e){}}
 const posOf=(g,i)=>DIR[i][GORD.indexOf(g)];   // 1 = le groupe répond « oui » à la question posée, 0 = pas de position
-// 3 questions par thème où le groupe a une position, jamais vues d'abord. Parmi 300 tirages, garde celui où le groupe
+// RT questions par thème où le groupe a une position, jamais vues d'abord. Parmi 300 tirages, garde celui où le groupe
 // répond « oui » aussi souvent que « non » : répondre pareil à tout donne alors environ 50 %, soit une coïncidence.
 function drawRdv(g,seen){
   let b=null,bt=9e9;
@@ -1332,7 +1332,7 @@ function paintRdv(){
     return `<button type="button" class="chip" aria-label="Rencard avec ${esc(GM[g].n)}" onclick="startRdv('${g}')"><span class="cdt" style="background:${GM[g].c};margin-right:6px"></span>${g}${!d?'':d.a.length<d.l.length?` · ${d.a.length}/${d.l.length}`:` · ${Math.round(100*rdvK(g,d.l,d.a)/d.l.length)} % ✓`}</button>`;}).join('');
 }
 const rdvK=(g,l,a)=>l.filter((i,k)=>posOf(g,i)*(Q[DATA.V[i].n].r?-1:1)===a[k]).length;   // nombre d'accords
-// 18 questions : au hasard on tombe d'accord 9 fois ; 13 accords ou plus n'arrivent qu'une fois sur vingt.
+// 30 questions : au hasard on tombe d'accord 15 fois ; 21 accords ou plus n'arrivent qu'une fois sur cinquante environ.
 function verdict(k,n){return k/n>=.7?2:k*2>n?1:0;}
 function endRdv(){
   const g=rdv.g,l=L,a=ans,gm=GM[g],s=gScore[g],m=!!tier(s.pct,s.n),uid='rd_'+g,n=l.length,k=rdvK(g,l,a),v=verdict(k,n),pct=Math.round(100*k/n);
