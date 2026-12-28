@@ -4,6 +4,9 @@
 # Ces questions retournées évitent que répondre toujours oui ou toujours non rapproche d'un camp
 # (contrôlé par tools/biais.py). La phrase suit le texte officiel, pas l'exposé des auteurs.
 [eco]
+3486|Faut-il retirer des baisses de cotisations aux employeurs qui n'augmentent pas leurs salariés au SMIC ?|Sont visés ceux qui, deux ans de suite, n'accordent que les hausses légales du SMIC. Ils retrouveraient ces baisses en augmentant davantage ces salariés.
+3072|Faut-il garder la contribution sur les hauts revenus tant que le déficit public atteint au moins 3 % ?|Elle devait s'arrêter après l'année 2026. Le déficit est ce que l'État, la Sécurité sociale et les collectivités dépensent en plus de leurs recettes, comparé à la richesse du pays.
+5107|Faut-il suspendre la création de nouvelles agences et instances de l'État ?|Vote sur une proposition de résolution, qui n'a pas force de loi. Son but affiché est de rendre l'administration plus lisible.
 3089|Faut-il supprimer totalement l'impôt sur le revenu des heures supplémentaires ?|Aujourd'hui, elles sont exonérées d'impôt jusqu'à 7 500 € par an. L'amendement supprime ce plafond.
 -31|Faut-il garder l'avantage fiscal propre aux intermittents du spectacle ?|L'amendement abrogeait l'article 84 A du code général des impôts, présenté par ses auteurs comme la niche fiscale des intermittents.
 -50|Faut-il garder l'abattement fiscal de 40 % sur les dividendes ?|Quand un actionnaire choisit le barème de l'impôt sur le revenu, 40 % de ses dividendes ne sont pas comptés. L'amendement mettait fin à cet abattement.
@@ -56,6 +59,7 @@
 4438|Faut-il nationaliser ArcelorMittal France ?|L'État deviendrait propriétaire du sidérurgiste, au nom de la souveraineté industrielle. Coût estimé par la rapporteure du texte : 3 milliards d'euros. Vote sur l'ensemble du texte.
 3273|Faut-il rendre obligatoire l'affichage de l'origine des aliments ?|Vote sur l'ensemble de la proposition de loi, en première lecture. L'étiquette indiquerait systématiquement l'origine des denrées alimentaires.
 [env]
+7151|Faut-il imposer un prix plancher dans les contrats de vente des agriculteurs ?|Le prix payé par l'acheteur ne pourrait pas descendre sous un minimum. L'amendement ne dit pas comment ce minimum serait calculé.
 852|Faut-il interdire les « polluants éternels » (PFAS) dans certains produits du quotidien ?|Vote sur l'ensemble de la proposition de loi, en deuxième lecture. Elle vise notamment les cosmétiques et les vêtements, et fait payer les industriels qui rejettent ces substances dans l'eau.
 617|Faut-il autoriser l'épandage de pesticides par drone dans certains cas ?|Produits de biocontrôle, bio ou à faible risque, sur les terrains en forte pente, les bananeraies et certaines vignes. Ailleurs, des essais de trois ans au plus. Vote sur l'ensemble du texte.
 -149|Faut-il garder la TVA actuelle sur les transports de voyageurs ?|L'amendement la baissait à 5,5 % pour les trains, cars, bus et métros, mais pas pour l'avion.
@@ -107,6 +111,11 @@
 3959|Faut-il réduire la taxe sur le carburant de la police et de la gendarmerie ?|Le gazole et l'essence de leurs véhicules auraient un tarif réduit.
 3954|Faut-il étendre le remboursement partiel de la taxe sur le gazole aux transporteurs agricoles et forestiers ?|Ce remboursement existe déjà pour le transport routier de marchandises.
 [soc]
+-1214|Faut-il laisser les médecins s'installer où ils veulent ?|L'amendement exigeait une autorisation : automatique là où l'on manque de médecins ou pour remplacer un confrère de même spécialité, refusée ailleurs.
+8955|Faut-il créer une contribution payée par les médecins sur leurs dépassements d'honoraires ?|Un dépassement est la part du prix au-dessus du tarif de la Sécurité sociale. Le médecin en verserait 10 % à l'Assurance maladie.
+-597|Faut-il fixer au niveau national, et non dans chaque hôpital, le nombre minimum de soignants par patient ?|Le texte confiait ce calcul à la Haute Autorité de santé. L'amendement le confiait aux services de chaque hôpital.
+-7260|Faut-il garder la durée maximale du chômage après une rupture conventionnelle ?|C'est un départ négocié avec l'employeur. Le texte raccourcit cette durée, de 18 à 15 mois avant 55 ans par exemple. Vote sur l'ensemble du texte, en deuxième lecture.
+10062|Faut-il prolonger de deux ans l'encadrement des loyers dans les villes qui l'appliquent ?|Il devait s'arrêter en novembre 2026. Le texte change aussi les délais pour contester son loyer. Vote sur l'ensemble du texte, en deuxième lecture.
 187|Faut-il bloquer la hausse des cotisations retraite payées par les mairies et les hôpitaux publics ?|Le taux payé par ces employeurs pour la retraite de leurs agents resterait plafonné à 31,65 % en 2025.
 207|Retraités vivant à l'étranger : faut-il exiger un certificat de vie du consulat et étendre la CSG ?|Une autorité locale peut parfois faire ce certificat aujourd'hui. La CSG serait étendue à des retraités qui ne paient pas leurs impôts en France.
 258|Faut-il limiter à un jour les arrêts de travail prescrits en téléconsultation ?|La limite est de trois jours, avec des exceptions.
@@ -187,6 +196,7 @@
 6290|Faut-il préciser que la France doit dépenser « au minimum » 2,5 % de sa richesse pour la défense en 2030 ?|Le texte fixait déjà ce taux comme objectif. L'amendement en fait un plancher.
 6383|Faut-il créer une base navale à Mayotte ?|Elle serait installée dans le port de Longoni.
 [imm]
+3717|Faut-il verser 10 % de moins à l'Union européenne si l'accord avec le Mercosur est maintenu ?|C'est un accord de libre-échange avec des pays d'Amérique du Sud. Les prochains accords devraient être validés par les États membres avant de s'appliquer.
 -696|Faut-il garder à Mayotte un droit du sol plus strict que dans le reste du pays ?|Une règle adoptée en 2018 y ajoute une condition sur le séjour des parents. L'amendement la supprimait.
 -697|Faut-il garder le droit du sol à Mayotte ?|Un enfant né à Mayotte de parents étrangers peut devenir français, sous conditions. L'amendement supprimait cette possibilité.
 707|Faut-il exiger deux ans de séjour régulier des parents, au lieu d'un, pour le droit du sol à Mayotte ?|Le texte en discussion prévoyait un an pour les deux parents.
