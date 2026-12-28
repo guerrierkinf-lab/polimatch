@@ -733,7 +733,7 @@ const Q={
   src:[["Vie-publique — élections du 28 juin 2026","https://www.vie-publique.fr/en-bref/303820-nouvelle-caledonie-elections-provinciales-le-28-juin-2026"],["Les Nouvelles calédoniennes — le vote de l'Assemblée","https://www.lnc.nc/article/nouvelle-caledonie/politique/l-assemblee-approuve-le-report-des-provinciales-vote-final-au-senat-mercredi"],["Public Sénat — le vote définitif","https://www.publicsenat.fr/actualites/politique/nouvelle-caledonie-le-parlement-vote-definitivement-le-report-des-elections-provinciales"]]}
 };
 // « Le chiffre à connaître », montré seulement APRÈS la réponse (écran de réponse et résultats).
-// k chiffre, u ce qu'il compte (avec l'année), t complément, l limite du chiffre, a mini-analyse [constat, lecture, lecture opposée], d tableaux du volet « Plus de détails » [titre, lignes], g définitions, s sources [nom, date de parution, lien].
+// k chiffre, u ce qu'il compte (avec l'année), t complément, l limite du chiffre, a volet « Comment lire ce chiffre » [constat, lecture, lecture opposée], d tableaux du volet « Plus de détails » [titre, lignes], g définitions, s sources [nom, date de parution, lien].
 // Règles : décrire le sujet du vote, jamais l'effet attendu ; rester juste pour « oui » comme pour « non » ; voir README.
 const IN='https://www.insee.fr/fr/statistiques/';
 const FI={
@@ -825,7 +825,7 @@ const FI={
 FI[697]=FI[1308];
 const nb=t=>esc(t).replace(/(\d) (?=\d|€|%|million|milliard)/g,'$1\u00a0');   // pas de coupure dans un nombre
 const fig=n=>{const f=FI[n];return f?`<div class="fk">${nb(f.k)}</div><p class="fu">${nb(f.u)}</p><p>${nb(f.t)}</p><p class="fnt"><strong>À garder en tête :</strong> ${nb(f.l)}</p>
-  <details class="figm"><summary>Mini-analyse</summary><p><strong>Ce que montrent les chiffres.</strong> ${nb(f.a[0])}</p><p><strong>Deux lectures possibles.</strong></p><ul><li>${nb(f.a[1])}</li><li>${nb(f.a[2])}</li></ul></details>
+  <details class="figm"><summary>Comment lire ce chiffre</summary><p><strong>Ce que montrent les chiffres.</strong> ${nb(f.a[0])}</p><p><strong>Deux lectures possibles.</strong></p><ul><li>${nb(f.a[1])}</li><li>${nb(f.a[2])}</li></ul></details>
   <details class="figm"><summary>Plus de détails</summary>${f.d.map(([h,l])=>`<table><caption>${esc(h)}</caption><tbody>${l.map(x=>`<tr><th scope="row">${nb(x[0])}</th><td>${nb(x[1])}</td></tr>`).join('')}</tbody></table>`).join('')}<p class="fnt">${nb(f.g)}</p></details>
   <p class="fnt">Source : ${f.s.map(x=>`<a href="${x[2]}" target="_blank" rel="noopener">${esc(x[0])} ↗</a> (${esc(x[1])})`).join(' ; ')}</p>`:'';};
 const LVMAP={lfi:'LFI',ps:'SOC',verts:'ECOS',pcf:'GDR',renaissance:'EPR',modem:'DEM',horizons:'HOR',lr:'DR',rn:'RN'};
