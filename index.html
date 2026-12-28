@@ -278,8 +278,7 @@ body::before{display:none}
 #ms{position:relative}
 #ms::before{content:'';position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(160deg,#fd267a,#ff7854);border-radius:0 0 36px 36px;z-index:0}
 #ms>*{position:relative;z-index:1}
-#mTit{color:#fff;font-style:italic;font-weight:800;letter-spacing:-1px;text-shadow:0 2px 12px rgba(0,0,0,.18)}
-#mSub{color:rgba(255,255,255,.95)!important}
+#pyT,#pyK,#pyS{color:#fff!important}#pyT{letter-spacing:-1px;text-shadow:0 2px 12px rgba(0,0,0,.18)}
 .mbdg{font-size:.58rem}.bm{background:var(--pk);color:#fd267a;border:1px solid #ffc2d8}
 .mcard:hover{box-shadow:0 12px 30px rgba(33,38,46,.15)}
 .ddres,.ddv{color:var(--text)}
@@ -397,6 +396,13 @@ body.rdon .stk{height:clamp(240px,calc(var(--H,100vh) - 314px),470px)}
 .elsrc{display:inline-block;padding:8px 0 4px;font-size:.76rem;font-weight:600;color:var(--accent)}
 .elo{list-style:none;font-size:.82rem;line-height:1.5}.elo li{padding:7px 0;border-bottom:1px solid var(--border)}.elo li:last-child{border:none}.elo span{color:var(--muted);font-size:.76rem}
 .elp{font-size:.8rem;line-height:1.6;color:var(--txt2)}.elp a{color:var(--accent)}
+/* ===== PARTI LE PLUS PROCHE, TEST SANS LES NOMS ===== */
+.pyl{font-size:.8rem;font-weight:800;margin:16px 0 4px}.pyr{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border);font-size:.8rem;line-height:1.45}.pyr:last-child{border-bottom:none}
+.pyr a{color:var(--accent)}.pyr .mind{flex:none}.pyr small{display:block;font-size:.7rem;color:var(--muted);margin-top:2px}
+.pyb{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;min-height:44px;padding:10px 0;border:none;border-bottom:1px solid var(--border);background:none;font-family:inherit;font-size:.92rem;font-weight:800;text-align:left;cursor:pointer}.pyb:last-child{border-bottom:none}
+.pyb span{flex:none;font-size:.8rem;font-weight:700;color:var(--muted)}
+.btp{display:flex;gap:12px;align-items:flex-start;width:100%;margin-bottom:10px;padding:14px;border:1.5px solid var(--border);border-radius:14px;background:var(--sub);color:var(--text);font-family:inherit;font-size:.84rem;line-height:1.5;text-align:left;cursor:pointer}
+.btp i{flex:none;font-style:normal;font-size:1.15rem;line-height:1.3}.btp.on{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 1px var(--accent)}
 </style>
 </head>
 <body>
@@ -474,10 +480,17 @@ body.rdon .stk{height:clamp(240px,calc(var(--H,100vh) - 314px),470px)}
 </div>
 
 <!-- ÉLECTIONS -->
+<div class="sc off" id="bt">
+  <div style="display:flex;justify-content:space-between;align-items:center"><button class="btn-g" style="width:auto;padding:11px 18px" onclick="closeBt()">← Retour</button><button class="thb" type="button" role="switch" aria-label="Mode nuit" onclick="togTheme()"></button></div>
+  <div><h1 style="font-size:1.6rem;font-weight:800;line-height:1.2;letter-spacing:-.5px;margin-bottom:8px" id="btT"></h1><p class="elp" id="btS"></p></div>
+  <div id="btB"></div>
+</div>
+
 <div class="sc off" id="el">
   <div style="display:flex;justify-content:space-between;align-items:center"><button class="btn-g" style="width:auto;padding:11px 18px" onclick="closeEl()">← Retour</button><button class="thb" type="button" role="switch" aria-label="Mode nuit" onclick="togTheme()"></button></div>
   <div><h1 style="font-size:1.6rem;font-weight:800;line-height:1.2;letter-spacing:-.5px;margin-bottom:8px">Présidentielle 2027</h1><p class="elmaj" id="elMaj"></p></div>
   <div class="cbox"><div class="slbl">Les dates</div><div id="elDates"></div></div>
+  <div class="cbox"><div class="slbl">Choisir sans voir les noms</div><p class="elp" style="margin-bottom:12px">Choisis des thèmes, garde les propositions qui te plaisent, puis découvre de quels candidats elles viennent.</p><button class="btn" onclick="openBt('el')">Faire le test</button></div>
   <div class="cbox"><div class="slbl">Ce que proposent les candidats</div><p class="elp" id="elCrit" style="margin-bottom:12px"></p><div class="elths" id="elThs"></div><div id="elCands"></div></div>
   <div class="cbox"><div class="slbl">Les autres candidats déclarés</div><p class="elp" style="margin-bottom:8px">Par ordre alphabétique. Leur programme n'est pas encore résumé ici.</p><ul class="elo" id="elAutres"></ul></div>
   <div class="cbox"><div class="slbl">Les autres élections</div><div id="elAut2"></div></div>
@@ -526,10 +539,15 @@ body.rdon .stk{height:clamp(240px,calc(var(--H,100vh) - 314px),470px)}
 
 <div class="sc off" id="ms">
   <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">
-    <div style="font-size:2.5rem">🗳️</div>
-    <div style="font-family:'DM Sans',sans-serif;font-size:2rem;font-weight:900;line-height:1.1" id="mTit"></div>
-    <div style="font-size:.83rem;color:var(--muted);line-height:1.6;max-width:330px" id="mSub"></div>
+    <div class="slbl" style="margin:0" id="pyK"></div>
+    <div style="font-family:'DM Sans',sans-serif;font-size:1.8rem;font-weight:900;line-height:1.15" id="pyT"></div>
+    <div style="font-size:.86rem;color:var(--txt2);line-height:1.6;max-width:350px" id="pyS"></div>
   </div>
+  <div class="cbox" id="pyW"></div>
+  <div class="cbox" id="pyC"></div>
+  <div class="cbox" id="pyM"><div class="slbl">Tu penses déjà à un parti ?</div><p class="elp" style="margin-bottom:12px">Choisis-le pour voir si tes réponses vont dans son sens. Ce choix reste sur ton téléphone.</p><div class="elths" id="pyMc"></div><div id="pyMr" aria-live="polite"></div></div>
+  <div style="text-align:center"><h2 style="font-family:'DM Sans',sans-serif;font-size:1.3rem;font-weight:900;line-height:1.2" id="mTit"></h2>
+    <div style="font-size:.83rem;color:var(--muted);line-height:1.6;margin-top:6px" id="mSub"></div></div>
   <div id="mArea"></div>
   <div class="cbox">
     <div class="slbl">Le rencard : vrai match ou coïncidence ?</div>
@@ -654,8 +672,8 @@ const Q={
  1194:{th:'sec',q:"Faut-il adopter la loi contre le narcotrafic ?",
   c:"Un parquet national spécialisé, des quartiers d'isolement en prison et de nouveaux moyens d'enquête, comme l'activation d'appareils à distance.",
   m:["Création d'un parquet national anti-criminalité organisée (opérationnel en janvier 2026).","Lutte contre le blanchiment : fermeture temporaire de locaux par les préfets, gel administratif des fonds, présomption de blanchiment pour certaines opérations en crypto-actifs.","Quartiers dédiés aux détenus les plus dangereux, à régime d'isolement strict.","Enquête : « dossier coffre », activation à distance d'appareils, infiltration civile ; réduction de peine élargie aux « repentis ».","Recruter un mineur pour un trafic devient puni de 7 ans de prison ; interdictions de paraître sur les points de deal."],
-  a:[],n:"Loi promulguée le 13 juin 2025.",
-  src:[["Info.gouv.fr — ce qu'il faut retenir","https://www.info.gouv.fr/actualite/loi-contre-le-narcotrafic-ce-quil-faut-retenir"]]},
+  a:["Pour le texte : l'État doit se donner de nouveaux moyens face à des réseaux criminels très organisés (Sébastien Huyghe).", "Contre le texte : il réduit les libertés, et il faudrait d'abord recruter les enquêteurs qui manquent (Gabrielle Cathala)."],n:"Loi promulguée le 13 juin 2025.",
+  src:[["Assemblée nationale — débat avant le vote","https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2024-2025/deuxieme-seance-du-mardi-01-avril-2025"],["Info.gouv.fr — ce qu'il faut retenir","https://www.info.gouv.fr/actualite/loi-contre-le-narcotrafic-ce-quil-faut-retenir"]]},
  2653:{th:'env',q:"Faut-il adopter la loi énergie qui relance le nucléaire et suspend les nouveaux projets éoliens et solaires ?",
   c:"Texte venu du Sénat. Les députés y ont ajouté cet arrêt temporaire, ou moratoire, de l'éolien et du solaire.",
   m:["Relance du nucléaire, approuvée en séance.","Moratoire sur l'éolien et le photovoltaïque, proposé par LR et voté par le RN, ajouté contre l'avis du gouvernement."],
@@ -677,18 +695,18 @@ const Q={
  2958:{th:'imm',r:1,q:"Faut-il garder à 90 jours la rétention maximale des étrangers condamnés pour des faits graves ?",
   c:"La rétention n'est pas une peine : elle sert à préparer l'expulsion. Pour certains étrangers condamnés (terrorisme, meurtre…), le texte portait cette durée à 180 jours, voire 210.",
   m:["Durée maximale de rétention portée de 90 à 180 jours, voire 210 jours, sur le modèle des règles prévues en matière de terrorisme.","Cas visés : étrangers condamnés pour des crimes ou délits graves, interdits de territoire et présentant une menace pour l'ordre public.","L'appel contre une remise en liberté serait suspensif dans de nouveaux cas."],
-  a:[],n:"Le 7 août 2025, le Conseil constitutionnel a annulé l'allongement de la rétention. D'autres mesures sont restées, comme la prise d'empreintes sans consentement sous conditions.",
-  src:[["Sénat — texte déposé n° 298","https://www.senat.fr/leg/ppl24-298.html"],["LCP — l'allongement de la rétention censuré","https://lcp.fr/actualites/l-allongement-de-la-retention-des-etrangers-juges-dangereux-censure-par-le-conseil"]]},
+  a:["Pour le texte : un délai plus long aide à obtenir l'accord du pays d'origine, sans lequel l'expulsion est impossible (Xavier Albertini).", "Contre le texte : presque toutes les expulsions ont lieu dans les premiers jours. Le blocage vient des pays d'origine, pas de la durée (Jérémie Iordanoff)."],n:"Le 7 août 2025, le Conseil constitutionnel a annulé l'allongement de la rétention. D'autres mesures sont restées, comme la prise d'empreintes sans consentement sous conditions.",
+  src:[["Assemblée nationale — débat avant le vote","https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-extraordinaire-de-2024-2025/premiere-seance-du-mardi-08-juillet-2025"],["Sénat — texte déposé n° 298","https://www.senat.fr/leg/ppl24-298.html"],["LCP — l'allongement de la rétention censuré","https://lcp.fr/actualites/l-allongement-de-la-retention-des-etrangers-juges-dangereux-censure-par-le-conseil"]]},
  4758:{th:'soc',q:"Faut-il adopter le budget de la Sécurité sociale pour 2026 (avec la suspension de la réforme des retraites) ?",
   c:"Il suspend cette réforme jusqu'en janvier 2028, relève les dépenses de santé, augmente la CSG sur des revenus du capital et taxe les mutuelles. Déficit prévu : 18 à 19,5 milliards d'euros.",
   m:["Hausse de l'âge légal à 64 ans et allongement des trimestres suspendus jusqu'en janvier 2028.","Dépenses de santé (Ondam) relevées de +1,6 % à +3 % ; déficit de la Sécu estimé entre 18 et 19,5 milliards d'euros.","Arrêts de travail limités à un mois pour une première prescription ; le gouvernement renonce à doubler les franchises médicales.","Nouveau congé de naissance ; CSG en hausse de 1,4 point sur dividendes et plus-values ; surtaxe d'un milliard d'euros sur les mutuelles."],
-  a:[],n:"Vote final : 247 pour, 232 contre, 90 abstentions.",
-  src:[["LCP — principales mesures du budget de la Sécu","https://lcp.fr/actualites/les-principales-mesures-du-budget-de-la-secu-definitivement-adopte-par-l-assemblee"]]},
+  a:["Pour le texte : le rejeter ferait perdre la suspension de la réforme des retraites et la hausse du budget des hôpitaux (Océane Godard).", "Contre le texte : la taxe sur les mutuelles retombera sur les assurés (Nicolas Sansu). D'autres lui reprochent de laisser filer le déficit (Agnès Firmin Le Bodo)."],n:"Vote final : 247 pour, 232 contre, 90 abstentions.",
+  src:[["Assemblée nationale — débat avant le vote","https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2025-2026/premiere-seance-du-mardi-16-decembre-2025"],["LCP — principales mesures du budget de la Sécu","https://lcp.fr/actualites/les-principales-mesures-du-budget-de-la-secu-definitivement-adopte-par-l-assemblee"]]},
  6023:{th:'eco',r:1,q:"Faut-il rejeter la loi qui renforce les contrôles et les sanctions contre les fraudes sociales et fiscales ?",
   c:"France Travail pourrait suspendre des allocations jusqu'à trois mois sur des indices sérieux de fraude. Les biens d'entreprises soupçonnées de travail dissimulé pourraient être saisis.",
   m:["Le directeur de France Travail peut suspendre des allocations jusqu'à trois mois en cas d'« indices sérieux de manœuvres frauduleuses ».","Sanctions renforcées : amende d'au moins le triple des sommes indûment perçues ; un faux arrêt de travail peut être puni de 3 ans de prison et 50 000 €.","« Flagrance sociale » : saisie conservatoire des actifs d'entreprises soupçonnées de travail dissimulé, après un délai de 48 heures.","Compte de formation (CPF) mieux encadré ; indemnité chômage versée sur un compte français ou de l'espace SEPA."],
-  a:[],n:"Le texte doit rapporter 1 à 2 milliards d'euros. Il a été promulgué le 25 juin 2026.",
-  src:[["LCP — ce que contient le texte","https://lcp.fr/actualites/lutte-contre-les-fraudes-controles-sanctions-ce-que-contient-le-texte-mis-au-vote-ce"]]},
+  a:["Pour le texte : l'argent détourné manque aux services publics et à ceux qui en ont besoin (Annie Vidal).", "Contre le texte : il vise surtout la fraude sociale et ne s'attaque pas assez à la fraude fiscale (Emmanuel Maurel)."],n:"Le texte doit rapporter 1 à 2 milliards d'euros. Il a été promulgué le 25 juin 2026.",
+  src:[["Assemblée nationale — débat avant le vote","https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2025-2026/deuxieme-seance-du-mardi-07-avril-2026"],["LCP — ce que contient le texte","https://lcp.fr/actualites/lutte-contre-les-fraudes-controles-sanctions-ce-que-contient-le-texte-mis-au-vote-ce"]]},
  6736:{th:'sec',r:1,q:"Faut-il refuser d'ajouter 36 milliards d'euros à la loi de programmation militaire ?",
   c:"Le texte vise surtout les munitions et les drones, d'ici 2030. Il crée aussi un « état d'alerte de sécurité nationale » qui permet de déroger à des normes d'urbanisme et d'environnement.",
   m:["+36 milliards d'euros pour les armées : 436 milliards prévus d'ici 2030, avec un montant à valider chaque année en loi de finances.","L'effort porte sur les munitions et les drones ; le format des armées ne change pas.","L'article 21 crée un « état d'alerte de sécurité nationale » permettant de déroger à certaines normes d'urbanisme et d'environnement.","Des opérateurs privés, dont les aéroports, pourront neutraliser des drones."],
@@ -715,8 +733,8 @@ const Q={
  8279:{th:'sec',r:1,q:"Faut-il rejeter la loi sur l'ordre public (amendes, protoxyde d'azote, caméras) ?",
   c:"Elle prévoit plus d'amendes forfaitaires, l'interdiction du protoxyde d'azote aux particuliers, des lecteurs de plaques et l'analyse par algorithme d'images de vidéosurveillance.",
   m:["Usage renforcé des amendes forfaitaires délictuelles, avec une hausse prévue pour l'usage de stupéfiants.","Interdiction générale de la vente de protoxyde d'azote aux particuliers (au 1er février 2027).","Lecteurs automatiques de plaques d'immatriculation pour retrouver les auteurs de cambriolages et enquêter sur les disparitions.","Prolongation et élargissement de l'expérimentation de la vidéoprotection algorithmique ; sécurité privée autorisée à inspecter visuellement véhicules et coffres lors des grands événements."],
-  a:[],n:"Mesures présentées par le ministre de l'Intérieur lors de l'adoption définitive ; la version votée en première lecture peut différer. Loi du 18 août 2026. Le Conseil constitutionnel en a annulé une partie le 14 août.",
-  src:[["Vie-publique — discours du ministre","https://www.vie-publique.fr/discours/304146-laurent-nunez-21072026"],["Vie-publique — dossier législatif","https://www.vie-publique.fr/dossierlegislatif/JORFDOLE000053715760"],["Conseil constitutionnel — décision du 14 août 2026","https://www.conseil-constitutionnel.fr/decision/2026/2026915DC.htm"]]},
+  a:["Pour le texte : une réponse ferme est nécessaire face aux incivilités et à la délinquance du quotidien (Christophe Marion).", "Contre le texte : il privilégie l'affichage. Le protoxyde d'azote relève aussi de la santé publique, et le bilan des caméras à algorithme est mitigé (Roger Vicot)."],n:"Mesures présentées par le ministre de l'Intérieur lors de l'adoption définitive ; la version votée en première lecture peut différer. Loi du 18 août 2026. Le Conseil constitutionnel en a annulé une partie le 14 août.",
+  src:[["Assemblée nationale — débat avant le vote","https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-extraordinaire-de-2025-2026/premiere-seance-du-mercredi-15-juillet-2026"],["Vie-publique — discours du ministre","https://www.vie-publique.fr/discours/304146-laurent-nunez-21072026"],["Vie-publique — dossier législatif","https://www.vie-publique.fr/dossierlegislatif/JORFDOLE000053715760"],["Conseil constitutionnel — décision du 14 août 2026","https://www.conseil-constitutionnel.fr/decision/2026/2026915DC.htm"]]},
  8431:{th:'soc',q:"Faut-il interdire les réseaux sociaux aux moins de 15 ans ?",
   c:"Les plateformes devraient vérifier l'âge de leurs utilisateurs et refuser les moins de 15 ans.",
   m:["Interdiction des réseaux sociaux aux moins de 15 ans : dès le 1er septembre pour les nouveaux comptes, au 1er janvier 2027 pour les comptes existants.","Les plateformes doivent vérifier l'âge de leurs utilisateurs.","Le texte interdit aussi le téléphone portable au lycée."],
@@ -738,8 +756,8 @@ const Q={
  3054:{th:'ins',q:"Faut-il faire confiance au gouvernement de François Bayrou ?",
   c:"Le Premier ministre avait engagé la responsabilité de son gouvernement sur sa politique budgétaire. S'il n'obtenait pas la majorité, il devait démissionner.",
   m:["« Oui » = accorder la confiance au gouvernement ; « non » = la refuser.","Si la confiance est refusée, la Constitution impose la démission du gouvernement."],
-  a:[],n:"La confiance a été refusée et le gouvernement a démissionné. Vote du 8 septembre 2025 (article 49, alinéa 1 de la Constitution).",
-  src:[["LCP — chute du gouvernement Bayrou","https://lcp.fr/actualites/chute-du-gouvernement-l-assemblee-nationale-a-refuse-la-confiance-a-francois-bayrou"]]},
+  a:["Pour la confiance : la dette, 3 415 milliards d'euros, menace l'indépendance du pays et ses services publics (François Bayrou).", "Contre la confiance : ce camp a lui-même creusé la dette, et l'effort pèserait sur les plus modestes (Boris Vallaud)."],n:"La confiance a été refusée et le gouvernement a démissionné. Vote du 8 septembre 2025 (article 49, alinéa 1 de la Constitution).",
+  src:[["Public Sénat — le vote de confiance","https://www.publicsenat.fr/actualites/politique/vote-de-confiance-lassemblee-nationale-se-prononce-contre-entrainant-la-chute-du-gouvernement-bayrou"],["Aleteia — les prises de parole","https://fr.aleteia.org/2025/09/08/vote-de-confiance-le-gouvernement-bayrou-renverse/"],["LCP — chute du gouvernement Bayrou","https://lcp.fr/actualites/chute-du-gouvernement-l-assemblee-nationale-a-refuse-la-confiance-a-francois-bayrou"]]},
  2880:{th:'soc',q:"Faut-il adopter la loi contre l'antisémitisme dans l'enseignement supérieur ?",
   c:"Formation obligatoire, signalement des actes antisémites et section disciplinaire commune à chaque région académique.",
   m:["Formation à la lutte contre l'antisémitisme et le racisme obligatoire pour les enseignants et personnels d'éducation.","Mission « Égalité et diversité » dans chaque établissement.","Obligation de signaler les actes antisémites pour les présidents d'établissement et l'ensemble des personnels.","Section disciplinaire commune à chaque région académique, créée par le recteur."],
@@ -755,13 +773,13 @@ const Q={
  8611:{th:'imm',q:"Faut-il rétablir des contrôles aux frontières intérieures de Schengen pour les ressortissants de pays tiers ?",
   c:"Résolution du RN, sans force de loi. Un pays tiers est un pays hors de l'Union européenne et de l'espace Schengen. Les contrôles auraient lieu « là où c'est nécessaire ».",
   m:["Demande au gouvernement de réviser l'espace Schengen en instaurant une « double frontière nationale et européenne ».","Invite à rétablir des contrôles « là où c'est nécessaire » au passage des frontières intérieures par des ressortissants d'États tiers.","Motif invoqué par l'auteure, la députée Manon Bouquin : la faiblesse des frontières extérieures et l'afflux migratoire à Ceuta."],
-  a:[],n:"Texte inscrit à la journée réservée au RN (8 octobre 2026). Résolution symbolique, rejetée.",
-  src:[["LCP — les textes du RN le 8 octobre","https://lcp.fr/actualites/info-lcp-les-textes-que-le-rassemblement-national-defendra-a-l-assemblee-lors-de-sa"]]},
+  a:["Pour le texte : la fin des contrôles intérieurs supposait une frontière extérieure bien tenue, ce qui n'est plus le cas (Matthieu Bloch).", "Contre le texte : le droit européen permet déjà de rétablir des contrôles pour un temps, sans en faire une règle durable (Michel Castellani)."],n:"Texte inscrit à la journée réservée au RN (8 octobre 2026). Résolution symbolique, rejetée.",
+  src:[["Assemblée nationale — débat avant le vote","https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/deuxieme-seance-du-jeudi-08-octobre-2026"],["LCP — les textes du RN le 8 octobre","https://lcp.fr/actualites/info-lcp-les-textes-que-le-rassemblement-national-defendra-a-l-assemblee-lors-de-sa"]]},
  8610:{th:'eco',q:"Faut-il donner la priorité aux productions françaises dans les achats publics ?",
   c:"Résolution du RN, sans force de loi : elle demande un critère de « priorité nationale » quand l'État et les collectivités achètent.",
   m:["Demande de créer un critère de « priorité nationale » dans la commande publique.","Argument de son auteur, le député Alexandre Loubet : une part de l'argent public finance des productions et technologies réalisées à l'étranger."],
-  a:[],n:"Texte inscrit à la journée réservée au RN (8 octobre 2026). Résolution symbolique, rejetée.",
-  src:[["LCP — les textes du RN le 8 octobre","https://lcp.fr/actualites/info-lcp-les-textes-que-le-rassemblement-national-defendra-a-l-assemblee-lors-de-sa"]]},
+  a:["Pour le texte : l'argent public doit soutenir les emplois et la production situés en France (Alexandre Loubet).", "Contre le texte : la moitié des marchés vont déjà à une entreprise située à moins de 49 km. Dans certains secteurs, c'est l'offre française qui manque (Thomas Lam)."],n:"Texte inscrit à la journée réservée au RN (8 octobre 2026). Résolution symbolique, rejetée.",
+  src:[["Assemblée nationale — débat avant le vote","https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/premiere-seance-du-jeudi-08-octobre-2026"],["LCP — les textes du RN le 8 octobre","https://lcp.fr/actualites/info-lcp-les-textes-que-le-rassemblement-national-defendra-a-l-assemblee-lors-de-sa"]]},
  9202:{th:'soc',q:"Faut-il donner un statut de fonctionnaire aux accompagnants d'élèves handicapés (AESH) ?",
   c:"Ils sont aujourd'hui sous contrat. Pour : réduire la précarité (1 030 € net par mois en moyenne, selon la rapporteure). Contre : un coût estimé à plus de 4 milliards d'euros par an.",
   m:["Création d'un corps de fonctionnaires de catégorie B, recrutés par concours dans chaque académie.","Les agents déjà en poste deviendraient fonctionnaires stagiaires, avec une formation en alternance et un tutorat."],
@@ -1329,7 +1347,7 @@ function calcM(){
   const list=GORD.map(g=>({g,pct:gScore[g].pct,n:gScore[g].n,t:tier(gScore[g].pct,gScore[g].n)})).sort((a,b)=>b.pct-a.pct);
   const hit=list.filter(x=>x.t),rest=list.filter(x=>!x.t);
   const cr=hit.filter(x=>x.t==='c').length,su=hit.filter(x=>x.t==='s').length,ma=hit.filter(x=>x.t==='m').length,tot=hit.length;
-  document.getElementById('mTit').textContent=tot?`${tot} match${tot>1?'es':''} trouvé${tot>1?'s':''} !`:'Pas de match net';const few=!ranked().length;
+  document.getElementById('mTit').textContent=tot?`Tes ${tot>1?tot+' matches':'matches'} à l'Assemblée`:'Pas de match net';paintPy();const few=!ranked().length;
   let sub='';
   if(cr)sub+=`❤️ ${cr} coup${cr>1?'s':''} de cœur. `;
   if(su)sub+=`⭐ ${su} super like${su>1?'s':''}. `;
@@ -1598,7 +1616,7 @@ function restart(keep){   // keep : retour à l'accueil sans effacer la partie e
     document.getElementById('rov').classList.remove('open');document.getElementById('qiov').classList.remove('open');
   const old=document.getElementById('aC');if(old)old.remove();
   rdv=null;document.getElementById('rdBar').classList.add('off');document.body.classList.remove('rdon');
-  ['qz','ms','gd','res','el','rc','rd'].forEach(S);paintTh();V('ob');
+  ['qz','ms','gd','res','el','bt','rc','rd'].forEach(S);paintTh();V('ob');
 }
 function V(id){const e=document.getElementById(id);if(!e)return;e.classList.remove('off');e.style.display='flex';window.scrollTo(0,0);}
 function S(id){const e=document.getElementById(id);if(!e)return;e.classList.add('off');e.style.display='none';}
@@ -1768,10 +1786,135 @@ function openEl(from){
   document.getElementById('elAut2').innerHTML=EL.autres2.map(row).join('');
   document.getElementById('elCrit').textContent=`Choisis un thème pour comparer. Ordre alphabétique. Ces ${EL.c.length} candidats sont ceux testés dans un même sondage national en décembre 2026 (source en bas de page). Ce critère ne dit rien de la qualité des autres candidatures.`;
   document.getElementById('elAutres').innerHTML=EL.o.map(x=>`<li>${esc(x[0])} <span>· ${esc(x[1])}</span></li>`).join('')+'<li>Xavier Bertrand <span>· Nous France. A dit vouloir être candidat, annonce officielle attendue.</span></li>';
-  document.getElementById('elMeth').innerHTML=`Un court résumé par candidat et par thème, avec sa source. Il ne remplace pas la lecture du programme, qui peut changer. PoliMatch ne soutient aucun candidat, et <strong>tes réponses au quiz ne servent pas à en recommander un</strong> : elles comparent des votes de députés, pas des programmes.<br><br>Dates : ${lnk('https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1','Élysée')}, ${lnk('https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=fr','Service-public')}, ${lnk('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/','Toute l\'Europe')}.<br>Parrainages : ${lnk('https://blog.landot-avocats.net/2026/12/23/parrainages-2027-la-chasse-aux-500-signatures-sera-bientot-ouverte-avec-un-nouveau-mode-demploi-mise-a-jour-des-nouvelles-dates-de-la-presidentielle/','cabinet Landot, avec les textes de loi')}.<br>Candidats : ${lnk(LC+'presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932','LCP')}, ${lnk(PS+'election-presidentielle-2027-qui-sont-les-candidats-declares-ou-presque','Public Sénat')}, ${lnk('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/','Toute l\'Europe')}. Les médias ne comptent pas tous le même nombre de candidats.<br>Choix des 13 candidats : ${lnk('https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf','notice déposée à la Commission des sondages')}.<br>Propositions : uniquement les sites et documents des candidats ou de leur parti, et des médias identifiés. Sources relues les 27 et 28 décembre 2026.`;
+  document.getElementById('elMeth').innerHTML=`Un court résumé par candidat et par thème, avec sa source. Il ne remplace pas la lecture du programme, qui peut changer. PoliMatch ne soutient aucun candidat, et <strong>tes réponses au quiz ne servent pas à en recommander un</strong> : elles comparent des votes de députés, pas des programmes. Après le quiz, on t'indique seulement quel candidat est soutenu par les partis proches de tes réponses. Le test sans les noms compte les propositions que tu as gardées, toutes au même poids.<br><br>Dates : ${lnk('https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1','Élysée')}, ${lnk('https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=fr','Service-public')}, ${lnk('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/','Toute l\'Europe')}.<br>Parrainages : ${lnk('https://blog.landot-avocats.net/2026/12/23/parrainages-2027-la-chasse-aux-500-signatures-sera-bientot-ouverte-avec-un-nouveau-mode-demploi-mise-a-jour-des-nouvelles-dates-de-la-presidentielle/','cabinet Landot, avec les textes de loi')}.<br>Candidats : ${lnk(LC+'presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932','LCP')}, ${lnk(PS+'election-presidentielle-2027-qui-sont-les-candidats-declares-ou-presque','Public Sénat')}, ${lnk('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/','Toute l\'Europe')}. Les médias ne comptent pas tous le même nombre de candidats.<br>Choix des 13 candidats : ${lnk('https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf','notice déposée à la Commission des sondages')}.<br>Propositions : uniquement les sites et documents des candidats ou de leur parti, et des médias identifiés. Sources relues les 27 et 28 décembre 2026.`;
   elCands();V('el');
 }
 function closeEl(){S('el');V(elFrom);}
+
+// ============================================================
+// PARTI LE PLUS PROCHE (haut de l'écran des matches)
+// ============================================================
+// PY : groupe -> [parti, candidat (nom dans EL.c) ou '', soutien, source, url]. À relire avec EL.
+const PY={
+  LFI:['La France insoumise','Mélenchon','Candidat du parti.','LCP',LC+'presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841'],
+  GDR:['Parti communiste','Roussel','Candidat du parti. Ce groupe compte aussi des élus d\'outre-mer qui ne sont pas communistes.','Site de campagne','https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions'],
+  ECOS:['Les Écologistes','Mélenchon','Accord de coalition approuvé à 67 % par les adhérents le 13 décembre 2026.','France Mag','https://www.francemag.fr/article/4418/presidentielle-2027-marine-tondelier-se-retire-les-ecologistes-votent-a-67-pour-soutenir-jean-luc-melenchon'],
+  SOC:['Parti socialiste','Glucksmann','Vainqueur en octobre 2026 de la primaire du PS, de Place publique et de la Gauche républicaine et socialiste.','Repère 2027','https://repere2027.fr/primaire-ps-2027/'],
+  LIOT:['','','','',''],
+  DEM:['MoDem','','Le parti n\'avait pas encore choisi mi-décembre 2026.','CNews, 14 déc. 2026','https://www.cnews.fr/france/2026-12-14/presidentielle-2027-pourquoi-le-modem-de-francois-bayrou-na-toujours-pas-choisi'],
+  EPR:['Renaissance','Attal','Candidat du parti. Certains élus du parti soutiennent Édouard Philippe.','Site de campagne','https://attalpresident.fr/programme/mesures/droit-au-brut'],
+  HOR:['Horizons','Philippe','Candidat du parti.','Site de campagne','https://www.edouardphilippe.fr/programme/comptes-publics'],
+  DR:['Les Républicains','Retailleau','Choisi par les adhérents en avril 2026. Certains élus du parti soutiennent Édouard Philippe.','Site de campagne','https://avecretailleau.fr/projet/theme/immigration'],
+  UDR:['Union des droites (UDR)','Le Pen','Soutenue par Éric Ciotti, président de l\'UDR, depuis août 2026.','HuffPost, 23 août 2026','https://fr.news.yahoo.com/sport/l-%C3%A9lection-pr%C3%A9sidentielle-2027-%C3%A9ric-115106982.html'],
+  RN:['Rassemblement national','Le Pen','Candidate du parti. La Cour de cassation examine son recours le 4 mars 2027, ce qui peut avoir un effet sur sa candidature.','LCP',LC+'presidentielle-2027-la-cour-de-cassation-se-penchera-finalement-bien-sur-le-sort']
+};
+const FAM={LFI:'la gauche',GDR:'la gauche',ECOS:'la gauche',SOC:'la gauche',LIOT:'le centre',DEM:'le centre',EPR:'le centre',HOR:'le centre droit',DR:'la droite',UDR:'la droite',RN:'la droite nationale'};
+const pyRk=()=>ranked().filter(g=>PY[g][0]);   // LIOT n'est pas un parti : il reste dans les matches seulement
+const pyN=g=>PY[g][0], pc0=g=>Math.round(gScore[g].pct);
+const candN=n=>{const c=EL.c.find(x=>x[0]===n);return `${c[1]} ${n==='Villepin (de)'?'de Villepin':n}`;};
+const etL=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+// raisons : même vote (ou vote opposé) que g, un par thème, d'abord les votes les moins partagés par les autres groupes
+function pyWhy(g,same,max,cl=[g]){   // cl : partis qui doivent tous avoir voté comme g
+  const o=[];
+  L.forEach((j,i)=>{const p=gPos(g,i),a=ans[i];if(!a||!p||(p===a)!==same||cl.some(h=>gPos(h,i)!==p))return;
+    const others=GORD.filter(h=>!cl.includes(h)&&gPos(h,i));
+    o.push({i,r:others.filter(h=>gPos(h,i)===p).length/(others.length||1)});});
+  o.sort((x,y)=>x.r-y.r||x.i-y.i);
+  const th=new Set(),out=[];
+  o.forEach(x=>{const t=Q[vk(x.i).n].th;if(out.length<max&&!th.has(t)){th.add(t);out.push(x.i);}});
+  o.forEach(x=>{if(out.length<max&&!out.includes(x.i))out.push(x.i);});
+  return out;
+}
+const pyRow=(i,ok,txt)=>`<div class="pyr">${ok===null?'':`<span class="mind ${ok?'my':'mn'}">${ok?'✓':'✗'}</span>`}<div>${esc(Q[vk(i).n].q.replace(/ \?$/,'\u00a0?'))}<small>${txt}</small></div></div>`;
+const yn=(p,i)=>p*sg(i)>0?'oui':'non';
+function paintPy(){
+  const $=id=>document.getElementById(id),rk=pyRk(),top=rk[0],sub=kind?'sur ce thème seulement':'';
+  ['pyW','pyC','pyM'].forEach(id=>$(id).classList.toggle('off',!top));$('pyMr').innerHTML='';
+  if(!top){$('pyK').textContent='Résultat';$('pyT').textContent='Pas assez de réponses';$('pyS').textContent=`Réponds « oui » ou « non » à au moins ${MINV} questions pour découvrir le parti le plus proche.`;return;}
+  const tp=gScore[top].pct,cl=rk.filter(g=>tp-gScore[g].pct<5),weak=tp<60;
+  const fam=[...new Set(GORD.filter(g=>cl.includes(g)).map(g=>FAM[g]))];
+  $('pyK').textContent=weak?'Ton résultat':cl.length>1?'Les partis les plus proches de toi':'Le parti le plus proche de toi';
+  $('pyT').innerHTML=weak?'Aucun parti ne se détache':cl.length<3?cl.map(g=>esc(pyN(g))).join('<br>'):`Tu penches vers ${etL(fam)}`;
+  $('pyS').textContent=(weak?`Le moins éloigné est ${pyN(top)}, avec ${pc0(top)} % d'accord. Répondre au hasard donne environ 50 %. Tes idées ne suivent pas un seul camp, et c'est fréquent.`
+    :cl.length===1?`Tu réponds comme ses députés ont voté ${gScore[top].k} fois sur ${gScore[top].n}, soit ${pc0(top)} %.`
+    :`Moins de 5 points les séparent : ce quiz ne suffit pas à dire lequel est premier.`)+(sub?` Attention, ce résultat porte ${sub}.`:'');
+  // pourquoi
+  const yes=pyWhy(top,true,3,cl),no=pyWhy(top,false,2,cl);
+  let h='';
+  if(cl.length>1||weak)h+=`<div class="slbl">${weak?'Les moins éloignés':'Tes plus proches'}</div>`+(weak?rk.slice(0,3):cl).map(g=>`<button class="pyb" style="color:var(--t-${g})" onclick="openGD('${g}')">${esc(pyN(g))}<span>${pc0(g)} % ›</span></button>`).join('');
+  else h+='<div class="slbl">Pourquoi</div>';
+  if(!weak){
+    const all=cl.length>1?(cl.length>2?'Ces partis':'Ces deux partis'):'Ce parti';
+    if(yes.length)h+='<div class="pyl">Vous êtes d\'accord</div>'+yes.map(i=>pyRow(i,true,`Toi : ${yn(ans[i],i)}. ${all} : ${yn(ans[i],i)}`)).join('');
+    if(no.length)h+='<div class="pyl">Vous n\'êtes pas d\'accord</div>'+no.map(i=>pyRow(i,false,`Toi : ${yn(ans[i],i)}. ${all} : ${yn(-ans[i],i)}`)).join('');
+    if(cl.length>1){
+      const d=[];L.forEach((j,i)=>{const a=ans[i];if(!a)return;const y=cl.filter(g=>gPos(g,i)===a),n=cl.filter(g=>gPos(g,i)===-a);if(y.length&&n.length)d.push({i,y,n,s:Math.min(y.length,n.length)});});
+      d.sort((x,y)=>y.s-x.s||x.i-y.i);
+      h+=d.length?'<div class="pyl">Ce qui les départage</div>'+d.slice(0,3).map(x=>pyRow(x.i,null,`Toi : ${yn(ans[x.i],x.i)}. Comme toi : ${esc(etL(x.y.map(pyN)))}. À l'inverse : ${esc(etL(x.n.map(pyN)))}.`)).join('')
+        :'<p class="elp" style="margin-top:12px">Sur tes réponses, ces partis ont voté pareil. Le rencard plus bas pose 30 autres questions pour aller plus loin.</p>';
+    }else h+=`<button class="btn-g" style="margin-top:14px" onclick="openGD('${top}')">Voir tous les votes : ${esc(pyN(top))}</button>`;
+  }
+  $('pyW').innerHTML=h;
+  // présidentielle
+  let c='<div class="slbl">Et pour la présidentielle ?</div>';
+  if(weak)c+='<p class="elp">Tes réponses ne mènent pas à un parti. Le plus utile est de comparer directement les propositions des candidats, sans voir les noms.</p>';
+  else{
+    c+=cl.map(g=>{const p=PY[g];return `<div class="pyr"><div><strong style="color:var(--t-${g})">${esc(pyN(g))}</strong><br>${p[1]?`Candidature soutenue : <strong>${esc(candN(p[1]))}</strong>`:'Aucune candidature soutenue à ce jour'}<small>${esc(p[2])} ${p[4]?lnk(p[4],p[3]):''}</small></div></div>`;}).join('');
+    c+='<p class="elp" style="margin:12px 0 0">Ce n\'est pas une consigne de vote. Tes réponses sont comparées à des votes de députés, et un candidat peut proposer autre chose. Vérifie avec ses propositions, sans voir les noms.</p>';
+  }
+  $('pyC').innerHTML=c+'<button class="btn" style="margin-top:14px" onclick="openBt(\'ms\')">Comparer les programmes sans les noms</button><button class="btn-g" style="margin-top:9px" onclick="openEl(\'ms\')">Voir les candidats et leurs programmes</button>';
+  $('pyMc').innerHTML=GORD.filter(g=>PY[g][0]).map(g=>`<button class="chip" id="pyc-${g}" aria-pressed="false" onclick="pyMine('${g}')">${esc(pyN(g))}</button>`).join('');
+}
+function pyMine(g){
+  document.querySelectorAll('#pyMc .chip').forEach(b=>{const o=b.id==='pyc-'+g;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);});
+  const rk=pyRk(),s=gScore[g],n=esc(pyN(g)),k=rk.indexOf(g),r=document.getElementById('pyMr');
+  if(k<0){r.innerHTML=`<p class="elp" style="margin-top:14px">Ce parti a pris position sur trop peu de tes questions pour comparer.</p>`;return;}
+  const gap=gScore[rk[0]].pct-s.pct,v=s.pct<50?'Tes réponses ne vont pas dans son sens.':s.pct<60?'Tes réponses ne tranchent pas : tu es d\'accord une fois sur deux ou à peine plus.':gap<5?'Tes réponses vont dans son sens. Il fait partie des plus proches de toi.':'Tes réponses vont plutôt dans son sens, mais d\'autres sont plus proches.';
+  const y=pyWhy(g,true,2),no=pyWhy(g,false,2);
+  r.innerHTML=`<p style="font-size:.9rem;font-weight:800;line-height:1.45;margin-top:16px">${v}</p><p class="elp" style="margin-top:4px">${n} : ${s.k} accords sur ${s.n} votes (${pc0(g)} %), ${k+1}${k?'e':'er'} parti sur ${rk.length}.</p>`
+    +(y.length?'<div class="pyl">Vous êtes d\'accord</div>'+y.map(i=>pyRow(i,true,`Toi et ce parti : ${yn(ans[i],i)}`)).join(''):'')
+    +(no.length?'<div class="pyl">Vous n\'êtes pas d\'accord</div>'+no.map(i=>pyRow(i,false,`Toi : ${yn(ans[i],i)}. Ce parti : ${yn(-ans[i],i)}`)).join(''):'');
+}
+
+// ============================================================
+// CHOISIR SANS VOIR LES NOMS (propositions de EL, mélangées)
+// ============================================================
+let btFrom='el',bT=[],bK=0,bO={},bL=new Set();   // thèmes choisis, étape, ordre mélangé par thème, propositions gardées « nom|thème »
+const btH=(t,s,b)=>{document.getElementById('btT').textContent=t;document.getElementById('btS').textContent=s;document.getElementById('btB').innerHTML=b;window.scrollTo(0,0);};
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function openBt(from){btFrom=from;S(from);bT=[];bK=0;bO={};bL=new Set();btPick();V('bt');}
+function closeBt(){S('bt');V(btFrom);}
+function btPick(){
+  btH('Choisir sans voir les noms','Choisis les thèmes qui comptent le plus pour toi, trois par exemple. Tu verras les propositions des candidats dans le désordre, sans leur nom.',
+    `<div class="cbox"><div class="elths">${Object.keys(EL.th).map(k=>`<button class="chip${bT.includes(k)?' on':''}" aria-pressed="${bT.includes(k)}" onclick="btTog('${k}')">${esc(EL.th[k])}</button>`).join('')}</div></div><button class="btn" style="margin-top:16px" ${bT.length?'':'disabled'} onclick="bK=0;btStep()">${bT.length?`Commencer (${bT.length} thème${bT.length>1?'s':''})`:'Choisis au moins un thème'}</button>`);
+}
+function btTog(k){bT=bT.includes(k)?bT.filter(x=>x!==k):[...bT,k];btPick();}
+function btStep(){
+  const k=bT[bK];if(!bO[k])bO[k]=mix(EL.c.filter(c=>c[3][k]).map(c=>c[0]));
+  btH(EL.th[k],`Thème ${bK+1} sur ${bT.length}. Appuie sur toutes les propositions qui te plaisent. Tu peux n'en garder aucune.`,
+    bO[k].map(n=>{const id=n+'|'+k,o=bL.has(id),p=EL.c.find(c=>c[0]===n)[3][k];return `<button class="btp${o?' on':''}" aria-pressed="${o}" data-i="${bO[k].indexOf(n)}" onclick="btLike(this)"><i>${o?'❤️':'🤍'}</i><span>${esc(p[0].replace('selon lui','selon le candidat').replace(/(\d) (?=\d{3}|€|%)/g,'$1\u00a0'))}</span></button>`;}).join('')
+    +`<button class="btn" style="margin-top:6px" onclick="bK++;bK<bT.length?btStep():btEnd()">${bK+1<bT.length?'Thème suivant →':'Découvrir les candidats'}</button><button class="btn-g" style="margin-top:9px" onclick="bK?(bK--,btStep()):btPick()">← ${bK?'Thème précédent':'Changer de thèmes'}</button>`);
+}
+function btLike(b){
+  const id=bO[bT[bK]][+b.dataset.i]+'|'+bT[bK],o=!bL.has(id);
+  o?bL.add(id):bL.delete(id);b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);b.querySelector('i').textContent=o?'❤️':'🤍';
+}
+function btEnd(){
+  const r=EL.c.map(c=>({c,k:bT.filter(t=>bL.has(c[0]+'|'+t)),m:bT.filter(t=>!c[3][t])})),mx=Math.max(...r.map(x=>x.k.length)),hit=r.filter(x=>x.k.length).sort((a,b)=>b.k.length-a.k.length),zero=r.filter(x=>!x.k.length);   // tri stable : ordre alphabétique à égalité
+  const first=hit.filter(x=>x.k.length===mx),left=Object.keys(EL.th).filter(t=>!bT.includes(t)),nm=x=>candN(x.c[0]);
+  const card=x=>`<div class="elc"><h3>${esc(nm(x))}</h3><div class="pt">${esc(x.c[2])} · ${x.k.length} proposition${x.k.length>1?'s':''} gardée${x.k.length>1?'s':''} sur ${bT.length-x.m.length}</div>`
+    +x.k.map(t=>`<p><strong>${esc(EL.th[t])}.</strong> ${esc(x.c[3][t][0])}</p><a class="elsrc" href="${esc(x.c[3][t][2])}" target="_blank" rel="noopener">${esc(x.c[3][t][1])} ↗</a>`).join('')
+    +(x.m.length?`<p class="nt">Aucune proposition trouvée pour : ${esc(etL(x.m.map(t=>EL.th[t])))}. Son total peut donc être sous-estimé.</p>`:'')
+    +(x.c[4]?`<p class="nt">À savoir : ${esc(x.c[4])} ${lnk(x.c[5],'LCP')}</p>`:'')+'</div>';
+  const tie=first.length>1;
+  btH(!mx?'Aucune proposition gardée':tie?(first.length>3?'Pas de candidat en tête':'Égalité en tête'):nm(first[0]),
+    !mx?'Essaie avec d\'autres thèmes.':tie?`${etL(first.map(nm))} ont chacun ${mx} proposition${mx>1?'s':''} que tu as gardée${mx>1?'s':''}.${left.length?' Ajoute un thème pour les départager.':''}`:`C'est de ce programme que tu as gardé le plus de propositions : ${mx} sur ${bT.length} thème${bT.length>1?'s':''}.${mx<3&&left.length?' C\'est encore peu : ajoute des thèmes pour confirmer.':''}`,
+    (mx?`<div class="cbox"><div class="slbl">D'où viennent tes choix</div>${hit.map(card).join('')}</div>`:'')
+    +(left.length?`<div class="cbox" style="margin-top:16px"><div class="slbl">Ajouter un thème</div><div class="elths">${left.map(t=>`<button class="chip" onclick="bT.push('${t}');bK=bT.length-1;btStep()">${esc(EL.th[t])}</button>`).join('')}</div></div>`:'')
+    +(mx&&zero.length?`<p class="elp" style="margin-top:16px">Aucune proposition gardée : ${esc(etL(zero.map(nm)))}.</p>`:'')
+    +`<p class="elp" style="margin-top:12px">Ce n'est pas une consigne de vote. Un seul résumé par thème ne dit pas tout un programme : ouvre les sources avant de choisir. Tes choix ne sont pas enregistrés.</p>
+     <button class="btn-g" style="margin-top:14px" onclick="openBt(btFrom)">Recommencer le test</button>${btFrom==='el'?'':'<button class="btn-g" style="margin-top:9px" onclick="S(\'bt\');openEl(\'ms\')">Voir tous les programmes</button>'}`);
+}
 
 new MutationObserver(()=>{document.getElementById('depSum').textContent=myDep?`${cleanN(myDep[1])} (${myDep[2]||'NI'})`:'Indique ta ville pour te comparer à lui ou elle';}).observe(document.getElementById('selOk'),{childList:true});
 initCirco();paintResume();paintTh();
