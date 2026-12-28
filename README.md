@@ -32,7 +32,7 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 ## Règles de calcul
 
 - Réponse : +1 (pour) ou -1 (contre), toujours dans le sens du vote, aussi dans `localStorage`. « Oui » veut dire pour, sauf pour les questions retournées (`r:1`), où « oui » veut dire contre ; `sg(k)` fait la traduction à la saisie et à l'affichage.
-- Équilibre : 86 questions sur 259 sont retournées et `draw()` garde le plus équilibré de 300 tirages, pour que répondre toujours « oui » ou toujours « non » ne rapproche d'aucun groupe. `python3 tools/biais.py` le contrôle et échoue hors de 40 à 60 % par groupe et par thème.
+- Équilibre : 86 questions sur 258 sont retournées et `draw()` garde le plus équilibré de 300 tirages, pour que répondre toujours « oui » ou toujours « non » ne rapproche d'aucun groupe. `python3 tools/biais.py` le contrôle et échoue hors de 40 à 60 % par groupe et par thème.
 - Position d'un groupe : majorité entre pour et contre, avec au moins 5 voix ; sinon pas de position. Le champ `positionMajoritaire` des données de l'Assemblée est faux dans certains cas : toujours recalculer à partir de `decompteVoix`.
 - Accord = part des votes communs où la réponse égale la position. Les abstentions et absences sont ignorées.
 - Niveaux : Coup de coeur à partir de 80 %, Super Like à partir de 65 %, Match à partir de 50 %, avec au moins 8 votes (`MINV`).

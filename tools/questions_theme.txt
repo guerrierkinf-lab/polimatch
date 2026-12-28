@@ -13,14 +13,14 @@
 157|Faut-il ne plus appliquer la TVA en Guadeloupe, en Martinique et à La Réunion ?|La Guyane est déjà dans ce cas. Ces territoires ont aussi une taxe locale sur les biens, l'octroi de mer.
 -288|Faut-il laisser le crédit d'impôt recherche aux entreprises même si elles délocalisent ensuite ?|L'amendement obligeait l'entreprise aidée à ne pas transférer ses activités à l'étranger pendant dix ans, sous peine de rembourser.
 -282|Faut-il garder le crédit d'impôt recherche au-delà de 100 millions d'euros de dépenses ?|Au-delà de ce seuil, l'État rembourse encore 5 % des dépenses de recherche. L'amendement supprimait cette tranche.
--3188|Faut-il garder l'impôt spécial des compagnies maritimes, la « taxe au tonnage » ?|Ces entreprises peuvent être imposées selon le tonnage de leurs navires plutôt que sur leurs bénéfices réels. L'amendement supprimait ce régime.
+-3188|Faut-il garder le régime fiscal particulier des compagnies maritimes, la « taxe au tonnage » ?|Ces entreprises peuvent être imposées selon le tonnage de leurs navires plutôt que sur leurs bénéfices réels. L'amendement supprimait ce régime.
 3199|Faut-il doubler la « taxe GAFAM » sur les géants du numérique, de 3 % à 6 % ?|En même temps, seules les entreprises de plus de 2 milliards d'euros de chiffre d'affaires mondial seraient concernées, contre 750 millions avant.
 3127|Faut-il doubler la contribution exceptionnelle sur les hauts revenus ?|Ses deux taux passeraient de 3 % et 4 % à 6 % et 8 %.
 3306|Faut-il rétablir l'impôt de solidarité sur la fortune (ISF) ?|Depuis 2018, seul le patrimoine immobilier est taxé (IFI). L'amendement remet en vigueur les règles d'avant 2018.
-881|Faut-il créer un impôt plancher de 2 % sur le patrimoine des ultra-riches ?|Vote sur l'ensemble de la proposition de loi, en première lecture. Elle vise à ce que les plus grandes fortunes paient chaque année au moins 2 % de leur patrimoine en impôts.
--3327|Faut-il continuer d'imposer la vente d'une résidence secondaire jusqu'à 22 ans de détention ?|L'amendement ramenait à 17 ans la durée après laquelle la plus-value sur un bien autre que la résidence principale n'est plus soumise à l'impôt sur le revenu.
+881|Faut-il créer un impôt plancher de 2 % sur le patrimoine des plus grandes fortunes ?|Vote sur l'ensemble de la proposition de loi, en première lecture. Elle vise à ce que les plus grandes fortunes paient chaque année au moins 2 % de leur patrimoine en impôts.
+-3327|Faut-il continuer d'imposer la plus-value d'une résidence secondaire vendue avant 22 ans ?|L'amendement ramenait à 17 ans de détention la fin de l'impôt sur le revenu pour la vente d'un bien autre que la résidence principale.
 3329|Faut-il relever de 305 € à 1 000 € par an le seuil d'imposition des ventes de cryptomonnaies ?|Sous ce montant total de ventes dans l'année, le particulier ne paie pas d'impôt sur ses gains.
-3352|Faut-il calculer les droits de succession sur tout ce qu'une personne a reçu dans sa vie ?|Aujourd'hui, les donations de plus de quinze ans ne sont plus comptées. L'amendement supprime cette limite.
+3352|Faut-il compter toutes les donations passées dans le calcul des droits de succession ?|Les donations faites par la même personne il y a plus de quinze ans ne sont plus comptées aujourd'hui. L'amendement supprime cette limite de temps.
 3385|Faut-il taxer la vente des logements à plus de 15 000 € le mètre carré ?|Le vendeur paierait 10 % sur la part du prix qui dépasse ce seuil.
 -4009|Faut-il laisser la taxe sur les transactions financières à 0,4 % ?|Cette taxe porte sur l'achat d'actions de grandes entreprises françaises. L'amendement la montait à 0,7 %.
 -3209|Faut-il laisser l'impôt sur les bénéfices des sociétés à 25 % ?|L'amendement le remontait à 33,3 %, le taux d'avant les baisses votées à partir de la loi de finances pour 2018.
@@ -30,7 +30,7 @@
 4036|Faut-il soumettre à la TVA les locations de type Airbnb hors résidence principale ?|Un logement loué comme meublé de tourisme resterait exonéré s'il est la résidence principale du loueur.
 -9585|Faut-il laisser la taxe sur les logements vacants à son niveau actuel dans les zones tendues ?|Selon ses auteurs, l'amendement la portait jusqu'à 50 % la première année, puis 100 % ensuite, là où l'on manque de logements.
 4030|Faut-il créer une contribution de 10 % sur les bénéfices des plateformes comme Uber ?|Elle viserait les plateformes qui mettent en relation des personnes par internet, sur leurs bénéfices réalisés en France.
-4117|Faut-il exiger un agrément des banques pour lutter contre la fraude aux dividendes ?|Des montages dits « CumCum » servent à éviter l'impôt sur les dividendes. Seuls les établissements agréés pourraient appliquer l'exonération, et l'agrément pourrait être retiré.
+4117|Faut-il un agrément de l'État pour que les banques exonèrent d'impôt certains dividendes ?|Il serait accordé d'office aux établissements français qui le demandent, mais retiré en cas d'abus. Ses auteurs visent les montages « CumCum », qui servent à éviter l'impôt.
 4122|Faut-il empêcher le juge de dispenser un fraudeur fiscal de la perte de ses droits civiques ?|La loi prévoit cette peine complémentaire, mais le juge peut l'écarter en motivant sa décision. L'amendement supprime cette possibilité.
 4119|Faut-il imposer en France les bénéfices des filiales installées dans les paradis fiscaux ?|L'amendement étend une règle existante aux filiales établies dans un État jugé « non coopératif » par la France.
 3726|Faut-il priver d'avantage fiscal les dons aux associations condamnées ?|Une œuvre ou un organisme d'intérêt général déjà condamné ne donnerait plus droit à la réduction d'impôt pour les donateurs.
@@ -69,10 +69,9 @@
 -3837|Faut-il appliquer dès 2026 le durcissement du malus sur les voitures lourdes ?|Le malus au poids devait s'appliquer dès 1,5 tonne à partir de 2026, contre 1,6 tonne avant. L'amendement reportait ce changement à 2028.
 3836|Faut-il faire payer le malus au poids dès 1,4 tonne ?|L'amendement abaisse le seuil et fixe un nouveau barème qui monte avec le poids de la voiture.
 3840|Faut-il compter la pollution due à la fabrication et au transport d'une voiture dans le malus ?|Le malus ne retient que le CO₂ émis en roulant. Toute évolution du barème devrait aussi regarder la production et l'importation.
-3956|Faut-il réduire l'avantage fiscal sur le gaz qui chauffe les serres ?|Ce gaz est moins taxé quand il sert à la production agricole sous serre. La taxe serait relevée.
--3955|Faut-il garder la taxe réduite sur le carburant des avions pour les vols intérieurs ?|L'amendement supprimait cet avantage, sauf pour la Corse et l'outre-mer.
+-3955|Faut-il garder le tarif fiscal réduit sur le carburant des avions pour les vols intérieurs ?|Selon ses auteurs, ce tarif revient à ne payer aucune taxe. L'amendement le supprimait, sauf pour la Corse et l'outre-mer.
 3969|Faut-il baisser la taxe sur les billets d'avion ?|L'amendement fixe un barème plus bas, qui dépend de la distance et de la classe du billet.
-3948|Faut-il réduire l'avantage fiscal des biocarburants issus de cultures alimentaires ?|Colza, blé ou betterave servent à fabriquer une partie des carburants. L'amendement réduit peu à peu leur avantage à partir de 2026.
+3948|Faut-il supprimer l'avantage fiscal des biocarburants issus de cultures alimentaires ?|Colza, blé ou betterave servent à fabriquer une partie des carburants. L'avantage s'arrêterait dès 2026.
 -3958|Faut-il garder le tarif réduit sur le charbon des grandes industries ?|Certaines usines très consommatrices d'énergie en bénéficient. L'amendement le faisait disparaître par étapes entre 2026 et 2028.
 -3862|Faut-il garder le tarif fiscal allégé des centrales solaires ?|Les installations mises en service depuis 2021 paient une taxe locale réduite. L'amendement mettait fin à cette réduction.
 -3859|Faut-il laisser la taxe sur les éoliennes à son niveau actuel ?|L'amendement l'augmentait jusqu'à fin 2028, pour les éoliennes à terre et en mer.
@@ -85,31 +84,31 @@
 -9000|Faut-il garder un taux maximum pour la taxe sur les fabricants de pesticides ?|La loi fixe un plafond à ne pas dépasser. L'amendement transformait ce chiffre en plancher.
 3942|Faut-il augmenter chaque année la taxe sur les rejets polluants dans l'air ?|La hausse serait de 10 % par an jusqu'en 2030 pour les entreprises concernées.
 -4019|Faut-il continuer de vendre les munitions de chasse au plomb sans taxe particulière ?|L'amendement créait une taxe sur la vente des cartouches qui contiennent du plomb.
-4041|Faut-il baisser la TVA sur l'abonnement d'électricité des ménages à 5,5 % ?|Elle est passée à 20 % en août 2025.
+4041|Faut-il baisser la TVA sur l'abonnement d'électricité des ménages à 5,5 % ?|Elle est passée à 20 % en août 2025. L'amendement vise les petits compteurs, jusqu'à 36 kilovoltampères.
 148|Faut-il réduire la TVA sur les premiers kilowattheures d'électricité et de gaz ?|Le taux de 5,5 % s'appliquerait à la part de consommation jugée essentielle, fixée par décret.
 -3983|Faut-il laisser la taxe sur les autoroutes et les grands aéroports à 4,6 % ?|L'amendement portait à 10 % cette taxe sur les infrastructures de transport de longue distance.
 -4049|Faut-il garder la TVA réduite de 5,5 % sur les entrées de zoo ?|L'amendement la portait à 10 %, comme pour d'autres lieux de visite.
 -4107|Faut-il garder la taxe locale qui finance la ligne à grande vitesse Bordeaux-Toulouse ?|Elle est payée par des habitants et des entreprises du Sud-Ouest. Elle finance aussi la ligne Bordeaux-Dax. L'amendement la supprimait.
-6957|Faut-il considérer que le loup peut s'installer dans toute la France métropolitaine ?|Des mesures de protection des troupeaux seraient alors prévues partout, et plus seulement dans les zones déjà touchées.
-6808|Faut-il limiter l'irrigation des cultures destinées à produire de l'énergie là où l'eau manque ?|Certaines cultures servent à faire du gaz. L'amendement encadre leur arrosage dans les zones où les prélèvements d'eau sont déjà sous tension.
+6957|Faut-il considérer que le loup peut s'installer dans toute la France métropolitaine ?|Des mesures de protection des troupeaux seraient encouragées partout, et plus seulement dans les zones déjà touchées.
+6808|Faut-il interdire d'irriguer les cultures destinées à produire de l'énergie là où l'eau manque ?|Certaines cultures, semées entre deux récoltes, servent à faire du gaz. L'interdiction viserait les zones où les prélèvements d'eau sont déjà sous tension.
 6811|Faut-il recenser et cartographier toutes les retenues d'eau ?|Des établissements publics de bassin feraient ce travail à partir de 2027.
 6815|Faut-il donner plus de place aux usagers, dont les agriculteurs, dans les commissions locales de l'eau ?|Élus, usagers et État auraient chacun un tiers des sièges. Aujourd'hui, les élus locaux en ont au moins la moitié et les usagers au moins un quart.
 9710|Faut-il faire payer plus cher l'eau qui refroidit les centres de données ?|Un tarif particulier serait créé pour l'eau prélevée par ces sites informatiques.
 -9579|Faut-il garder l'exonération de taxe foncière des élevages sans condition sur la chaleur ?|L'amendement la réservait aux bâtiments équipés pour limiter les effets de la chaleur sur les animaux.
 3816|Faut-il ouvrir le prêt à taux zéro de rénovation aux petits panneaux solaires ?|L'éco-prêt couvrirait les installations de 9 kilowatts au maximum chez les particuliers.
 10250|Faut-il interdire aux animaleries de remettre des chiens et des chats commandés en ligne ?|Elles n'ont plus le droit d'en vendre en magasin, mais certaines servent encore de point de retrait.
-10251|Faut-il mieux contrôler le délai de sept jours avant d'acheter un chien ou un chat dans un salon ?|L'acheteur signe un certificat d'engagement. Il devrait être électronique et daté avant l'événement.
+10251|Faut-il exiger un certificat électronique, daté sept jours avant, pour acheter un chien ou un chat dans un salon ?|L'acheteur signe déjà un certificat d'engagement, parfois sur papier. La date de signature serait certifiée, au moins sept jours avant l'ouverture du salon.
 3766|Faut-il prolonger l'aide fiscale aux agriculteurs certifiés « Haute Valeur Environnementale » ?|Le crédit d'impôt serait prolongé d'un an.
 4063|Faut-il prolonger la TVA à 10 % sur les travaux forestiers jusqu'à fin 2028 ?|Ce taux réduit devait s'arrêter fin 2025.
 -3120|Faut-il garder l'aide fiscale aux travaux forestiers réalisés après une coupe rase ?|Une coupe rase consiste à abattre tous les arbres d'une parcelle. L'amendement supprimait l'aide dans ce cas, sauf raison sanitaire.
 -9575|Faut-il garder la limite actuelle de la contribution des employeurs aux transports dans les grandes agglomérations ?|L'amendement permettait au « versement mobilité » d'atteindre 3,20 % des salaires dans les zones de plus de 100 000 habitants.
-4027|Faut-il créer une taxe sur les grands élevages de saumons à terre ?|Elle viserait les élevages en circuit fermé, où toute la croissance du poisson se fait en bassin.
+4027|Faut-il taxer très fortement les élevages de saumons à terre en circuit fermé ?|L'amendement crée une contribution calculée avec un taux de 95 % sur le chiffre d'affaires moyen des trois dernières années.
 4104|Faut-il relever le plafond de la taxe locale contre les inondations, de 40 € à 60 € par habitant ?|La « taxe GEMAPI » finance la gestion des rivières, des digues et la prévention des inondations.
 3959|Faut-il réduire la taxe sur le carburant de la police et de la gendarmerie ?|Le gazole et l'essence de leurs véhicules auraient un tarif réduit.
 3954|Faut-il étendre le remboursement partiel de la taxe sur le gazole aux transporteurs agricoles et forestiers ?|Ce remboursement existe déjà pour le transport routier de marchandises.
 [soc]
 187|Faut-il bloquer la hausse des cotisations retraite payées par les mairies et les hôpitaux publics ?|Le taux payé par ces employeurs pour la retraite de leurs agents resterait plafonné à 31,65 % en 2025.
-207|Faut-il obliger les retraités vivant à l'étranger à faire certifier au consulat qu'ils sont en vie ?|Selon le pays, ce certificat annuel peut aujourd'hui être fait par une autorité locale.
+207|Faut-il obliger les retraités vivant à l'étranger à faire certifier au consulat qu'ils sont en vie ?|Selon le pays, une autorité locale peut aujourd'hui faire ce certificat annuel. L'amendement étend aussi la CSG à des retraités qui ne paient pas leurs impôts en France.
 258|Faut-il limiter à un jour les arrêts de travail prescrits en téléconsultation ?|La limite est de trois jours, avec des exceptions.
 -261|Faut-il laisser la part non remboursée de la consultation du généraliste dépasser 30 % ?|L'amendement plafonnait à 30 % le total du ticket modérateur et de la participation forfaitaire.
 3418|Faut-il faire cotiser les hauts salaires pour la retraite de base sur la totalité de leur salaire ?|Une partie des cotisations s'arrête aujourd'hui à un plafond. L'amendement le supprime pour la retraite de base.
@@ -117,11 +116,11 @@
 3452|Faut-il instaurer une « journée de solidarité des actionnaires » ?|Les revenus du capital seraient mis à contribution pour l'autonomie des personnes âgées ou handicapées.
 -3467|Faut-il laisser à 21 % la contribution sur les « retraites chapeau » les plus élevées ?|Ces retraites supplémentaires sont versées à certains dirigeants. L'amendement la portait à 30 % pour les plus hautes, au-delà de 24 000 € par mois.
 189|Faut-il créer une contribution de 16 % sur les dividendes pour financer les retraites ?|Elle serait exceptionnelle et versée aux caisses de retraite de base.
-3423|Faut-il augmenter la CSG sur les revenus du capital ?|Le taux passerait de 9,2 % à 10,6 % en 2026, puis 11,2 % en 2027, puis 10,2 %.
-3504|Faut-il faire cotiser davantage les entreprises où les burn-out sont nombreux ?|Celles d'au moins 50 salariés paieraient plus si les accidents et maladies liés au travail dépassent un seuil.
+3423|Faut-il augmenter la CSG sur les revenus du capital ?|Le taux passerait de 9,2 % à 10,6 % en 2026, puis 11,2 % en 2027 et 10,2 % en 2028.
+3504|Faut-il faire cotiser davantage les entreprises où les accidents et maladies du travail sont nombreux ?|Celles d'au moins 50 salariés paieraient plus au-dessus d'un seuil. Le texte cite en particulier l'épuisement professionnel (burn-out).
 9026|Faut-il pouvoir augmenter les cotisations des entreprises qui protègent mal leurs salariés de la chaleur ?|La caisse d'assurance retraite et de santé au travail pourrait décider de cette hausse.
 8921|Faut-il rendre aux apprentis leur ancienne exonération de cotisations salariales ?|Le seuil d'exonération a été abaissé de 79 % à 50 % du SMIC en 2025. L'amendement remet 79 %.
-51|Faut-il accorder une part fiscale entière dès le premier enfant ?|Le quotient familial réduit l'impôt des parents. Les deux premiers enfants comptent aujourd'hui pour une demi-part chacun.
+51|Faut-il accorder une part fiscale entière dès le deuxième enfant ?|Le quotient familial réduit l'impôt des parents. Les deux premiers enfants comptent aujourd'hui pour une demi-part chacun. La part entière commence au troisième.
 3538|Faut-il taxer davantage les boissons qui mélangent alcool et caféine ?|Celles qui contiennent de la caféine, de la taurine ou du guarana paieraient la taxe déjà appliquée aux « prémix ».
 -3539|Faut-il laisser la taxe sur les sodas à son niveau actuel ?|L'amendement l'augmentait. Ses auteurs évoquent un centime de plus par canette.
 9057|Faut-il faire payer la cotisation Sécurité sociale sur tous les alcools, y compris le vin et la bière ?|Elle ne vise aujourd'hui que les boissons de plus de 18 % d'alcool.
@@ -144,10 +143,10 @@
 -1833|Aide à mourir : faut-il prendre en compte la souffrance psychologique liée à la maladie ?|Le texte mentionnait une souffrance « physique ou psychologique ». L'amendement retirait le mot « psychologique ».
 1819|Aide à mourir : faut-il retirer du texte les mots « quelle qu'en soit la cause » à propos de la maladie ?|Ses auteurs veulent exclure les situations qui font suite à un accident.
 5533|Aide à mourir : faut-il l'autoriser seulement après avoir proposé toutes les autres solutions ?|Soins, soins palliatifs, aide psychologique et sociale devraient avoir été proposés puis refusés par la personne.
-1648|Aide à mourir : faut-il d'abord garantir un accès réel aux soins palliatifs ?|Aucune orientation vers l'aide à mourir ne pourrait être proposée avant.
+1648|Aide à mourir : faut-il exiger qu'un accès aux soins palliatifs ait d'abord été offert ?|Aucune orientation vers l'aide à mourir ne pourrait être proposée avant.
 -5189|Faut-il interdire le téléphone portable au lycée ?|L'interdiction existe déjà à l'école et au collège. L'amendement supprimait l'article qui l'étendait au lycée.
 5190|Faut-il dispenser les élèves majeurs de l'interdiction du portable au lycée ?|L'amendement les exclut de la règle. Le rejet s'est joué à une voix.
-5176|Faut-il faire signer une charte aux 15-18 ans et à un parent pour ouvrir un compte sur un réseau social ?|Le parent serait inscrit sur le compte et responsable du respect des règles.
+5176|Faut-il faire signer une charte aux 15-18 ans et à un parent pour ouvrir un compte sur un réseau social ?|Le parent serait inscrit sur le compte et responsable du respect des règles. En cas de manquement grave, le mineur serait exclu des réseaux jusqu'à 18 ans.
 5182|Faut-il interdire la publicité pour les écrans destinée aux moins de 14 ans ?|L'interdiction existe déjà pour les téléphones. Elle s'étendrait aux tablettes, ordinateurs, télévisions et montres connectées.
 5183|Faut-il un avertissement « dangereux pour les moins de 15 ans » dans les publicités d'influenceurs pour les réseaux sociaux ?|La mention accompagnerait la promotion d'un réseau social ou d'une plateforme.
 -3245|Faut-il garder la réduction d'impôt sur les dons d'entreprises aux écoles privées ?|L'amendement la supprimait, y compris pour les établissements d'enseignement supérieur privés.
@@ -174,7 +173,7 @@
 7911|Faut-il juger les viols devant une cour d'assises avec jury plutôt qu'une cour criminelle sans jury ?|L'amendement retire les crimes sexuels aux cours criminelles départementales, composées de juges professionnels.
 -7910|Faut-il juger sans jury populaire les appels qui ne portent que sur les peines complémentaires ?|Le texte prévoyait une cour composée seulement de magistrats dans ce cas. L'amendement gardait le jury.
 -7920|Faut-il permettre la visioconférence pour juger les mineurs ?|Le texte le permettait dans certains cas. L'amendement retirait cette possibilité : ses auteurs veulent des audiences en présence du jeune.
-1597|Faut-il sanctionner obligatoirement un élève qui tient des propos racistes ou antisémites ?|Le chef d'établissement devrait engager des poursuites disciplinaires et faire un signalement.
+1597|Faut-il des poursuites disciplinaires obligatoires contre un élève qui tient des propos racistes ou antisémites ?|Le chef d'établissement devrait les engager et faire un signalement à la justice.
 -6094|Faut-il prévoir une peine de prison pour les organisateurs de rave-parties illégales ?|Le texte la prévoyait, avec une amende, pour un rassemblement non déclaré ou interdit. L'amendement supprimait ces peines.
 6118|Faut-il imposer une médiation avant d'interdire une rave-party ?|Le préfet devrait d'abord dialoguer avec les organisateurs, avec l'aide d'un médiateur.
 8035|Faut-il porter à 1 500 € l'amende pour les participants à une rave-party illégale ?|Le gouvernement proposait 500 €.
@@ -184,7 +183,7 @@
 -8080|Faut-il que la mise à la fourrière du véhicule d'un conducteur sans permis reste facultative ?|C'est la règle actuelle. L'amendement la rendait automatique.
 -8278|Faut-il laisser les amendes pour délit hors du casier judiciaire vu par certains employeurs ?|Le bulletin n° 2, consulté pour certains métiers et administrations, ne mentionne pas ces « amendes forfaitaires délictuelles ». L'amendement les y inscrivait pour trois ans.
 -4138|Faut-il que la prison reste gratuite pour les détenus condamnés ?|L'amendement leur faisait payer 20 € par jour, pris sur leur travail ou leurs autres revenus. Les mineurs et les personnes pas encore jugées étaient exclus.
--6189|Faut-il pouvoir obliger une personne radicalisée à passer un examen psychiatrique ?|Le texte permettait au préfet de l'imposer. L'amendement remplaçait l'obligation par une invitation.
+-6189|Faut-il pouvoir obliger une personne jugée radicalisée à passer un examen psychiatrique ?|Le texte permettait au préfet de l'imposer. L'amendement remplaçait l'obligation par une invitation.
 6290|Faut-il préciser que la France doit dépenser « au minimum » 2,5 % de sa richesse pour la défense en 2030 ?|Le texte fixait déjà ce taux comme objectif. L'amendement en fait un plancher.
 6383|Faut-il créer une base navale à Mayotte ?|Elle serait installée dans le port de Longoni.
 [imm]
@@ -193,14 +192,14 @@
 707|Faut-il exiger deux ans de séjour régulier des parents, au lieu d'un, pour le droit du sol à Mayotte ?|Le texte en discussion prévoyait un an pour les deux parents.
 573|Faut-il renouveler automatiquement les titres de séjour expirés à Mayotte après le cyclone Chido ?|Cela viserait les titres expirés autour de décembre 2024 à mars 2025, car les services de l'État étaient désorganisés.
 2659|Faut-il vérifier que les revenus sont légaux avant un regroupement familial à Mayotte ?|L'étranger qui veut faire venir sa famille doit déjà prouver des ressources stables. Leur origine légale serait aussi exigée.
-2674|Faut-il interdire automatiquement de territoire un étranger condamné pour fausse reconnaissance d'enfant ?|Le juge prononcerait cette peine, sauf décision motivée si les conséquences familiales sont disproportionnées.
+2674|Faut-il interdire automatiquement du territoire français un étranger condamné pour fausse reconnaissance d'enfant ?|Le juge prononcerait cette peine, sauf décision motivée si les conséquences familiales sont disproportionnées.
 -2679|Mayotte : le retrait du titre de séjour des parents d'un enfant qui trouble l'ordre public doit-il rester au cas par cas ?|Le texte laissait le choix à l'administration : le titre « peut être » retiré. L'amendement écrivait qu'il « est » retiré.
 -2709|Faut-il interdire le mariage quand l'un des futurs époux est en séjour irrégulier ?|Le texte crée cette interdiction. L'amendement supprimait cet article.
 2724|Faut-il dispenser les futurs époux étrangers de prouver leur situation de séjour à la mairie ?|Le texte les obligeait à la justifier avant le mariage. L'amendement supprime cette obligation.
 -2890|Faut-il pouvoir assigner à résidence un demandeur d'asile jugé menaçant pour l'ordre public ?|La loi immigration de 2024 le permet. L'amendement supprimait cette possibilité.
 -6264|Faut-il garder jusqu'à 180 jours la rétention exceptionnelle des étrangers ?|Il s'agit du régime appliqué à des personnes liées au terrorisme, avant leur éloignement. L'amendement ramenait la durée maximale à 90 jours.
 6271|Faut-il interdire de replacer un étranger en rétention pour la même décision d'éloignement ?|Aujourd'hui, un nouveau placement est possible après un délai.
-6279|Faut-il l'accord préalable d'un juge pour tout nouveau placement en rétention ?|La décision est prise par l'administration, puis contrôlée par le juge.
+6279|Faut-il l'accord préalable d'un juge pour replacer un étranger en rétention ?|Un nouveau placement est décidé par l'administration, puis contrôlé par le juge.
 8641|Faut-il refuser de nouvelles protections de séjour pour les étrangers victimes de violences sexuelles ?|L'amendement supprime l'article qui interdisait notamment de les obliger à quitter la France pendant la procédure pénale.
 4754|Faut-il renouveler automatiquement les titres de séjour de longue durée ?|Vote sur l'ensemble de la proposition de loi, en première lecture.
 3583|Faut-il faire cotiser à l'Assurance maladie les étrangers non européens titulaires d'un visa « visiteur » ?|Ses auteurs citent des retraités américains installés en France, couverts sans cotiser.
@@ -226,7 +225,7 @@
 2965|Faut-il exonérer d'impôt une partie des indemnités des maires de très petites communes ?|L'amendement vise les communes de moins de 500 habitants, dans la limite de 90 jours par an.
 2969|Faut-il imposer l'alternance femmes-hommes pour certaines indemnités de conseillers municipaux ?|La règle jouerait quand une mairie nomme peu d'adjoints et indemnise d'autres élus à la place.
 -2970|Faut-il laisser les indemnités des élus intercommunaux sans publication obligatoire ?|Un état de ces sommes est déjà présenté aux élus. L'amendement le rendait public.
-2991|Faut-il protéger les droits des salariés qui s'absentent pour leur mandat municipal ?|Ces absences compteraient comme du temps de travail pour certains droits liés à l'emploi.
+2991|Faut-il protéger les droits des salariés qui s'absentent pour leur mandat municipal ?|Ces absences compteraient comme du temps de travail pour le droit aux prestations sociales.
 2959|Faut-il refuser un bonus de trimestres de retraite aux élus locaux ?|L'amendement supprime l'article qui donnait un trimestre par mandat exécutif, dans la limite de huit.
 3010|Faut-il former les nouveaux élus locaux aux finances et aux marchés publics ?|Une présentation détaillée ferait partie de la session de début de mandat.
 -3087|Faut-il garder l'avantage fiscal des conseillers régionaux sur leurs indemnités ?|Une partie des indemnités des élus locaux n'est pas imposée. L'amendement en excluait les conseillers régionaux.
@@ -242,4 +241,4 @@
 6025|Faut-il refuser à l'Alsace un statut de collectivité à part ?|L'amendement supprime l'article qui donne ce statut particulier à la Collectivité européenne d'Alsace.
 6029|Faut-il retirer le mot « européenne » du nom de la collectivité d'Alsace ?|Elle s'appellerait « Collectivité d'Alsace ».
 -6749|Faut-il ouvrir le vote des natifs aux élections provinciales calédoniennes au-delà de 2026 ?|Le texte ouvrait ce vote à des personnes nées sur place mais exclues des listes. L'amendement le limitait au seul scrutin de 2026.
--6751|Faut-il continuer d'exclure des élections provinciales calédoniennes les conjoints d'électeurs non inscrits ?|L'amendement leur ouvrait le vote après cinq ans de mariage ou de Pacs. Il a été rejeté à une voix près.
+-6751|Faut-il continuer d'exclure les conjoints d'électeurs des élections provinciales calédoniennes ?|L'amendement ouvrait ce vote aux personnes mariées ou pacsées depuis au moins cinq ans avec un électeur de ces élections. Il a été rejeté à une voix près.
