@@ -18,7 +18,7 @@ TIT=re.compile(r"(?:l['’]amendement|le sous-amendement)[^n]*?(?:de suppression
 cherche={}
 for n in lire():
     r=json.load(open(f'{D}/scr/json/VTANR5L17V{n}.json'))['scrutin'];t=r['titre'].replace('\xa0',' ')
-    if t.startswith("l'ensemble"):continue
+    if t.startswith(("l'ensemble","la proposition de résolution")):continue
     m=TIT.match(t);assert m,(n,t)
     d=date.fromisoformat(r['dateScrutin'])
     cherche[n]=dict(num=m[1],who=norm(re.sub(r'^(M\.|Mme|MM\.|Mmes) ?','',m[2]).split(',')[0])[:12],res=r['sort']['code'][:5].lower(),j={d.isoformat(),(d+timedelta(1)).isoformat()})

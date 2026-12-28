@@ -29,6 +29,7 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 - Session : `L` (positions dans `DATA.V` des questions posées), `NV` (leur nombre), `ans` (réponses, dans l'ordre de `L`), `kind` (thème, ou vide en classique). `draw()` tire les questions : les 25 votes de base au premier quiz classique, puis surtout des questions pas encore vues (`pm-vus`, numéros seulement) ; 25 votes de base complétés en équilibrant les thèmes pour 50 et 100 ; par thème, les questions sans réponse d'abord.
 - Réponses par thème : gardées dans `localStorage` (`pm-themes`, `{numéro de scrutin: 1 ou -1}`), sur l'appareil seulement. Le récapitulatif est proposé, jamais imposé.
 - `TECH` : numéros des questions pointues ou très locales, jamais tirées en classique et tirées en dernier dans les thèmes.
+- `PRIO` : sujets demandés par les lecteurs (salaires, déficit, agences de l'État, prix agricoles, médecins, hôpital, chômage, loyers, Mercosur). Environ 7 sur 10 sont tirés en premier, tant qu'ils n'ont pas été vus (pas tous, pour laisser `draw()` équilibrer), dès qu'une partie classique dépasse les 25 votes de base.
 - Rencard : après un match, 30 questions avec un groupe au choix (5 par thème ; un thème à court de nouvelles questions est complété par les autres, et une question déjà vue ne revient qu'en dernier recours). `posV()` accepte aussi, pour le rencard seulement, une position à 3 ou 4 voix unanimes, car GDR et LIOT votent souvent à moins de 5. `drawRdv()` équilibre les « oui » et les « non » du groupe ; le vote des groupes reste caché jusqu'au verdict. `rdv` garde la partie du match pendant ce temps et la rend à la sortie. Réponses dans `localStorage` (`pm-rencards`), à part des matches et du récapitulatif, effacées par un nouveau quiz.
 - Mode nuit : variables CSS sous `:root[data-theme=dark]`, choix gardé dans `localStorage` (`pm-theme`), réglage du téléphone par défaut. Bouton « Jour / Nuit » (`.thb`) rempli par `paintTheme()`. Ne pas écrire de couleur en dur ; pour un texte à la couleur d'un groupe, utiliser `var(--t-XXX)` (contraste d'au moins 4,5 en mode jour).
 
@@ -39,7 +40,7 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 ## Règles de calcul
 
 - Réponse : +1 (pour) ou -1 (contre), toujours dans le sens du vote, aussi dans `localStorage`. « Oui » veut dire pour, sauf pour les questions retournées (`r:1`), où « oui » veut dire contre ; `sg(k)` fait la traduction à la saisie et à l'affichage.
-- Équilibre : 86 questions sur 258 sont retournées et `draw()` garde le plus équilibré de 300 tirages, pour que répondre toujours « oui » ou toujours « non » ne rapproche d'aucun groupe. `python3 tools/biais.py` le contrôle et échoue hors de 40 à 60 % par groupe et par thème.
+- Équilibre : 89 questions sur 268 sont retournées et `draw()` garde le plus équilibré de 300 tirages, pour que répondre toujours « oui » ou toujours « non » ne rapproche d'aucun groupe. `python3 tools/biais.py` le contrôle et échoue hors de 40 à 60 % par groupe et par thème.
 - Position d'un groupe : majorité entre pour et contre, avec au moins 5 voix ; sinon pas de position. Le champ `positionMajoritaire` des données de l'Assemblée est faux dans certains cas : toujours recalculer à partir de `decompteVoix`.
 - Accord = part des votes communs où la réponse égale la position. Les abstentions et absences sont ignorées.
 - Niveaux : Coup de cœur à partir de 85 %, Super Like à partir de 75 %, Match à partir de 65 % (répondre au hasard donne environ 50 %).
@@ -95,7 +96,7 @@ python3 -m http.server 8000   # puis http://localhost:8000
 
 ## Limites connues
 
-- L'équilibre des questions n'est pas parfait : répondre toujours « oui » donne entre 39 et 60 % d'accord selon le groupe et le tirage (44 à 58 % pour le quiz classique de 25). Les groupes qui votent presque toujours ensemble (DEM, EPR et HOR surtout) restent difficiles à départager.
+- L'équilibre des questions n'est pas parfait : répondre toujours « oui » donne entre 37 et 63 % d'accord selon le groupe et le tirage (44 à 58 % pour le quiz classique de 25). Les groupes qui votent presque toujours ensemble (DEM, EPR et HOR surtout) restent difficiles à départager.
 - Aucun thème n'a 100 questions ; Sécurité, Immigration et Institutions en ont moins de 50.
 - Pour certains textes (Corse, rétention, réponses immédiates), le contexte vient du texte déposé ou de la version finale ; la version votée peut différer.
 - La table des circonscriptions date de 2017 ; les communes fusionnées ou renommées depuis sont ajoutées à partir du Code officiel géographique, sauf une trentaine de cas douteux (le site propose alors le choix manuel).

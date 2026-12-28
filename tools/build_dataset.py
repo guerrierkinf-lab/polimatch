@@ -47,7 +47,7 @@ for n in SEL:
         a=AM[str(n)];o=a['o'];g=a['g']
         assert re.search(r'n° ?'+a['num']+r'\b',d['titre'].replace('\xa0',' ')),n
         x=dict(o=o if len(o)<=600 else o[:600].rsplit(' ',1)[0]+' […]',w='GOUV' if g=='GOUV' else G.get(g,''))
-    else: assert n not in QT or d['titre'].startswith("l'ensemble"),n
+    else: assert n not in QT or d['titre'].startswith(("l'ensemble","la proposition de résolution")),n
     V.append(dict(n=n,d=d['dateScrutin'],t=d['titre'],s=d['sort']['code'],p=int(dec['pour']),c=int(dec['contre']),a=int(dec['abstentions']),g=grp,**x))
 D=[r+[''.join(votes.get('PA'+r[0],{}).get(n,'.') for n in SEL)] for r in dep.values()]
 D.sort(key=lambda r:(r[1].split()[-1],r[1]))
