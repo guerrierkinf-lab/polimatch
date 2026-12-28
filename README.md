@@ -25,8 +25,9 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 - Écrans : accueil (`ob`), quiz (`qz`), matchs (`ms`), détail d'un groupe (`gd`), récapitulatif par thème (`rc`), résultats (`res`), élections (`el`).
 - `EL` : page élections (dates, candidats, propositions par thème avec source). Mise à jour à la main ; changer `EL.maj` à chaque relecture. Remplacer les candidats déclarés par la liste officielle du Conseil constitutionnel, attendue le 9 mars 2027.
 - Partie en cours : réponses gardées dans `localStorage` (`pm-partie`), sur l'appareil seulement. « Recommencer » les efface ; elles sont ignorées si une des questions n'existe plus.
-- Session : `L` (positions dans `DATA.V` des questions posées), `NV` (leur nombre), `ans` (réponses, dans l'ordre de `L`), `kind` (thème, ou vide en classique). `draw()` tire les questions : les 25 votes de base en classique, complétés en équilibrant les thèmes pour 50 et 100 ; par thème, les questions sans réponse d'abord.
+- Session : `L` (positions dans `DATA.V` des questions posées), `NV` (leur nombre), `ans` (réponses, dans l'ordre de `L`), `kind` (thème, ou vide en classique). `draw()` tire les questions : les 25 votes de base au premier quiz classique, puis surtout des questions pas encore vues (`pm-vus`, numéros seulement) ; 25 votes de base complétés en équilibrant les thèmes pour 50 et 100 ; par thème, les questions sans réponse d'abord.
 - Réponses par thème : gardées dans `localStorage` (`pm-themes`, `{numéro de scrutin: 1 ou -1}`), sur l'appareil seulement. Le récapitulatif est proposé, jamais imposé.
+- `TECH` : numéros des questions pointues ou très locales, jamais tirées en classique et tirées en dernier dans les thèmes.
 - Mode nuit : variables CSS sous `:root[data-theme=dark]`, choix gardé dans `localStorage` (`pm-theme`), réglage du téléphone par défaut. Ne pas écrire de couleur en dur ; pour un texte à la couleur d'un groupe, utiliser `var(--t-XXX)` (contraste d'au moins 4,5 en mode jour).
 
 ## Règles de calcul
@@ -35,7 +36,10 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 - Équilibre : 86 questions sur 258 sont retournées et `draw()` garde le plus équilibré de 300 tirages, pour que répondre toujours « oui » ou toujours « non » ne rapproche d'aucun groupe. `python3 tools/biais.py` le contrôle et échoue hors de 40 à 60 % par groupe et par thème.
 - Position d'un groupe : majorité entre pour et contre, avec au moins 5 voix ; sinon pas de position. Le champ `positionMajoritaire` des données de l'Assemblée est faux dans certains cas : toujours recalculer à partir de `decompteVoix`.
 - Accord = part des votes communs où la réponse égale la position. Les abstentions et absences sont ignorées.
-- Niveaux : Coup de coeur à partir de 80 %, Super Like à partir de 65 %, Match à partir de 50 %, avec au moins 8 votes (`MINV`).
+- Niveaux : Coup de cœur à partir de 85 %, Super Like à partir de 75 %, Match à partir de 65 % (répondre au hasard donne environ 50 %).
+- Un groupe n'est classé (`ranked()`) que s'il a pris position sur au moins un tiers des questions répondues, et jamais moins de 8 (`minG()`). Toujours passer par `ranked()` pour désigner un groupe en tête. À moins de 5 points d'écart, les groupes sont affichés ensemble.
+- « Sans avis » vaut 0 : gardé dans `pm-partie`, jamais dans `pm-themes`, ignoré dans les calculs.
+- Le bouton « i » ne montre ni le résultat, ni l'auteur de l'amendement, ni le champ `n` de `Q` : ils s'affichent après la réponse. Ne pas mettre le résultat dans `c`, `m` ou `a`.
 - Députés : au moins 8 votes communs, classés par borne basse de Wilson.
 - Groupe NI (non inscrits) exclu de la comparaison. Motions de censure exclues. Amendements acceptés seulement si leur texte officiel est retrouvé avec certitude (voir plus bas).
 - Le groupe UDR a deux identifiants d'organe (`PO872880` et `PO847173`), tous deux rattachés à UDR.

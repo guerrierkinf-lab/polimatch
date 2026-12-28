@@ -322,7 +322,7 @@ html{overscroll-behavior-y:contain}
 body{min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent}
 input,select,textarea{font-size:16px!important}
 #qz{padding-bottom:max(14px,env(safe-area-inset-bottom));gap:14px}
-.stk{height:clamp(300px,calc(var(--H,100vh) - 200px),470px);height:clamp(300px,calc(var(--H,100dvh) - 200px),470px)}
+.stk{height:clamp(270px,calc(var(--H,100vh) - 252px),470px);height:clamp(270px,calc(var(--H,100dvh) - 252px),470px)}
 .ghost,.qcard{height:100%}
 .qcard{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rb,.tk-info,.opt,.chip{touch-action:manipulation}
@@ -349,6 +349,18 @@ input,select,textarea{font-size:16px!important}
 [data-theme=dark] .toast{background:#f1f3f7;color:#12141a}
 [data-theme=dark] .bm{border-color:#6b2f4b}
 .thb{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:1.1rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+/* ===== SANS AVIS, ANNULER, VOLETS ===== */
+.acts2{display:flex;justify-content:space-between;gap:10px;margin-top:-6px}
+.acts2 button{flex:1;min-height:44px;border:1.5px solid var(--border);border-radius:99px;background:var(--card);color:var(--txt2);font:600 .82rem 'DM Sans',sans-serif;cursor:pointer;touch-action:manipulation}
+.acts2 button:disabled{opacity:.45;cursor:default}
+.undo{width:100%;min-height:44px;border:none;background:none;color:var(--muted);font:600 .76rem 'DM Sans',sans-serif;text-decoration:underline;cursor:pointer}
+.vds{background:var(--sub);color:var(--txt2)}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px;font-size:.84rem;font-weight:700;line-height:1.35}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:'+';flex:none;font-size:1.2rem;color:var(--muted)}.fold[open]>summary::after{content:'−'}
+.fold>summary small{display:block;font-size:.74rem;font-weight:500;color:var(--muted);margin-top:2px}.fold[open]>summary{margin-bottom:12px}
+.cbox.fold{padding:14px 20px}
+.ctxd summary{cursor:pointer;font-size:.72rem;font-weight:600;color:var(--txt2);padding:8px 0}.ctxd p{font-size:.74rem;line-height:1.5;color:var(--muted);margin-bottom:5px}
+#qz{gap:16px}
 /* ===== PAGE ÉLECTIONS ===== */
 .elmaj{font-size:.74rem;color:var(--muted);line-height:1.55}
 .eld{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--border)}.eld:last-child{border-bottom:none;padding-bottom:0}
@@ -388,7 +400,7 @@ input,select,textarea{font-size:16px!important}
   <div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div class="logo" style="font-size:2.6rem">polimatch</div><button class="thb" onclick="togTheme()" aria-label="Mode nuit"></button></div>
     <div style="font-size:1.55rem;font-weight:900;line-height:1.2;letter-spacing:-.5px;margin-bottom:12px">Découvre qui vote comme toi à l'Assemblée nationale.</div>
-    <p style="font-size:.9rem;color:var(--muted);line-height:1.65">Les programmes, tout le monde les promet. Les votes, eux, sont réels. Réponds par <strong style="color:var(--text)">oui</strong> ou <strong style="color:var(--text)">non</strong> à de vraies questions soumises au vote des députés en 2024-2026, et vois avec quels groupes politiques tu es d'accord.</p>
+    <p style="font-size:.9rem;color:var(--muted);line-height:1.65">Réponds par <strong style="color:var(--text)">oui</strong> ou <strong style="color:var(--text)">non</strong> à de vraies questions votées par les députés entre 2024 et 2026.</p>
   </div>
   <div class="cbox off" id="resume">
     <div class="slbl">Ta partie en cours</div>
@@ -401,22 +413,6 @@ input,select,textarea{font-size:16px!important}
     <p style="font-size:.86rem;line-height:1.5;margin-bottom:12px"><strong id="thTxt"></strong><br><span style="font-size:.76rem;color:var(--muted)">Gardées sur cet appareil seulement. Le récapitulatif les regroupe, si tu le souhaites.</span></p>
     <button class="btn" onclick="openRc('ob')">Voir mon récapitulatif →</button>
   </div>
-  <div class="cbox" style="display:flex;flex-direction:column;gap:14px">
-    <div class="slbl">Comment ça marche</div>
-    <div class="wst"><span class="wn">1</span><div><strong>Tu votes.</strong> Une question à la fois : glisse la carte à droite pour « oui », à gauche pour « non ». Un bouton « i » explique le contexte et les arguments.</div></div>
-    <div class="wst"><span class="wn">2</span><div><strong>On compare.</strong> Tes réponses sont confrontées aux votes réels de chacun des 11 groupes parlementaires et des 574 députés en exercice.</div></div>
-    <div class="wst"><span class="wn">3</span><div><strong>Tu découvres tes matches.</strong> Un pourcentage d'accord avec chaque groupe, et les députés qui ont voté le plus comme toi.</div></div>
-  </div>
-  <div class="cbox">
-    <div class="slbl">Ton député (facultatif)</div>
-    <p style="font-size:.8rem;color:var(--muted);line-height:1.55;margin-bottom:10px">Indique ta ville pour savoir si <strong style="color:var(--text)">ton député ou ta députée</strong> vote comme toi.</p>
-    <div class="vwrap"><input id="cityIn" type="text" placeholder="Ta ville ou ton code postal" autocomplete="off" oninput="cityS()" aria-label="Ville ou code postal"><div id="citySug" class="sug off"></div></div>
-    <div id="cityCirco" class="off" style="margin-top:9px"><div style="font-size:.74rem;color:var(--muted);margin-bottom:6px">Ta ville est découpée en plusieurs circonscriptions. Laquelle est la tienne ?</div><select id="cityCir" onchange="cityPick()" style="width:100%;padding:12px 10px;border:2px solid var(--border);border-radius:14px;background:var(--card);font:600 .82rem 'DM Sans',sans-serif;color:var(--text)"></select></div>
-    <a href="#" onclick="event.preventDefault();document.getElementById('manual').classList.toggle('off')" style="display:inline-block;font-size:.72rem;color:var(--muted);margin-top:9px;text-decoration:underline">Ma ville n'apparaît pas : choisir à la main</a>
-    <div id="manual" class="off" style="margin-top:9px"><div class="selrow"><select id="selDep" onchange="fillCirco()" aria-label="Département"><option value="">Département</option></select>
-    <select id="selCir" onchange="pickDep()" aria-label="Circonscription" disabled><option value="">Circonscription</option></select></div></div>
-    <div id="selOk" style="font-size:.76rem;color:var(--ok);font-weight:600;margin-top:9px;min-height:1em"></div>
-  </div>
   <div class="cbox" id="qzBox">
     <div class="slbl">Choisis ton quiz</div>
     <div class="opt on" id="optC" onclick="setKind('')"><span class="rd"></span><div><strong>Classique</strong><span>Un peu de tout : les six thèmes sont mélangés.</span></div></div>
@@ -426,15 +422,34 @@ input,select,textarea{font-size:16px!important}
     <div class="elths" id="szChips"></div>
     <p class="lbl2" id="szNote" style="margin-top:9px"></p>
   </div>
-  <div class="cbox">
-    <div class="slbl">Quand voir comment les groupes ont voté ?</div>
-    <div class="opt on" id="optE" onclick="setMode(true)"><span class="rd"></span><div><strong>Après chaque réponse</strong><span>Tu vois tout de suite le vote de chaque groupe. Pratique pour comprendre au fil de l'eau.</span></div></div>
-    <div class="opt" id="optF" onclick="setMode(false)"><span class="rd"></span><div><strong>Seulement à la fin</strong><span>Tu réponds d'abord sans être influencé, puis tu découvres tout d'un coup.</span></div></div>
-  </div>
+  <details class="cbox fold">
+    <summary><span>Ton député (facultatif)<small id="depSum">Indique ta ville pour te comparer à lui ou elle</small></span></summary>
+    <p style="font-size:.8rem;color:var(--muted);line-height:1.55;margin-bottom:10px">Indique ta ville pour savoir si <strong style="color:var(--text)">ton député ou ta députée</strong> vote comme toi.</p>
+    <div class="vwrap"><input id="cityIn" type="text" placeholder="Ta ville ou ton code postal" autocomplete="off" oninput="cityS()" aria-label="Ville ou code postal"><div id="citySug" class="sug off"></div></div>
+    <div id="cityCirco" class="off" style="margin-top:9px"><div style="font-size:.74rem;color:var(--muted);margin-bottom:6px">Ta ville est découpée en plusieurs circonscriptions. Laquelle est la tienne ?</div><select id="cityCir" onchange="cityPick()" style="width:100%;padding:12px 10px;border:2px solid var(--border);border-radius:14px;background:var(--card);font:600 .82rem 'DM Sans',sans-serif;color:var(--text)"></select></div>
+    <a href="#" onclick="event.preventDefault();document.getElementById('manual').classList.toggle('off')" style="display:inline-block;font-size:.72rem;color:var(--muted);margin-top:9px;text-decoration:underline">Ma ville n'apparaît pas : choisir à la main</a>
+    <div id="manual" class="off" style="margin-top:9px"><div class="selrow"><select id="selDep" onchange="fillCirco()" aria-label="Département"><option value="">Département</option></select>
+    <select id="selCir" onchange="pickDep()" aria-label="Circonscription" disabled><option value="">Circonscription</option></select></div></div>
+    <div id="selOk" style="font-size:.76rem;color:var(--ok);font-weight:600;margin-top:9px;min-height:1em"></div>
+  </details>
+  <details class="cbox fold">
+    <summary><span>Vote des groupes<small id="modeSum">Affiché seulement à la fin</small></span></summary>
+    <div class="opt on" id="optF" onclick="setMode(false)"><span class="rd"></span><div><strong>Seulement à la fin</strong><span>Conseillé. Tu réponds d'abord sans être influencé, puis tu découvres tout d'un coup.</span></div></div>
+    <div class="opt" id="optE" onclick="setMode(true)"><span class="rd"></span><div><strong>Après chaque réponse</strong><span>Tu vois tout de suite le vote de chaque groupe. Pratique pour comprendre au fil de l'eau.</span></div></div>
+  </details>
   <button class="btn" onclick="start()">Commencer →</button>
   <p class="disc"><span id="durT">Environ 3 minutes.</span> Données officielles de l'Assemblée nationale. Outil de découverte, pas un sondage ni une consigne de vote.</p>
+  <details class="cbox fold">
+    <summary>Comment ça marche</summary>
+    <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="wst"><span class="wn">1</span><div><strong>Tu votes.</strong> Une question à la fois : glisse la carte à droite pour « oui », à gauche pour « non ». Un bouton « i » explique le contexte. Tu peux passer une question ou annuler un geste.</div></div>
+    <div class="wst"><span class="wn">2</span><div><strong>On compare.</strong> Tes réponses sont confrontées aux votes réels de chacun des 11 groupes parlementaires et des 574 députés en exercice.</div></div>
+    <div class="wst"><span class="wn">3</span><div><strong>Tu découvres tes matches.</strong> Un pourcentage d'accord avec chaque groupe, et les députés qui ont voté le plus comme toi.</div></div>
+    </div>
+  </details>
   <button class="btn-g" onclick="openEl('ob')">Présidentielle 2027 : dates et candidats</button>
   <button class="shr" onclick="share()">🔗 Partager avec des amis</button>
+  <p class="disc">Tes réponses restent sur cet appareil : elles ne sont envoyées à personne. Le site est hébergé par GitHub ; les polices viennent de Google et les photos de l'Assemblée nationale.<br><a href="https://github.com/guerrierkinf-lab/polimatch/issues/new" target="_blank" rel="noopener" style="color:inherit">Signaler une erreur ↗</a> (compte GitHub nécessaire)</p>
 </div>
 
 <!-- ÉLECTIONS -->
@@ -456,7 +471,8 @@ input,select,textarea{font-size:16px!important}
     <button class="rb rb-info" onclick="openQI(event)" aria-label="En savoir plus">i</button>
     <button class="rb rb-yes" onclick="sw('oui')" aria-label="Oui">♥</button>
   </div>
-  <div class="disc">← Non · Oui → · ↑ En savoir plus</div>
+  <div class="acts2"><button type="button" id="undoB" onclick="undo()">↩ Annuler</button><button type="button" onclick="sw('nsp')">Sans avis</button></div>
+  <div class="disc">← Non · Oui → · ↑ En savoir plus · ↓ Sans avis · Retour arrière : annuler</div>
 </div>
 
 <div class="qiov" id="qiov" role="dialog" aria-modal="true" aria-label="En savoir plus" onclick="closeQI(event)">
@@ -482,6 +498,7 @@ input,select,textarea{font-size:16px!important}
     <div class="rsub">Comment les groupes ont voté</div>
     <div id="pgrid"></div>
     <button class="bnxt" id="bnxt" onclick="nxtQ()">Question suivante →</button>
+    <button type="button" class="undo" onclick="undo()">Erreur de geste ? Revenir à la question</button>
   </div>
 </div>
 
@@ -501,10 +518,10 @@ input,select,textarea{font-size:16px!important}
   <div class="cbox">
     <div class="slbl">Comment lire tes matches</div>
     <div style="display:flex;flex-direction:column;gap:7px;font-size:.79rem;color:var(--text);line-height:1.5">
-      <div>💛 <strong>Match</strong> — au moins 50 % d'accord avec le groupe.</div>
-      <div>⭐ <strong>Super Like</strong> — au moins 65 %.</div>
-      <div>❤️ <strong>Coup de cœur</strong> — au moins 80 % : vous votez presque pareil.</div>
-      <div style="font-size:.72rem;color:var(--muted);margin-top:2px">Le % est la part des votes où tu aurais voté comme la majorité du groupe. Appuie sur une carte pour le détail et les députés du groupe.</div>
+      <div>💛 <strong>Match</strong> : au moins 65 % d'accord avec le groupe.</div>
+      <div>⭐ <strong>Super Like</strong> : au moins 75 %.</div>
+      <div>❤️ <strong>Coup de cœur</strong> : au moins 85 %, vous votez presque pareil.</div>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:2px">Répondre au hasard donne environ 50 %. Le % est la part des votes où tu aurais voté comme la majorité du groupe ; tes « sans avis » ne comptent pas. Un groupe comparé sur trop peu de votes n'est pas classé. Appuie sur une carte pour le détail et les députés du groupe.</div>
     </div>
   </div>
   <button class="btn" onclick="showRes()">Voir mes résultats complets →</button>
@@ -546,7 +563,7 @@ input,select,textarea{font-size:16px!important}
     <div style="font-size:.74rem;color:var(--muted);line-height:1.7">
       Données : votes nominatifs publiés par l'Assemblée nationale (data.assemblee-nationale.fr), <strong style="color:var(--text)"><span id="mN">25</span> scrutins</strong> de 2024 à 2026, 17<sup>e</sup> législature.<br>
       La position d'un groupe est celle de la <strong style="color:var(--text)">majorité de ses voix exprimées</strong> (pour ou contre). Les abstentions et absences sont ignorées. Les députés sont rattachés à leur groupe actuel ; leurs votes sont ceux du jour du scrutin.<br>
-      Les textes retenus ne représentent pas toute l'activité parlementaire : un vote « pour » sur un ensemble de loi ne dit pas ce que l'on pense de chaque article. Ce n'est pas un sondage ni une consigne de vote.<br>Le quiz par thème et les quiz classiques de 50 et 100 questions utilisent surtout des votes sur des <strong style="color:var(--text)">amendements</strong>, des modifications proposées en cours de débat. <br>Pour ne favoriser aucun camp, une partie des questions est posée à l'inverse du vote (« Faut-il garder… » quand l'amendement supprimait) et chaque tirage est équilibré : répondre toujours « oui » ou toujours « non » donne environ 50 % d'accord avec chaque groupe. Le bouton « i » signale ces questions. Les groupes qui votent presque toujours ensemble restent difficiles à départager.<br>La circonscription de ta ville vient de la table officielle du ministère de l'Intérieur (découpage inchangé depuis 2012) ; les communes fusionnées depuis et les codes postaux viennent de l'INSEE et de La Poste (publiés par Etalab) ; quelques communes peuvent manquer. Les groupes sont ceux de la 17<sup>e</sup> législature en décembre 2026.
+      Les textes retenus ne représentent pas toute l'activité parlementaire : un vote « pour » sur un ensemble de loi ne dit pas ce que l'on pense de chaque article. Ce n'est pas un sondage ni une consigne de vote.<br>Le quiz par thème et les quiz classiques de 50 et 100 questions utilisent surtout des votes sur des <strong style="color:var(--text)">amendements</strong>, des modifications proposées en cours de débat. <br>Pour ne favoriser aucun camp, une partie des questions est posée à l'inverse du vote (« Faut-il garder… » quand l'amendement supprimait) et chaque tirage est équilibré : répondre toujours « oui » ou toujours « non » donne environ 50 % d'accord avec chaque groupe. Le bouton « i » signale ces questions. Les groupes qui votent presque toujours ensemble restent difficiles à départager.<br>Un groupe n'est classé que s'il a pris position sur au moins un tiers des questions auxquelles tu as répondu, et jamais moins de 8. Les réponses « sans avis » ne comptent pas.<br><a href="https://github.com/guerrierkinf-lab/polimatch/issues/new" target="_blank" rel="noopener" style="color:inherit">Signaler une erreur ↗</a> (compte GitHub nécessaire)<br>La circonscription de ta ville vient de la table officielle du ministère de l'Intérieur (découpage inchangé depuis 2012) ; les communes fusionnées depuis et les codes postaux viennent de l'INSEE et de La Poste (publiés par Etalab) ; quelques communes peuvent manquer. Les groupes sont ceux de la 17<sup>e</sup> législature en décembre 2026.
     </div>
   </div>
   <button class="btn" onclick="openEl('res')">Présidentielle 2027 : dates, candidats, programmes →</button>
@@ -604,7 +621,7 @@ const Q={
  2653:{th:'env',q:"Faut-il adopter la loi énergie qui relance le nucléaire et suspend les nouveaux projets éoliens et solaires ?",
   c:"Texte venu du Sénat. Les députés y ont ajouté cet arrêt temporaire, ou moratoire, de l'éolien et du solaire.",
   m:["Relance du nucléaire, approuvée en séance.","Moratoire sur l'éolien et le photovoltaïque, proposé par LR et voté par le RN, ajouté contre l'avis du gouvernement."],
-  a:["À cause de ce moratoire, Gabriel Attal a appelé son groupe à voter contre et Marc Fesneau a annoncé qu'il ferait de même.","Le texte a été rejeté (142 pour, 377 contre) : voter « oui » revient à approuver le texte tel qu'il était alors."],
+  a:["À cause de ce moratoire, Gabriel Attal a appelé son groupe à voter contre et Marc Fesneau a annoncé qu'il ferait de même.","Répondre « oui » revient à approuver le texte tel qu'il était alors, moratoire compris."],
   n:"Ce vote ne dit pas ce que les groupes pensent du nucléaire seul : le moratoire a pesé dans leur décision.",
   src:[["LCP — rejet de la programmation énergétique","https://lcp.fr/actualites/energie-les-deputes-rejettent-la-proposition-de-loi-de-programmation-energetique-384674"]]},
  2458:{th:'eco',q:"Faut-il adopter la loi de simplification de la vie économique (avec la fin des ZFE) ?",
@@ -682,8 +699,8 @@ const Q={
   src:[["Maire-info — ce que contient la proposition de loi","https://www.maire-info.com/parite/scrutin-liste-paritaire-dans-les-communes-moins-1-000-habitants-conseils-communautaires-communes-nouvelles-ce-que-contient-la-proposition-loi-adoptee--article-29495"],["Vie-publique — loi du 21 mai 2025","https://www.vie-publique.fr/loi/283622-petites-communes-parite-scrutin-elections-municipales-proposition-loi"]]},
  3054:{th:'ins',q:"Faut-il faire confiance au gouvernement de François Bayrou ?",
   c:"Le Premier ministre avait engagé la responsabilité de son gouvernement sur sa politique budgétaire. S'il n'obtenait pas la majorité, il devait démissionner.",
-  m:["« Oui » = accorder la confiance au gouvernement ; « non » = la refuser.","Résultat : 364 contre, 194 pour, 15 abstentions. La confiance a été refusée.","Conséquence prévue par la Constitution : démission automatique du gouvernement."],
-  a:[],n:"Vote du 8 septembre 2025 (article 49, alinéa 1 de la Constitution).",
+  m:["« Oui » = accorder la confiance au gouvernement ; « non » = la refuser.","Si la confiance est refusée, la Constitution impose la démission du gouvernement."],
+  a:[],n:"La confiance a été refusée et le gouvernement a démissionné. Vote du 8 septembre 2025 (article 49, alinéa 1 de la Constitution).",
   src:[["LCP — chute du gouvernement Bayrou","https://lcp.fr/actualites/chute-du-gouvernement-l-assemblee-nationale-a-refuse-la-confiance-a-francois-bayrou"]]},
  2880:{th:'soc',q:"Faut-il adopter la loi contre l'antisémitisme dans l'enseignement supérieur ?",
   c:"Formation obligatoire, signalement des actes antisémites et section disciplinaire commune à chaque région académique.",
@@ -753,7 +770,8 @@ function gPos(g,i){const x=vk(i).g[g];if(!x||x[0]+x[1]<5)return 0;return x[0]>x[
 function wilson(p,n){if(!n)return 0;const z=1;return (p+z*z/(2*n)-z*Math.sqrt((p*(1-p)+z*z/(4*n))/n))/(1+z*z/n);}
 function scoreOf(getPos){
   const w=weights();let a=0,t=0,k=0,n=0;
-  ans.forEach((x,i)=>{const p=getPos(i);if(!p)return;n++;t+=w[i];if(p===x)k++,a+=w[i];});
+  ans.forEach((x,i)=>{const p=getPos(i);if(!p||!x)return;   // x = 0 : sans avis
+    n++;t+=w[i];if(p===x)k++,a+=w[i];});
   return {n,k,pct:t?a/t*100:0};
 }
 function computeAll(){
@@ -764,7 +782,10 @@ function computeAll(){
     return {d,n:s.n,k:s.k,pct:s.pct,lb:wilson(s.pct/100,s.n)};
   }).filter(x=>x.n>=MINV);
 }
-function tier(p,n){if(n<MINV)return null;return p>=80?'c':p>=65?'s':p>=50?'m':null;}
+// Un groupe n'est classé que s'il a pris position sur assez de questions répondues : 8 au moins, et un tiers.
+const minG=()=>Math.max(MINV,Math.ceil(ans.filter(x=>x).length/3));
+const ranked=()=>GORD.filter(g=>gScore[g]&&gScore[g].n>=minG()).sort((a,b)=>gScore[b].pct-gScore[a].pct);
+function tier(p,n){if(n<minG())return null;return p>=85?'c':p>=75?'s':p>=65?'m':null;}
 
 // ============================================================
 // ONBOARDING
@@ -853,21 +874,21 @@ function cityChoose(x){
 function cityPick(){const v=+document.getElementById('cityCir').value;if(v&&cSel)setMy(depBy(cSel.dep,v),cSel,v);else{myDep=null;document.getElementById('selOk').textContent='';}}
 function setMy(d,x,c){myDep=d||null;document.getElementById('selOk').textContent=d?`✓ ${x.name} · ${+d[4]}${ORD(d[4])} circonscription de ${d[3]} · ${cleanN(d[1])} (${GM[d[2]]?GM[d[2]].n:'non inscrit'})`:`Pas de député en exercice dans les données pour la ${c}${ORD(c)} circonscription (${x.dep}). Le siège est peut-être vacant. Tu peux choisir une autre circonscription.`;}
 document.addEventListener('click',e=>{if(!e.target.closest('.vwrap'))document.getElementById('citySug').classList.add('off');});
-let showEach=true;
+let showEach=false;   // par défaut, les votes des groupes se découvrent à la fin
 // ============================================================
 // PARTIE EN COURS (gardée sur l'appareil seulement, effacée par « Recommencer »)
 // ============================================================
 const SK='pm-partie',TK='pm-themes';
 const ids=l=>l.map(i=>DATA.V[i].n).join();
 function saveQ(){try{localStorage.setItem(SK,JSON.stringify({q:ids(L),a:ans,e:showEach,d:myDep?myDep[0]:null,k:kind}));}catch(e){}
-  if(kind){const t=loadT();t[vk(ans.length-1).n]=ans[ans.length-1];try{localStorage.setItem(TK,JSON.stringify(t));}catch(e){}}}
+  if(kind){const t=loadT();const n=vk(ans.length-1).n,x=ans[ans.length-1];if(x)t[n]=x;else delete t[n];try{localStorage.setItem(TK,JSON.stringify(t));}catch(e){}}}
 function clearQ(){try{localStorage.removeItem(SK);}catch(e){}paintResume();}
 function loadQ(){
   try{const s=JSON.parse(localStorage.getItem(SK));if(!s||typeof s.q!=='string')return null;
     const l=s.q.split(',').map(n=>IX[n]);   // ignorée si une des questions n'existe plus
     if(l.some(i=>i===undefined)||new Set(l).size!==l.length)return null;
     if(s.k&&!TH[s.k])return null;
-    s.l=l;return Array.isArray(s.a)&&s.a.length&&s.a.length<=l.length&&s.a.every(x=>x===1||x===-1)?s:null;}catch(e){return null;}
+    s.l=l;return Array.isArray(s.a)&&s.a.length&&s.a.length<=l.length&&s.a.every(x=>x===1||x===-1||x===0)?s:null;}catch(e){return null;}
 }
 function paintResume(){
   const s=loadQ();document.getElementById('resume').classList.toggle('off',!s);if(!s)return;
@@ -878,7 +899,7 @@ function paintResume(){
 function resumeQ(){
   const s=loadQ();if(!s){paintResume();return;}
   if(!myDep&&s.d)myDep=DATA.D.find(d=>d[0]===s.d)||null;
-  setMode(s.e!==false);setL(s.l,s.k);go(s.a);
+  setMode(s.e===true);setL(s.l,s.k);go(s.a);
 }
 
 // ============================================================
@@ -904,15 +925,21 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const DIR=DATA.V.map(v=>GORD.map(g=>{const x=v.g[g];return !x||x[0]+x[1]<5?0:Math.sign(x[0]-x[1])*(Q[v.n].r?-1:1);}));
 function tilt(l){return GORD.reduce((r,g,j)=>{let a=0,n=0;l.forEach(i=>{const d=DIR[i][j];if(d){a+=d;n++;}});return r+(n?(a/n)**2:0);},0);}
 // Parmi 300 tirages au hasard, garde le plus équilibré : « oui » ou « non » à tout ne rapproche alors d'aucun camp.
+// Questions pointues ou très locales : gardées dans les thèmes, mais tirées en dernier et jamais dans le quiz classique.
+const TECH=new Set([3188,9633,3171,3333,4117,3375,282,3453,2532,2545,3937,9000,4027,10251,4104,6811,6815,4049,4063,3120,9575,4107,3954,3983,9579,3840,187,207,3650,7252,3467,9055,4031,8023,7910,1044,8278,2679,5097,980,1567,2961,2965,2969,2970,3087,326,9580,1378].map(n=>IX[n]));
+const VK='pm-vus';   // numéros des questions déjà posées en classique (sans les réponses)
+function seen(){try{const a=JSON.parse(localStorage.getItem(VK));return new Set(Array.isArray(a)?a:[]);}catch(e){return new Set();}}
+function markSeen(){if(kind||rec)return;const s=seen();L.forEach(i=>s.add(DATA.V[i].n));try{localStorage.setItem(VK,JSON.stringify([...s]));}catch(e){}}
 function draw(k,n){
-  if(!k&&n<=BASE.length)return BASE.slice(0,n);
+  if(!k&&n<=BASE.length&&!BASE.every(i=>seen().has(DATA.V[i].n)))return BASE.slice(0,n);
   let b=null,bt=9e9;for(let j=0;j<300;j++){const l=draw1(k,n),t=tilt(l);if(t<bt){b=l;bt=t;}}return b;
 }
 function draw1(k,n){
   if(k){const t=loadT(),p=shuf(POOL[k]);   // d'abord les questions du thème encore sans réponse
-    return p.filter(i=>!t[DATA.V[i].n]).concat(p.filter(i=>t[DATA.V[i].n])).slice(0,n);}
-  const l=BASE.slice(),rest={},cnt={};   // les 25 votes classiques, puis on complète en équilibrant les thèmes
-  Object.keys(TH).forEach(t=>{rest[t]=shuf(POOL[t].filter(i=>!l.includes(i)));cnt[t]=l.filter(i=>POOL[t].includes(i)).length;});
+    const rk=i=>t[DATA.V[i].n]?2:TECH.has(i)?1:0;return p.sort((a,b)=>rk(a)-rk(b)).slice(0,n);}
+  const vu=seen(),again=BASE.every(i=>vu.has(DATA.V[i].n));   // première fois : les 25 votes classiques ; ensuite, surtout des questions pas encore vues
+  const l=again?[]:BASE.slice(),rest={},cnt={};   // puis on complète en équilibrant les thèmes
+  Object.keys(TH).forEach(t=>{rest[t]=shuf(POOL[t].filter(i=>!l.includes(i)&&!TECH.has(i))).sort((a,b)=>vu.has(DATA.V[b].n)-vu.has(DATA.V[a].n));cnt[t]=l.filter(i=>POOL[t].includes(i)).length;});
   while(l.length<n){const t=Object.keys(TH).filter(t=>rest[t].length).sort((a,b)=>cnt[a]-cnt[b])[0];l.push(rest[t].pop());cnt[t]++;}
   return shuf(l);
 }
@@ -933,7 +960,7 @@ function paintTh(){
 let rcFrom='ob',rcSave=null,delOk=false;
 function withL(l,a,f){const o=[L,NV,kind,rec,ans];setL(l,kind,rec);ans=a;const x=f();setL(o[0],o[2],o[3]);ans=o[4];return x;}
 function rcBars(l,t,max){
-  const sc=withL(l,l.map(i=>t[DATA.V[i].n]),()=>GORD.map(g=>({g,...scoreOf(i=>gPos(g,i))}))).filter(x=>x.n>=MINV).sort((a,b)=>b.pct-a.pct);
+  const sc=withL(l,l.map(i=>t[DATA.V[i].n]),()=>GORD.map(g=>({g,...scoreOf(i=>gPos(g,i))}))).filter(x=>x.n>=Math.max(MINV,Math.ceil(l.length/3))).sort((a,b)=>b.pct-a.pct);
   if(!sc.length)return `<p class="lbl2" style="margin:0">Pas encore assez de réponses : il en faut au moins ${MINV} pour comparer.</p>`;
   return sc.slice(0,max).map(x=>`<div class="crow" title="${esc(GM[x.g].n)} : ${x.k}/${x.n} votes dans le même sens"><span class="cdt2" style="background:${GM[x.g].c}"></span><span class="cnm">${x.g}</span><div class="ctr"><div class="cfill" style="background:${GM[x.g].c};width:${Math.round(x.pct)}%"></div></div><span class="cpct">${Math.round(x.pct)}%</span></div>`).join('');
 }
@@ -955,10 +982,10 @@ function delTh(){
   if(!delOk){delOk=true;document.getElementById('rcDel').textContent='Appuie encore pour confirmer';return;}
   try{localStorage.removeItem(TK);}catch(e){}S('rc');restart(true);
 }
-function setMode(v){showEach=v;document.getElementById('optE').classList.toggle('on',v);document.getElementById('optF').classList.toggle('on',!v);}
+function setMode(v){showEach=v;document.getElementById('optE').classList.toggle('on',v);document.getElementById('optF').classList.toggle('on',!v);document.getElementById('modeSum').textContent=v?'Affiché après chaque réponse':'Affiché seulement à la fin';}
 function go(prev){
   up={pr:[],pos:null,lv:null,vals:[]};
-  ans=prev?prev.slice():[];cur=ans.length;busy=false;
+  before=[];ans=prev?prev.slice():[];cur=ans.length;busy=false;
   S('ob');document.getElementById('hdr').style.display='flex';V('qz');
   const old=document.getElementById('aC');if(old)old.remove();
   upPg();if(cur>=NV)calcM();else document.getElementById('stk').appendChild(mk());
@@ -1038,17 +1065,15 @@ function openQI(e){
   const v=vk(cur),m=Q[v.n],t=TH[m.th];
   document.getElementById('qiCat').innerHTML=`<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${t.c};margin-right:5px"></span>${t.l} · ${fdate(v.d)}`;
   document.getElementById('qiTitle').textContent=m.q;
-  const rows=GORD.map(g=>{const l=groupLine(g,cur);if(!l)return '';return `<div class="prow"><span class="pbdg" style="background:${GM[g].c}"></span><span class="pnm">${GM[g].n}</span><span style="font-size:.66rem;color:var(--muted)">${l.txt}</span></div>`;}).join('');
   const ul=arr=>arr&&arr.length?`<ul>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
   const srcs=(m.src||[]).map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])} ↗</a></li>`).join('');
   document.getElementById('qiBody').innerHTML=
     `<div class="sec">En clair</div><p>${esc(m.c)}</p>
      ${m.m?`<div class="sec">Ce que prévoit le texte</div>${ul(m.m)}`:''}
-     ${v.o?`<div class="sec">Texte officiel de l'amendement</div><p style="margin-bottom:8px">${v.w==='GOUV'?'Proposé par le gouvernement.':GM[v.w]?`Proposé par le groupe ${esc(GM[v.w].n)}.`:''}</p><blockquote class="offq">${esc(v.o)}</blockquote>`:''}
+     ${v.o?`<div class="sec">Texte officiel de l'amendement</div><blockquote class="offq">${esc(v.o)}</blockquote>`:''}
      ${v.o?`<div class="sec">À savoir</div><p>Un amendement modifie un texte en cours de débat. Ce vote dit ce que les députés en pensaient ce jour-là, pas ce que la loi contient aujourd'hui.</p>`:''}
      ${m.a&&m.a.length?`<div class="sec">Les arguments en présence</div>${ul(m.a)}`:''}
-     ${m.n?`<div class="sec">À savoir</div><p>${esc(m.n)}</p>`:''}
-     <div class="sec">Le vote</div><p>${resultTxt(v)} (scrutin n° ${v.n}, ${fdate(v.d)}).${m.r?` ${SENS}`:''}<br><span style="font-size:.74rem">Intitulé officiel : vote sur ${esc(v.t)}</span></p>
+     <div class="sec">Le vote</div><p>Scrutin n° ${v.n}, ${fdate(v.d)}. Le résultat${v.o?" et l'auteur de l'amendement":''} s'affiche${v.o?'nt':''} après ta réponse ou à la fin du quiz, pour ne pas t'influencer.${m.r?` ${SENS}`:''}<br><span style="font-size:.74rem">Intitulé officiel : vote sur ${esc(v.t)}</span></p>
      <div class="sec">Sources</div><ul>${srcs}<li><a href="${URL_S(v.n)}" target="_blank" rel="noopener">Fiche officielle du scrutin (assemblee-nationale.fr) ↗</a></li></ul>
      <p style="font-size:.68rem;margin-top:12px">${v.o?'Question rédigée à partir du texte officiel ci-dessus.':'Résumé rédigé à partir de ces sources.'} Il ne remplace pas la lecture du texte.</p>`;
   document.getElementById('qiov').classList.add('open');
@@ -1058,23 +1083,39 @@ function sw(dir){
   if(busy||cur>=NV)return;
   const c=document.getElementById('aC');if(!c)return;
   busy=true;document.getElementById('qiov').classList.remove('open');
-  c.classList.add(dir==='non'?'fl':'fr');
-  setTimeout(()=>{c.remove();if(showEach)rev(dir);else{ans.push((dir==='oui'?1:-1)*sg(cur));saveQ();cur++;upPg();if(cur>=NV)calcM();else{document.getElementById('stk').appendChild(mk());busy=false;}}},340);
+  if(dir==='nsp'){c.style.transition='opacity .25s';c.style.opacity=0;}else c.classList.add(dir==='non'?'fl':'fr');
+  setTimeout(()=>{c.remove();if(showEach)rev(dir);else{keep(dir);cur++;upPg();if(cur>=NV)calcM();else{document.getElementById('stk').appendChild(mk());busy=false;}}},340);
 }
+let before=[];   // réponse par thème remplacée à chaque question, pour pouvoir l'annuler
+function keep(dir){   // enregistre la réponse à la question en cours : 1 pour, -1 contre, 0 sans avis
+  before[cur]=kind?loadT()[vk(cur).n]:undefined;
+  ans.push(dir==='nsp'?0:(dir==='oui'?1:-1)*sg(cur));saveQ();
+}
+function undo(){
+  const r=document.getElementById('rov'),open=r.classList.contains('open');
+  if(!ans.length||(busy&&!open))return;
+  r.classList.remove('open');document.getElementById('qiov').classList.remove('open');
+  ans.pop();if(!open)cur--;
+  if(ans.length)saveQ();else clearQ();
+  if(kind){const t=loadT(),n=vk(cur).n;if(before[cur])t[n]=before[cur];else delete t[n];try{localStorage.setItem(TK,JSON.stringify(t));}catch(e){}}
+  const old=document.getElementById('aC');if(old)old.remove();
+  document.getElementById('stk').appendChild(mk());busy=false;upPg();
+}
+const auteur=v=>v.w==='GOUV'?'Amendement proposé par le gouvernement.':GM[v.w]?`Amendement proposé par le groupe ${GM[v.w].n}.`:'';
 function rev(dir){
-  const v=vk(cur),m=Q[v.n],a=dir==='oui'?1:-1;
-  ans.push(a*sg(cur));saveQ();
+  const v=vk(cur),m=Q[v.n],a=dir==='nsp'?0:dir==='oui'?1:-1;
+  keep(dir);
   const vEl=document.getElementById('rvd');
-  vEl.className='rvd '+(a>0?'vdo':'vdn');vEl.textContent=a>0?'✔ OUI':'✗ NON';
+  vEl.className='rvd '+(a>0?'vdo':a<0?'vdn':'vds');vEl.textContent=a>0?'✔ OUI':a<0?'✗ NON':'SANS AVIS';
   document.getElementById('rtitle').textContent=m.q;
-  document.getElementById('rctx').innerHTML=`<div style="font-size:.62rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)">Scrutin n° ${v.n} · ${fdate(v.d)}</div><div style="font-size:.79rem;color:var(--text);line-height:1.5;margin-top:3px">${resultTxt(v)}.${m.r?` ${SENS}`:''}</div><div style="font-size:.72rem;color:var(--muted);line-height:1.5;margin-top:5px">${esc(m.c)}</div>`;
+  document.getElementById('rctx').innerHTML=`<div style="font-size:.62rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)">Scrutin n° ${v.n} · ${fdate(v.d)}</div><div style="font-size:.79rem;color:var(--text);line-height:1.5;margin-top:3px">${resultTxt(v)}.${m.r?` ${SENS}`:''} ${esc(auteur(v))}</div><div style="font-size:.72rem;color:var(--muted);line-height:1.5;margin-top:5px">${esc(m.c)}${m.n?`<br>${esc(m.n)}`:''}</div>`;
   const g=document.getElementById('pgrid');g.innerHTML='';
   GORD.forEach(k=>{
     const l=groupLine(k,cur);if(!l)return;
     const lab=l.p>0?'OUI':l.p<0?'NON':'—';
     const mt=l.p!==0&&l.p===a;
     const row=document.createElement('div');row.className='prow';
-    row.innerHTML=`<span class="pbdg" style="background:${GM[k].c}"></span><span class="pnm">${GM[k].n}<br><span style="font-size:.6rem;font-weight:400;color:var(--muted)">${l.txt}</span></span><span class="pvt ${l.p>0?'vP':l.p<0?'vC':'vA'}">${lab}</span><span class="mind ${l.p===0?'':mt?'my':'mn'}">${l.p===0?'':mt?'✓':'✗'}</span>`;
+    row.innerHTML=`<span class="pbdg" style="background:${GM[k].c}"></span><span class="pnm">${GM[k].n}<br><span style="font-size:.6rem;font-weight:400;color:var(--muted)">${l.txt}</span></span><span class="pvt ${l.p>0?'vP':l.p<0?'vC':'vA'}">${lab}</span><span class="mind ${l.p===0||!a?'':mt?'my':'mn'}">${l.p===0||!a?'':mt?'✓':'✗'}</span>`;
     g.appendChild(row);
   });
   document.getElementById('bnxt').textContent=cur+1>=NV?'Voir mes matches 🎯':'Question suivante →';
@@ -1087,6 +1128,7 @@ function nxtQ(){
 }
 function upPg(){
   document.getElementById('pgF').style.width=(cur/NV*100)+'%';
+  document.getElementById('undoB').disabled=!cur;
   document.getElementById('pgC').textContent=`${Math.min(cur+1,NV)}/${NV}`;
 }
 
@@ -1158,16 +1200,17 @@ function depCard(x){
 }
 function calcM(){
   S('qz');document.getElementById('hdr').style.display='none';
-  computeAll();
+  computeAll();markSeen();
   const list=GORD.map(g=>({g,pct:gScore[g].pct,n:gScore[g].n,t:tier(gScore[g].pct,gScore[g].n)})).sort((a,b)=>b.pct-a.pct);
   const hit=list.filter(x=>x.t),rest=list.filter(x=>!x.t);
   const cr=hit.filter(x=>x.t==='c').length,su=hit.filter(x=>x.t==='s').length,ma=hit.filter(x=>x.t==='m').length,tot=hit.length;
-  document.getElementById('mTit').textContent=tot?`${tot} match${tot>1?'es':''} trouvé${tot>1?'s':''} !`:'Pas de match net';
+  document.getElementById('mTit').textContent=tot?`${tot} match${tot>1?'es':''} trouvé${tot>1?'s':''} !`:'Pas de match net';const few=!ranked().length;
   let sub='';
   if(cr)sub+=`❤️ ${cr} coup${cr>1?'s':''} de cœur. `;
   if(su)sub+=`⭐ ${su} super like${su>1?'s':''}. `;
   if(ma)sub+=`💛 ${ma} match${ma>1?'es':''}. `;
-  if(!tot)sub="Aucun groupe ne dépasse 50 % d'accord avec toi : tes réponses traversent les blocs. Explore quand même les groupes.";
+  if(few)sub=`Tu as donné trop peu de réponses pour te comparer aux groupes : il en faut au moins ${MINV}.`;
+  else if(!tot)sub="Aucun groupe n'atteint 65 % d'accord avec toi : tes réponses traversent les blocs. Explore quand même les groupes.";
   document.getElementById('mSub').textContent=sub;
   const area=document.getElementById('mArea');area.innerHTML='';{const m=myDepCard();if(m)area.appendChild(m);}
   const addCards=(arr,lbl)=>{
@@ -1193,10 +1236,10 @@ function calcM(){
     const wrap=document.createElement('div');
     wrap.innerHTML='<div style="font-size:.62rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:14px 0 9px">Autres groupes</div>';
     const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:7px';
-    rest.forEach(({g,pct})=>{
+    rest.forEach(({g,pct,n})=>{
       const gm=GM[g],b=document.createElement('button');b.className='grest';
       b.style.cssText=`display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:11px;border:1.5px solid ${gm.c}55;background:${gm.c}14;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--t-${g})`;
-      b.innerHTML=`${g} <span>${Math.round(pct)}%</span>`;
+      b.innerHTML=`${g} <span>${n<minG()?'trop peu de votes':Math.round(pct)+'%'}</span>`;
       b.onclick=()=>openGD(g);row.appendChild(b);
     });
     wrap.appendChild(row);area.appendChild(wrap);
@@ -1212,24 +1255,26 @@ function calcM(){
 // ============================================================
 // DÉTAIL D'UN GROUPE
 // ============================================================
+const VTX=a=>a>0?'OUI':a<0?'NON':'SANS AVIS';
+const VST=a=>a>0?'background:rgba(38,226,160,.16);color:var(--ok)':a<0?'background:rgba(255,68,88,.12);color:var(--no)':'background:var(--sub);color:var(--muted)';
 function openGD(g){
   gdG=g;const gm=GM[g],s=gScore[g],uid='gd_'+g;
   S('ms');
   document.getElementById('gdHero').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div style="width:13px;height:13px;border-radius:50%;background:${gm.c}"></div><div style="font-family:'DM Sans',sans-serif;font-size:1.15rem;font-weight:900">${gm.n}</div></div>
     <div style="font-size:.7rem;color:var(--muted)">${gm.b} · ${DATA.N[g]} député·es${DATA.P[g]?` · président·e : ${esc(DATA.P[g])}`:''}</div>
     <div id="gdHz"><div style="position:relative;width:180px;height:170px;margin:0 auto" class="hwrap">${hSVG(uid,gm.c,180,170)}<div id="dr_${uid}" style="position:absolute;top:0;left:0;width:180px;height:170px;pointer-events:none"></div></div></div>
-    <div class="ddv">${s.k} votes sur ${s.n} dans le même sens</div>
+    <div class="ddv">${s.k} votes sur ${s.n} dans le même sens</div>${s.n<minG()?'<div class="ddvs"><strong>Trop peu de votes pour classer ce groupe.</strong></div>':''}
     <div class="ddvs">Le % du cœur est la part des votes où tu aurais voté comme le groupe. Seuls les scrutins où le groupe a pris une position claire comptent.</div>`;
   setTimeout(()=>animHeart(uid,gm.c,s.pct,180,170,true),80);
   const vt=document.getElementById('gdVotes');vt.innerHTML='';
   L.forEach((j,i)=>{const v=DATA.V[j];
     const p=gPos(g,i)*sg(i),a=ans[i]*sg(i),l=groupLine(g,i);
     const it=document.createElement('div');it.className='hi';
-    const same=p!==0&&p===a;
+    const same=p!==0&&p===a,no=p===0||!a;
     it.innerHTML=`<div class="hq">${esc(Q[v.n].q)}</div><div class="hm">
-      <span class="hvt" style="${a>0?'background:rgba(38,226,160,.16);color:var(--ok)':'background:rgba(255,68,88,.12);color:var(--no)'}">Toi : ${a>0?'OUI':'NON'}</span>
+      <span class="hvt" style="${VST(a)}">Toi : ${VTX(a)}</span>
       <span class="hvt" style="background:var(--sub);color:var(--muted)">${gm.b==='x'?'':g} : ${p>0?'OUI':p<0?'NON':'—'}</span>
-      <span class="mind ${p===0?'':same?'my':'mn'}">${p===0?'':same?'✓':'✗'}</span>
+      <span class="mind ${no?'':same?'my':'mn'}">${no?'':same?'✓':'✗'}</span>
       <span style="font-size:.6rem;color:var(--muted)">${l?l.txt:''}</span></div>`;
     vt.appendChild(it);
   });
@@ -1254,16 +1299,17 @@ function showRes(){
   S('ms');S('gd');
   if(!Object.keys(gScore).length)computeAll();
   const res=document.getElementById('res');res.classList.remove('off');res.style.display='flex';window.scrollTo(0,0);
-  const order=GORD.slice().sort((a,b)=>gScore[b].pct-gScore[a].pct);
-  const top=order[0],gm=GM[top],tp=Math.round(gScore[top].pct);
+  const rk=ranked(),order=rk.concat(GORD.filter(g=>!rk.includes(g))),top=rk[0]||null,tp=top?Math.round(gScore[top].pct):0;
+  const near=rk.filter(g=>g!==top&&gScore[top].pct-gScore[g].pct<5);   // moins de 5 points : pas de vrai gagnant
   document.getElementById('mN').textContent=NV;
   const best=dScore.slice().sort((a,b)=>b.lb-a.lb);
-  const emo=tp>=80?'❤️':tp>=65?'⭐':tp>=50?'💛':'🧭';
+  const emo=tp>=85?'❤️':tp>=75?'⭐':tp>=65?'💛':'🧭';
   document.getElementById('rEm').textContent=emo;
-  document.getElementById('rNm').innerHTML=`<span style="color:var(--t-${top})">${gm.n}</span>`;
+  document.getElementById('rNm').innerHTML=!top?'Pas assez de réponses':near.length>2?'Plusieurs groupes à égalité ou presque':[top,...near].map(g=>`<span style="color:var(--t-${g})">${GM[g].n}</span>`).join('<br>');
   const pl={tg:'très à gauche',g:'à gauche',cg:'au centre-gauche',c:'au centre',cd:'au centre-droit',d:'à droite',td:'très à droite'};
   const tl={eco:"l'économie",sec:'la sécurité',env:"l'environnement",soc:'le social',imm:"l'immigration",ins:'les institutions'};
-  let desc=`Tu votes comme ce groupe ${tp}% du temps (${gScore[top].k} votes sur ${gScore[top].n}).`;
+  const pc=g=>`${g}\u00a0${Math.round(gScore[g].pct)}\u00a0%`;
+  let desc=!top?`Il faut au moins ${MINV} réponses « oui » ou « non » pour te comparer aux groupes.`:near.length?`Ces groupes sont à moins de 5 points d'écart, sans vrai gagnant : ${[top,...near].map(pc).join(', ')}.`:`Tu votes comme ce groupe ${tp} % du temps (${gScore[top].k} votes sur ${gScore[top].n}).`;
   if(best[0])desc+=` Le député le plus proche de toi : ${best[0].d[1]} (${best[0].d[2]||'NI'}, ${Math.round(best[0].pct)}%).`;
   if(up.pos&&up.pos!=='ns')desc+=` Tu te situes ${pl[up.pos]||''}, avec ${tl[up.pr[0]]||'tes priorités'} en tête.`;
   const lg=LVMAP[up.lv];
@@ -1278,11 +1324,11 @@ function showRes(){
   const cd=document.getElementById('cRows');cd.innerHTML='';
   order.forEach((g,i)=>{
     const s=gScore[g],pct=Math.round(s.pct),r=document.createElement('div');r.className='crow';r.style.cursor='pointer';
-    r.innerHTML=`<span class="cdt2" style="background:${GM[g].c}"></span><span class="cnm">${g}${LVMAP[up.lv]===g?'<span style="font-size:.58rem;background:rgba(253,38,122,.15);color:var(--accent);padding:2px 6px;border-radius:99px">ton vote</span>':''}</span><div class="ctr"><div class="cfill" id="cf-${g}" style="background:${GM[g].c}"></div></div><span class="cpct">${pct}%</span>`;
+    r.innerHTML=`<span class="cdt2" style="background:${GM[g].c}"></span><span class="cnm">${g}${LVMAP[up.lv]===g?'<span style="font-size:.58rem;background:rgba(253,38,122,.15);color:var(--accent);padding:2px 6px;border-radius:99px">ton vote</span>':''}</span><div class="ctr"><div class="cfill" id="cf-${g}" style="background:${GM[g].c}"></div></div><span class="cpct"${rk.includes(g)?'':' style="font-size:.6rem;line-height:1.2"'}>${rk.includes(g)?pct+'%':'trop peu'}</span>`;
     r.title=`${GM[g].n} : ${s.k}/${s.n} votes dans le même sens`;
     r.onclick=()=>{S('res');openGD(g);};
     cd.appendChild(r);
-    setTimeout(()=>{const el=document.getElementById('cf-'+g);if(el)el.style.width=pct+'%';},380+i*70);
+    setTimeout(()=>{const el=document.getElementById('cf-'+g);if(el)el.style.width=(rk.includes(g)?pct:0)+'%';},380+i*70);
   });
   const db=document.getElementById('dBest'),dw=document.getElementById('dWorst');db.innerHTML='';dw.innerHTML='';
   best.slice(0,5).forEach(x=>db.appendChild(depCard(x)));
@@ -1292,10 +1338,11 @@ function showRes(){
   const hd=document.getElementById('hRows');hd.innerHTML='';
   L.forEach((j,i)=>{const v=DATA.V[j];
     const a=ans[i]*sg(i),item=document.createElement('div');item.className='hi';
-    const same=[],diff=[];GORD.forEach(g=>{const p=gPos(g,i)*sg(i);if(p===0)return;(p===a?same:diff).push(g);});
-    item.innerHTML=`<div class="hq">${esc(Q[v.n].q)}</div><div class="hm"><span class="hvt" style="${a>0?'background:rgba(38,226,160,.16);color:var(--ok)':'background:rgba(255,68,88,.12);color:var(--no)'}">${a>0?'OUI':'NON'}</span>
-      ${same.length?`<span style="font-size:.6rem;color:var(--muted)">Avec :</span>${same.map(p=>`<span class="htag" style="color:var(--t-${p});border-color:${GM[p].c}55">${p}</span>`).join('')}`:''}
-      ${diff.length?`<span style="font-size:.6rem;color:var(--muted)">Contre :</span>${diff.map(p=>`<span class="htag" style="color:var(--muted);border-color:var(--border)">${p}</span>`).join('')}`:''}</div>`;
+    const same=[],diff=[];GORD.forEach(g=>{const p=gPos(g,i)*sg(i);if(p===0)return;(p===(a||1)?same:diff).push(g);});
+    item.innerHTML=`<div class="hq">${esc(Q[v.n].q)}</div><div class="hm"><span class="hvt" style="${VST(a)}">${VTX(a)}</span>
+      ${same.length?`<span style="font-size:.6rem;color:var(--muted)">${a?'Avec':'Ont répondu oui'} :</span>${same.map(p=>`<span class="htag" style="color:var(--t-${p});border-color:${GM[p].c}55">${p}</span>`).join('')}`:''}
+      ${diff.length?`<span style="font-size:.6rem;color:var(--muted)">${a?'Contre':'Ont répondu non'} :</span>${diff.map(p=>`<span class="htag" style="color:var(--muted);border-color:var(--border)">${p}</span>`).join('')}`:''}</div>
+      <details class="ctxd"><summary>Résultat du vote</summary><p>${resultTxt(v)}. ${esc(auteur(v))}</p>${Q[v.n].n?`<p>${esc(Q[v.n].n)}</p>`:''}</details>`;
     hd.appendChild(item);
   });
 }
@@ -1312,7 +1359,7 @@ function confetti(){
 function share(){
   const url=window.location.href;
   let text='Découvre quel groupe de l\'Assemblée vote comme toi, sur de vrais votes !';
-  if(Object.keys(gScore).length&&ans.length===NV){const t=GORD.slice().sort((a,b)=>gScore[b].pct-gScore[a].pct)[0];text=`Je vote comme ${GM[t].n} à ${Math.round(gScore[t].pct)}% sur PoliMatch. Et toi ?`;}
+  if(Object.keys(gScore).length&&ans.length===NV){const t=ranked()[0];if(t)text=`Je vote comme ${GM[t].n} à ${Math.round(gScore[t].pct)}% sur PoliMatch. Et toi ?`;}
   if(navigator.share){navigator.share({title:'PoliMatch',text,url}).catch(()=>{});}
   else if(navigator.clipboard){navigator.clipboard.writeText(text+' '+url).then(()=>{const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}).catch(()=>window.prompt('Copie ce lien :',url));}
   else window.prompt('Copie ce lien :',url);
@@ -1331,7 +1378,7 @@ function S(id){const e=document.getElementById(id);if(!e)return;e.classList.add(
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){document.getElementById('qiov').classList.remove('open');return;}
   if(document.getElementById('qz').classList.contains('off')||document.getElementById('rov').classList.contains('open'))return;
-  if(e.key==='ArrowLeft')sw('non');else if(e.key==='ArrowRight')sw('oui');else if(e.key==='ArrowUp')openQI();
+  if(e.key==='ArrowLeft')sw('non');else if(e.key==='ArrowRight')sw('oui');else if(e.key==='ArrowUp')openQI();else if(e.key==='ArrowDown'){e.preventDefault();sw('nsp');}else if(e.key==='Backspace'){e.preventDefault();undo();}
 });
 
 // ============================================================
@@ -1497,6 +1544,7 @@ function openEl(from){
 }
 function closeEl(){S('el');V(elFrom);}
 
+new MutationObserver(()=>{document.getElementById('depSum').textContent=myDep?`${cleanN(myDep[1])} (${myDep[2]||'NI'})`:'Indique ta ville pour te comparer à lui ou elle';}).observe(document.getElementById('selOk'),{childList:true});
 initCirco();paintResume();paintTh();
 function setH(){document.documentElement.style.setProperty('--H',window.innerHeight+'px');}
 setH();window.addEventListener('resize',setH);window.addEventListener('orientationchange',()=>setTimeout(setH,250));
