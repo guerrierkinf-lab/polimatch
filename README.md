@@ -23,7 +23,7 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 - `Q` : fiche détaillée des 25 votes du quiz classique (`th` thème, `q` question, `c` contexte court, `m` mesures, `a` arguments, `n` note, `src` sources). Les clés sont les numéros de scrutin.
 - `FI` : « Le chiffre à connaître », par numéro de scrutin (voir plus bas).
 - `GM`, `GORD` : couleurs et ordre des groupes. `TH` : thèmes.
-- Écrans : accueil (`ob`), quiz (`qz`), matchs (`ms`), détail d'un groupe (`gd`), récapitulatif par thème (`rc`), verdict d'un rencard (`rd`), résultats (`res`), élections (`el`).
+- Écrans : accueil (`ob`), quiz (`qz`), matchs (`ms`), détail d'un groupe (`gd`), récapitulatif par thème (`rc`), verdict d'un rencard (`rd`), résultats (`res`), élections (`el`), choix des propositions sans les noms (`bt`).
 - `EL` : page élections (dates, candidats, propositions par thème avec source). Mise à jour à la main ; changer `EL.maj` à chaque relecture. Remplacer les candidats déclarés par la liste officielle du Conseil constitutionnel, attendue le 9 mars 2027.
 - Partie en cours : réponses gardées dans `localStorage` (`pm-partie`), sur l'appareil seulement. « Recommencer » les efface ; elles sont ignorées si une des questions n'existe plus.
 - Session : `L` (positions dans `DATA.V` des questions posées), `NV` (leur nombre), `ans` (réponses, dans l'ordre de `L`), `kind` (thème, ou vide en classique). `draw()` tire les questions : les 25 votes de base au premier quiz classique, puis surtout des questions pas encore vues (`pm-vus`, numéros seulement) ; 25 votes de base complétés en équilibrant les thèmes pour 50 et 100 ; par thème, les questions sans réponse d'abord.
@@ -31,6 +31,10 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 - `TECH` : numéros des questions pointues ou très locales, jamais tirées en classique et tirées en dernier dans les thèmes.
 - Rencard : après un match, 30 questions avec un groupe au choix (5 par thème ; un thème à court de nouvelles questions est complété par les autres, et une question déjà vue ne revient qu'en dernier recours). `posV()` accepte aussi, pour le rencard seulement, une position à 3 ou 4 voix unanimes, car GDR et LIOT votent souvent à moins de 5. `drawRdv()` équilibre les « oui » et les « non » du groupe ; le vote des groupes reste caché jusqu'au verdict. `rdv` garde la partie du match pendant ce temps et la rend à la sortie. Réponses dans `localStorage` (`pm-rencards`), à part des matches et du récapitulatif, effacées par un nouveau quiz.
 - Mode nuit : variables CSS sous `:root[data-theme=dark]`, choix gardé dans `localStorage` (`pm-theme`), réglage du téléphone par défaut. Bouton « Jour / Nuit » (`.thb`) rempli par `paintTheme()`. Ne pas écrire de couleur en dur ; pour un texte à la couleur d'un groupe, utiliser `var(--t-XXX)` (contraste d'au moins 4,5 en mode jour).
+
+- `PY` : pour chaque groupe, le parti, le candidat soutenu à la présidentielle, le fait qui le prouve et sa source. À relire en même temps que `EL`. LIOT n'est pas un parti : il n'apparaît que dans les matches.
+- Haut de l'écran des matches (`paintPy()`) : les partis à moins de 5 points du premier sont présentés ensemble. Sous 60 % d'accord, on dit qu'aucun parti ne se détache et on ne cite aucun candidat. Les raisons (`pyWhy()`) sont les votes que les autres groupes partagent le moins, un par thème si possible. Jamais de consigne de vote.
+- « Choisir sans voir les noms » (`openBt()`) : propositions de `EL` mélangées au hasard, une par candidat et par thème. Le classement compte les propositions gardées ; un candidat sans proposition sur un thème est signalé. Ne rien écrire dans `EL` qui trahisse le candidat (nom, « selon lui », parti). Rien n'est enregistré.
 
 ## Règles de calcul
 
