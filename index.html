@@ -197,8 +197,6 @@ button{font-family:inherit}
 @keyframes hPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
 .hwrap{animation:hPop .7s cubic-bezier(.4,0,.2,1) both}
 .hbeat{animation:hBeat .55s ease-in-out}
-.dpip{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--border);border:1.5px solid var(--bg);transition:background .4s,transform .3s,box-shadow .4s}
-.dpip.lit{transform:scale(1.3)}
 /* share */
 .shr{display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(253,38,122,.08);border:1.5px solid rgba(253,38,122,.25);border-radius:13px;padding:13px 20px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:700;color:var(--accent);cursor:pointer;transition:all .2s;width:100%}
 .shr:hover{background:rgba(253,38,122,.16)}
@@ -1143,31 +1141,19 @@ function hSVG(uid,color,w,h){
   </svg>`;
 }
 
-function animHeart(uid,color,pct,w,h,dots){
+function animHeart(uid,color,pct,big){
   const fl=pct/100;
   const s1=document.getElementById('gs1_'+uid),s2=document.getElementById('gs2_'+uid),s3=document.getElementById('gs3_'+uid),s4=document.getElementById('gs4_'+uid),txt=document.getElementById('ht_'+uid);
   if(!s1||!txt)return;
   [s1,s2].forEach(s=>s.setAttribute('stop-color',color));
-  if(dots){
-    const dr=document.getElementById('dr_'+uid);
-    if(dr){dr.innerHTML='';
-      for(let i=0;i<10;i++){
-        const a=210+(i*(120/9)),rad=(a*Math.PI)/180;
-        const x=(w/2)+(w*.68)*Math.cos(rad)-5, y=(h*.87)+(h*.6)*Math.sin(rad)-5;
-        const dot=document.createElement('div');dot.className='dpip';dot.id='dp_'+uid+'_'+i;
-        dot.style.left=x+'px';dot.style.top=y+'px';dr.appendChild(dot);
-      }
-    }
-  }
-  const dur=dots?1400:900, steps=50, iv=dur/steps;
-  const lit=Math.round(pct/10); let step=0;
+  const dur=big?1400:900, steps=50, iv=dur/steps;
+  let step=0;
   const tm=setInterval(()=>{
     step++;const pr=Math.min(step/steps,1), ea=1-Math.pow(1-pr,3), cf=ea*fl, fp=(cf*100).toFixed(1)+'%';
     s1.setAttribute('offset','0%');s2.setAttribute('offset',fp);s3.setAttribute('offset',fp);s4.setAttribute('offset','100%');
     s3.setAttribute('stop-color','transparent');s4.setAttribute('stop-color','transparent');
     txt.textContent=Math.round(ea*pct)+'%';
-    if(dots){const ln=Math.round(ea*lit);for(let i=0;i<10;i++){const dp=document.getElementById('dp_'+uid+'_'+i);if(!dp)continue;if(i<ln){dp.classList.add('lit');dp.style.background=color;dp.style.boxShadow=`0 0 6px ${color}88`;}else{dp.classList.remove('lit');dp.style.background='var(--border)';dp.style.boxShadow='none';}}}
-    if(step>=steps){clearInterval(tm);const wrap=document.getElementById('dr_'+uid)?.parentElement;if(wrap){wrap.classList.add('hbeat');setTimeout(()=>wrap.classList.remove('hbeat'),600);}}
+    if(step>=steps){clearInterval(tm);const wrap=txt.closest('svg').parentElement;if(wrap){wrap.classList.add('hbeat');setTimeout(()=>wrap.classList.remove('hbeat'),600);}}
   },iv);
 }
 
@@ -1208,13 +1194,13 @@ function calcM(){
       const bl=t==='c'?'❤️ Coup de cœur':t==='s'?'⭐ Super Like':t==='m'?'💛 Match':'À explorer';
       const bc=t==='c'?'bc':t==='s'?'bs':'bm';
       card.innerHTML=`<span class="mbdg ${bc}">${bl}</span>
-        <div style="position:relative;width:90px;height:84px;margin:14px auto 0">${hSVG(uid,gm.c,90,84)}<div id="dr_${uid}" style="position:absolute;top:0;left:0;width:90px;height:84px;pointer-events:none"></div></div>
+        <div style="position:relative;width:90px;height:84px;margin:14px auto 0">${hSVG(uid,gm.c,90,84)}</div>
         <div class="mpnm" style="color:var(--t-${g});margin-top:4px">${gm.n}</div>
         <div style="font-size:.6rem;color:var(--muted)">${gm.b} · ${DATA.N[g]} député·es</div>
         <div style="font-size:.62rem;color:var(--muted);font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:2px">Voir le détail →</div>`;
       card.onclick=()=>openGD(g);
       grid.appendChild(card);
-      setTimeout(()=>animHeart(uid,gm.c,pct,90,84,false),200);
+      setTimeout(()=>animHeart(uid,gm.c,pct,false),200);
     });
     area.appendChild(grid);
   };
@@ -1260,12 +1246,12 @@ function voteRows(g,vt,pos=gPos){   // toi et le groupe, vote par vote, pour la 
 function openGD(g){
   gdG=g;const gm=GM[g],s=gScore[g],uid='gd_'+g;
   S('ms');
-  document.getElementById('gdHero').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div style="width:13px;height:13px;border-radius:50%;background:${gm.c}"></div><div style="font-family:'DM Sans',sans-serif;font-size:1.15rem;font-weight:900">${gm.n}</div></div>
+  document.getElementById('gdHero').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div style="font-family:'DM Sans',sans-serif;font-size:1.15rem;font-weight:900">${gm.n}</div></div>
     <div style="font-size:.7rem;color:var(--muted)">${gm.b} · ${DATA.N[g]} député·es${DATA.P[g]?` · président·e : ${esc(DATA.P[g])}`:''}</div>
-    <div id="gdHz"><div style="position:relative;width:180px;height:170px;margin:0 auto" class="hwrap">${hSVG(uid,gm.c,180,170)}<div id="dr_${uid}" style="position:absolute;top:0;left:0;width:180px;height:170px;pointer-events:none"></div></div></div>
+    <div id="gdHz"><div style="position:relative;width:180px;height:170px;margin:0 auto" class="hwrap">${hSVG(uid,gm.c,180,170)}</div></div>
     <div class="ddv">${s.k} votes sur ${s.n} dans le même sens</div>
     <div class="ddvs">Le % du cœur est la part des votes où tu aurais voté comme le groupe. Seuls les scrutins où le groupe a pris une position claire comptent.</div>`;
-  setTimeout(()=>animHeart(uid,gm.c,s.pct,180,170,true),80);
+  setTimeout(()=>animHeart(uid,gm.c,s.pct,true),80);
   voteRows(g,document.getElementById('gdVotes'));
   {const d=loadRdv()[g];document.getElementById('gdRdv').textContent=!d?`Rencard avec ${g} : vrai match ou coïncidence ?`:d.a.length<d.l.length?`Reprendre le rencard avec ${g} (${d.a.length}/${d.l.length})`:`Revoir mon rencard avec ${g}`;}
   const arr=dScore.filter(x=>x.d[2]===g).sort((a,b)=>b.lb-a.lb);
@@ -1361,13 +1347,13 @@ function endRdv(){
   if(mK){const o=th.filter(x=>x.t!==mK),kk=o.reduce((r,x)=>r+x.r.k,0),nn=o.reduce((r,x)=>r+x.r.n,0);
     txt+=` Ton quiz portait seulement sur « ${TH[mK].l} ». En dehors de ce thème, vous êtes d'accord sur ${kk} questions sur ${nn}.`;}
   document.getElementById('rdHero').innerHTML=`<div style="font-size:.8rem;font-weight:700;color:var(--muted)">Ton rencard avec</div>
-    <div style="display:flex;align-items:center;gap:10px"><div style="flex:none;width:13px;height:13px;border-radius:50%;background:${gm.c}"></div><div style="font-size:1.1rem;font-weight:800">${gm.n}</div></div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="font-size:1.1rem;font-weight:800">${gm.n}</div></div>
     <div style="position:relative;width:150px;height:140px;margin:0 auto" class="hwrap">${hSVG(uid,gm.c,150,140)}</div>
     <h1 style="font-size:1.5rem;font-weight:800;letter-spacing:-.5px;line-height:1.2">${tit}</h1>
     <div class="ddvs" style="max-width:340px">${txt}</div>
     <div class="rdc"><div><b>${s.n>=MINV?Math.round(s.pct)+' %':'?'}</b>au match<br>(${s.k} sur ${s.n})</div><div><b>${pct} %</b>au rencard<br>(${k} sur ${n})</div></div>
     <div class="ddvs" style="max-width:340px">${ok.length?`<strong style="color:var(--text)">Plutôt d'accord :</strong> ${nm(ok)}.`:''}${ok.length&&ko.length?'<br>':''}${ko.length?`<strong style="color:var(--text)">Plutôt pas d'accord :</strong> ${nm(ko)}.`:''}</div>`;
-  setTimeout(()=>animHeart(uid,gm.c,pct,150,140,false),80);
+  setTimeout(()=>animHeart(uid,gm.c,pct,true),80);
   document.getElementById('rdTh').innerHTML=th.map(x=>`<div class="rdt"><span>${TH[x.t].l}<small>${x.m.n?`Au match : ${x.m.k} sur ${x.m.n}`:'Pas abordé au match'}</small></span><span class="mind ${!x.r.n?'':x.r.k*2>x.r.n?'my':'mn'}">${x.r.n?`${x.r.k} accord${x.r.k>1?'s':''} sur ${x.r.n}`:'Pas de nouvelle question'}</span></div>`).join('');
   const map={};l.forEach((i,j)=>map[DATA.V[i].n]=a[j]);
   document.getElementById('rdOth').innerHTML=rcBars(l,map,3,posR);
