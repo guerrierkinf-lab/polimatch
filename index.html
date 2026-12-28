@@ -355,7 +355,11 @@ body.rdon .stk{height:clamp(260px,calc(var(--H,100vh) - 262px),470px)}
 [data-theme=dark] .rb{box-shadow:0 4px 16px rgba(0,0,0,.45)}
 [data-theme=dark] .toast{background:#f1f3f7;color:#12141a}
 [data-theme=dark] .bm{border-color:#6b2f4b}
-.thb{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:1.1rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.thb{flex:none;display:flex;align-items:center;padding:3px;height:44px;border-radius:99px;border:1.5px solid var(--border);background:var(--sub);cursor:pointer;font-size:.72rem;font-weight:700;color:var(--muted)}
+.thb span{display:flex;align-items:center;gap:5px;height:100%;padding:0 10px;border-radius:99px}.thb svg{width:15px;height:15px;flex:none}
+.thb .on{background:var(--card);color:var(--text);box-shadow:0 1px 5px rgba(0,0,0,.22)}
+[data-theme=dark] .thb .on{background:#4a5266;color:#fff}
+@media (max-width:359px){#ob .logo{font-size:2.2rem!important}.thb span{padding:0 8px}.thb span:not(.on) b{display:none}}
 /* ===== PAGE ÉLECTIONS ===== */
 .elmaj{font-size:.74rem;color:var(--muted);line-height:1.55}
 .eld{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--border)}.eld:last-child{border-bottom:none;padding-bottom:0}
@@ -385,7 +389,7 @@ body.rdon .stk{height:clamp(260px,calc(var(--H,100vh) - 262px),470px)}
 <div id="hdr">
   <div style="display:flex;justify-content:space-between;align-items:center">
     <div class="logo">polimatch</div>
-    <button class="thb" onclick="togTheme()" aria-label="Mode nuit"></button>
+    <button class="thb" type="button" role="switch" aria-label="Mode nuit" onclick="togTheme()"></button>
   </div>
   <div id="rdBar" class="off" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px"><strong id="rdBarT" style="font-size:.86rem;line-height:1.3"></strong><button class="btn-g" style="width:auto;flex:none;padding:10px 16px;font-size:.78rem" onclick="quitRdv()">Quitter</button></div>
   <div class="pgr"><div class="pgt"><div class="pgf" id="pgF"></div></div><div class="pgc" id="pgC"></div></div>
@@ -394,7 +398,7 @@ body.rdon .stk{height:clamp(260px,calc(var(--H,100vh) - 262px),470px)}
 <!-- ONBOARDING -->
 <div class="sc" id="ob" style="padding-top:34px;animation:up .45s both">
   <div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div class="logo" style="font-size:2.6rem">polimatch</div><button class="thb" onclick="togTheme()" aria-label="Mode nuit"></button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div class="logo" style="font-size:2.6rem">polimatch</div><button class="thb" type="button" role="switch" aria-label="Mode nuit" onclick="togTheme()"></button></div>
     <div style="font-size:1.55rem;font-weight:900;line-height:1.2;letter-spacing:-.5px;margin-bottom:12px">Découvre qui vote comme toi à l'Assemblée nationale.</div>
     <p style="font-size:.9rem;color:var(--muted);line-height:1.65">Les programmes, tout le monde les promet. Les votes, eux, sont réels. Réponds par <strong style="color:var(--text)">oui</strong> ou <strong style="color:var(--text)">non</strong> à de vraies questions soumises au vote des députés en 2024-2026, et vois avec quels groupes politiques tu es d'accord.</p>
   </div>
@@ -436,8 +440,8 @@ body.rdon .stk{height:clamp(260px,calc(var(--H,100vh) - 262px),470px)}
   </div>
   <div class="cbox">
     <div class="slbl">Quand voir comment les groupes ont voté ?</div>
-    <div class="opt on" id="optE" onclick="setMode(true)"><span class="rd"></span><div><strong>Après chaque réponse</strong><span>Tu vois tout de suite le vote de chaque groupe. Pratique pour comprendre au fil de l'eau.</span></div></div>
-    <div class="opt" id="optF" onclick="setMode(false)"><span class="rd"></span><div><strong>Seulement à la fin</strong><span>Tu réponds d'abord sans être influencé, puis tu découvres tout d'un coup.</span></div></div>
+    <div class="opt on" id="optF" onclick="setMode(false)"><span class="rd"></span><div><strong>Seulement à la fin</strong><span>Conseillé. Tu réponds d'abord sans être influencé, puis tu découvres tout d'un coup.</span></div></div>
+    <div class="opt" id="optE" onclick="setMode(true)"><span class="rd"></span><div><strong>Après chaque réponse</strong><span>Tu vois tout de suite le vote de chaque groupe. Pratique pour comprendre au fil de l'eau.</span></div></div>
   </div>
   <button class="btn" onclick="start()">Commencer →</button>
   <p class="disc"><span id="durT">Environ 3 minutes.</span> Données officielles de l'Assemblée nationale. Outil de découverte, pas un sondage ni une consigne de vote.</p>
@@ -447,7 +451,7 @@ body.rdon .stk{height:clamp(260px,calc(var(--H,100vh) - 262px),470px)}
 
 <!-- ÉLECTIONS -->
 <div class="sc off" id="el">
-  <div style="display:flex;justify-content:space-between;align-items:center"><button class="btn-g" style="width:auto;padding:11px 18px" onclick="closeEl()">← Retour</button><button class="thb" onclick="togTheme()" aria-label="Mode nuit"></button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><button class="btn-g" style="width:auto;padding:11px 18px" onclick="closeEl()">← Retour</button><button class="thb" type="button" role="switch" aria-label="Mode nuit" onclick="togTheme()"></button></div>
   <div><h1 style="font-size:1.6rem;font-weight:800;line-height:1.2;letter-spacing:-.5px;margin-bottom:8px">Présidentielle 2027</h1><p class="elmaj" id="elMaj"></p></div>
   <div class="cbox"><div class="slbl">Les dates</div><div id="elDates"></div></div>
   <div class="cbox"><div class="slbl">Ce que proposent les candidats</div><p class="elp" id="elCrit" style="margin-bottom:12px"></p><div class="elths" id="elThs"></div><div id="elCands"></div></div>
@@ -525,7 +529,7 @@ body.rdon .stk{height:clamp(260px,calc(var(--H,100vh) - 262px),470px)}
 </div>
 
 <div class="sc off" id="rc">
-  <div style="display:flex;justify-content:space-between;align-items:center"><button class="btn-g" style="width:auto;padding:11px 18px" onclick="closeRc()">← Retour</button><button class="thb" onclick="togTheme()" aria-label="Mode nuit"></button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><button class="btn-g" style="width:auto;padding:11px 18px" onclick="closeRc()">← Retour</button><button class="thb" type="button" role="switch" aria-label="Mode nuit" onclick="togTheme()"></button></div>
   <div><h1 style="font-size:1.6rem;font-weight:800;line-height:1.2;letter-spacing:-.5px;margin-bottom:8px">Ton récapitulatif</h1><p class="lbl2" style="margin:0" id="rcTxt"></p></div>
   <div class="cbox"><div class="slbl">Tous tes thèmes réunis</div><div id="rcAll"></div></div>
   <div class="cbox"><div class="slbl">Thème par thème</div><div id="rcTh"></div></div>
@@ -877,7 +881,7 @@ function cityChoose(x){
 function cityPick(){const v=+document.getElementById('cityCir').value;if(v&&cSel)setMy(depBy(cSel.dep,v),cSel,v);else{myDep=null;document.getElementById('selOk').textContent='';}}
 function setMy(d,x,c){myDep=d||null;document.getElementById('selOk').textContent=d?`✓ ${x.name} · ${+d[4]}${ORD(d[4])} circonscription de ${d[3]} · ${cleanN(d[1])} (${GM[d[2]]?GM[d[2]].n:'non inscrit'})`:`Pas de député en exercice dans les données pour la ${c}${ORD(c)} circonscription (${x.dep}). Le siège est peut-être vacant. Tu peux choisir une autre circonscription.`;}
 document.addEventListener('click',e=>{if(!e.target.closest('.vwrap'))document.getElementById('citySug').classList.add('off');});
-let showEach=true;
+let showEach=false;   // par défaut, les votes des groupes se découvrent à la fin
 // ============================================================
 // PARTIE EN COURS (gardée sur l'appareil seulement, effacée par « Recommencer »)
 // ============================================================
@@ -1465,9 +1469,11 @@ document.addEventListener('keydown',e=>{
 // ============================================================
 // MODE NUIT
 // ============================================================
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A9 9 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7 10 10 0 1 0 12.6 12.6.6.6 0 0 0-.7-.8z"/></svg>';
 function paintTheme(){
   const d=document.documentElement.dataset.theme==='dark';
-  document.querySelectorAll('.thb').forEach(b=>{b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Passer en mode jour':'Passer en mode nuit');});
+  document.querySelectorAll('.thb').forEach(b=>{b.innerHTML=`<span class="${d?'':'on'}">${SUN}<b>Jour</b></span><span class="${d?'on':''}">${MOON}<b>Nuit</b></span>`;b.setAttribute('aria-checked',d);});
   document.querySelector('meta[name=theme-color]').content=d?'#12141a':'#fd267a';
 }
 function togTheme(){
