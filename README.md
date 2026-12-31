@@ -25,6 +25,8 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 - `GM`, `GORD` : couleurs et ordre des groupes. `TH` : thèmes.
 - Écrans : accueil (`ob`), quiz (`qz`), matchs (`ms`), détail d'un groupe (`gd`), récapitulatif par thème (`rc`), verdict d'un rencard (`rd`), résultats (`res`), élections (`el`), choix des propositions sans les noms (`bt`).
 - `EL` : page élections (dates, candidats, propositions par thème avec source). Mise à jour à la main ; changer `EL.maj` à chaque relecture. Remplacer les candidats déclarés par la liste officielle du Conseil constitutionnel, attendue le 9 mars 2027.
+- Bouton retour du téléphone : `hist()` garde une entrée d'historique hors de l'accueil, et `popstate` ferme l'écran affiché. Tout nouvel écran doit être ouvert avec `V()` et ajouté à la liste de `popstate`.
+- `icons/partage.png` : image d'aperçu du lien partagé (1200 × 630).
 - Partie en cours : réponses gardées dans `localStorage` (`pm-partie`), sur l'appareil seulement. « Recommencer » les efface ; elles sont ignorées si une des questions n'existe plus.
 - Session : `L` (positions dans `DATA.V` des questions posées), `NV` (leur nombre), `ans` (réponses, dans l'ordre de `L`), `kind` (thème, ou vide en classique). `draw()` tire les questions : les 25 votes de base au premier quiz classique, puis surtout des questions pas encore vues (`pm-vus`, numéros seulement) ; 25 votes de base complétés en équilibrant les thèmes pour 50 et 100 ; par thème, les questions sans réponse d'abord.
 - Réponses par thème : gardées dans `localStorage` (`pm-themes`, `{numéro de scrutin: 1 ou -1}`), sur l'appareil seulement. Le récapitulatif est proposé, jamais imposé.
@@ -34,15 +36,15 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 - Mode nuit : variables CSS sous `:root[data-theme=dark]`, choix gardé dans `localStorage` (`pm-theme`), réglage du téléphone par défaut. Bouton « Jour / Nuit » (`.thb`) rempli par `paintTheme()`. Ne pas écrire de couleur en dur ; pour un texte à la couleur d'un groupe, utiliser `var(--t-XXX)` (contraste d'au moins 4,5 en mode jour).
 
 - `PY` : pour chaque groupe, le parti, le candidat soutenu à la présidentielle, le fait qui le prouve et sa source. À relire en même temps que `EL`. LIOT n'est pas un parti : il n'apparaît que dans les matches.
-- Haut de l'écran des matches (`paintPy()`) : les partis à moins de 5 points du premier sont présentés ensemble. Sous 60 % d'accord, on dit qu'aucun parti ne se détache et on ne cite aucun candidat. Les raisons (`pyWhy()`) sont les votes que les autres groupes partagent le moins, un par thème si possible. Jamais de consigne de vote.
+- Haut de l'écran des matches (`paintPy()`) : les partis à moins de 5 points du premier sont présentés ensemble. Sous 70 % d'accord (`PMIN`), on dit qu'aucun parti ne se détache et on ne cite aucun candidat ; les résultats complets et le texte de partage suivent la même règle. Au quiz de 25, répondre au hasard atteint 60 % environ 7 fois sur 10, et 70 % environ 1 fois sur 7. Les raisons (`pyWhy()`) sont les votes que les autres groupes partagent le moins, un par thème si possible. Jamais de consigne de vote.
 - « Choisir sans voir les noms » (`openBt()`) : propositions de `EL` mélangées au hasard, une par candidat et par thème. Le classement compte les propositions gardées ; un candidat sans proposition sur un thème est signalé. Ne rien écrire dans `EL` qui trahisse le candidat (nom, « selon lui », parti). Rien n'est enregistré.
 
 ## Règles de calcul
 
 - Réponse : +1 (pour) ou -1 (contre), toujours dans le sens du vote, aussi dans `localStorage`. « Oui » veut dire pour, sauf pour les questions retournées (`r:1`), où « oui » veut dire contre ; `sg(k)` fait la traduction à la saisie et à l'affichage.
 - Équilibre : 89 questions sur 268 sont retournées et `draw()` garde le plus équilibré de 300 tirages, pour que répondre toujours « oui » ou toujours « non » ne rapproche d'aucun groupe. `python3 tools/biais.py` le contrôle et échoue hors de 40 à 60 % par groupe et par thème.
-- Position d'un groupe : majorité entre pour et contre, avec au moins 5 voix ; sinon pas de position. Le champ `positionMajoritaire` des données de l'Assemblée est faux dans certains cas : toujours recalculer à partir de `decompteVoix`.
-- Accord = part des votes communs où la réponse égale la position. Les abstentions et absences sont ignorées.
+- Position d'un groupe : majorité entre pour et contre, avec au moins 5 voix et sans que les abstentions dépassent les voix pour et contre ; sinon pas de position (`posG()`). Le champ `positionMajoritaire` des données de l'Assemblée est faux dans certains cas : toujours recalculer à partir de `decompteVoix`.
+- Accord = part des votes communs où la réponse égale la position. Les autres abstentions et les absences sont ignorées.
 - Niveaux : Coup de cœur à partir de 85 %, Super Like à partir de 75 %, Match à partir de 65 % (répondre au hasard donne environ 50 %).
 - Un groupe n'est classé (`ranked()`) que s'il a pris position sur au moins la moitié des questions répondues (25 votes suffisent), et jamais moins de 8 (`minG()`). Toujours passer par `ranked()` pour désigner un groupe en tête. À moins de 5 points d'écart, les groupes sont affichés ensemble.
 - « Sans avis » vaut 0 : gardé dans `pm-partie`, jamais dans `pm-themes`, ignoré dans les calculs.
