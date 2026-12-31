@@ -20,6 +20,12 @@
 <meta property="og:description" content="Qui vote comme toi à l'Assemblée nationale ? De vrais votes, un swipe à la fois.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://guerrierkinf-lab.github.io/polimatch/">
+<meta property="og:image" content="https://guerrierkinf-lab.github.io/polimatch/icons/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PoliMatch : qui vote comme toi à l'Assemblée nationale ?">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -356,7 +362,8 @@ body.rdon .stk{height:clamp(240px,calc(var(--H,100vh) - 314px),470px)}
 .thb span{display:flex;align-items:center;gap:5px;height:100%;padding:0 10px;border-radius:99px}.thb svg{width:15px;height:15px;flex:none}
 .thb .on{background:var(--card);color:var(--text);box-shadow:0 1px 5px rgba(0,0,0,.22)}
 [data-theme=dark] .thb .on{background:#4a5266;color:#fff}
-@media (max-width:359px){#ob .logo{font-size:2.2rem!important}.thb span{padding:0 8px}.thb span:not(.on) b{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media (max-width:359px){.qcard .qtxt{font-size:1.1rem}.qcard .qctx{font-size:.72rem;line-height:1.36}#ob .logo{font-size:2.2rem!important}.thb span{padding:0 8px}.thb span:not(.on) b{display:none}}
 /* ===== LE CHIFFRE À CONNAÎTRE ===== */
 .fig{border:1.5px solid var(--border);border-radius:14px;padding:13px 14px;font-size:.79rem;line-height:1.5;color:var(--txt2)}
 .fig p{margin-top:5px}.fig .fk{font-size:1.35rem;font-weight:800;line-height:1.2;letter-spacing:-.4px;color:var(--text);margin-top:5px}
@@ -566,7 +573,7 @@ body.rdon .stk{height:clamp(240px,calc(var(--H,100vh) - 314px),470px)}
       <div>💛 <strong>Match</strong> : au moins 65 % d'accord avec le groupe.</div>
       <div>⭐ <strong>Super Like</strong> : au moins 75 %.</div>
       <div>❤️ <strong>Coup de cœur</strong> : au moins 85 %, vous votez presque pareil.</div>
-      <div style="font-size:.72rem;color:var(--muted);margin-top:2px">Répondre au hasard donne environ 50 %. Le % est la part des votes où tu aurais voté comme la majorité du groupe ; tes « sans avis » ne comptent pas. Un groupe comparé sur trop peu de votes n'est pas classé. Appuie sur une carte pour le détail et les députés du groupe.</div>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:2px">Répondre au hasard donne environ 50 %. Le % est la part des votes où tu aurais voté comme la majorité du groupe ; tes « sans avis » ne comptent pas. Un groupe comparé sur trop peu de votes n'est pas classé, et un parti n'est annoncé qu'à partir de 70 %. Appuie sur une carte pour le détail et les députés du groupe.</div>
     </div>
   </div>
   <button class="btn" onclick="showRes()">Voir mes résultats complets →</button>
@@ -603,6 +610,7 @@ body.rdon .stk{height:clamp(240px,calc(var(--H,100vh) - 314px),470px)}
 </div>
 
 <div class="sc off" id="res">
+  <button class="btn-g" style="width:auto;align-self:flex-start;padding:9px 16px" onclick="res2M()">← Retour aux matches</button>
   <div class="rhero">
     <div style="font-size:2.8rem;line-height:1" id="rEm"></div>
     <div class="rnm" id="rNm"></div>
@@ -618,12 +626,13 @@ body.rdon .stk{height:clamp(240px,calc(var(--H,100vh) - 314px),470px)}
     <div class="slbl">Méthode & limites</div>
     <div style="font-size:.74rem;color:var(--muted);line-height:1.7">
       Données : votes nominatifs publiés par l'Assemblée nationale (data.assemblee-nationale.fr), <strong style="color:var(--text)"><span id="mN">25</span> scrutins</strong> de 2024 à 2026, 17<sup>e</sup> législature.<br>
-      La position d'un groupe est celle de la <strong style="color:var(--text)">majorité de ses voix exprimées</strong> (pour ou contre). Les abstentions et absences sont ignorées. Les députés sont rattachés à leur groupe actuel ; leurs votes sont ceux du jour du scrutin.<br>
+      La position d'un groupe est celle de la <strong style="color:var(--text)">majorité de ses voix exprimées</strong> (pour ou contre). Un groupe qui s'est surtout abstenu n'a pas de position. Les autres abstentions et les absences sont ignorées. Les députés sont rattachés à leur groupe actuel ; leurs votes sont ceux du jour du scrutin.<br>
       Les textes retenus ne représentent pas toute l'activité parlementaire : un vote « pour » sur un ensemble de loi ne dit pas ce que l'on pense de chaque article. Ce n'est pas un sondage ni une consigne de vote.<br>Le quiz par thème et les quiz classiques de 50 et 100 questions utilisent surtout des votes sur des <strong style="color:var(--text)">amendements</strong>, des modifications proposées en cours de débat. <br>Pour ne favoriser aucun camp, une partie des questions est posée à l'inverse du vote (« Faut-il garder… » quand l'amendement supprimait) et chaque tirage est équilibré : répondre toujours « oui » ou toujours « non » donne environ 50 % d'accord avec chaque groupe. Le bouton « i » signale ces questions. Les groupes qui votent presque toujours ensemble restent difficiles à départager.<br>Un groupe n'est classé que s'il a pris position sur au moins la moitié des questions auxquelles tu as répondu (25 votes suffisent, et jamais moins de 8). Les réponses « sans avis » ne comptent pas.<br><a href="https://github.com/guerrierkinf-lab/polimatch/issues/new" target="_blank" rel="noopener" style="color:inherit">Signaler une erreur ↗</a> (compte GitHub nécessaire)<br>La circonscription de ta ville vient de la table officielle du ministère de l'Intérieur (découpage inchangé depuis 2012) ; les communes fusionnées depuis et les codes postaux viennent de l'INSEE et de La Poste (publiés par Etalab) ; quelques communes peuvent manquer. Les groupes sont ceux de la 17<sup>e</sup> législature en décembre 2026.
     </div>
   </div>
   <button class="btn" onclick="openEl('res')">Présidentielle 2027 : dates, candidats, programmes →</button>
   <button class="shr" onclick="share()">🔗 Partager avec des amis</button>
+  <button class="btn-g" onclick="res2M()">← Retour aux matches</button>
   <button class="btn-g" id="rsNew" onclick="restart()">🔄 Recommencer</button>
 </div>
 
@@ -918,7 +927,9 @@ let gScore={}, dScore=[], gdG=null, gdShown=0;
 function weights(){
   return L.map(j=>{const v=DATA.V[j],i=up.pr.indexOf(Q[v.n].th);return i===0?1.6:i===1?1.3:1;});
 }
-function gPos(g,i){const x=vk(i).g[g];if(!x||x[0]+x[1]<5)return 0;return x[0]>x[1]?1:x[1]>x[0]?-1:0;}
+// Position d'un groupe sur un vote : 1 pour, -1 contre, 0 si moins de 5 voix ou si les abstentions dépassent les voix pour et contre.
+const posG=x=>!x||x[0]+x[1]<5||x[2]>x[0]+x[1]?0:Math.sign(x[0]-x[1]);
+function gPos(g,i){return posG(vk(i).g[g]);}
 function wilson(p,n){if(!n)return 0;const z=1;return (p+z*z/(2*n)-z*Math.sqrt((p*(1-p)+z*z/(4*n))/n))/(1+z*z/n);}
 function scoreOf(getPos){
   const w=weights();let a=0,t=0,k=0,n=0;
@@ -1033,7 +1044,7 @@ let showEach=false;   // par défaut, les votes des groupes se découvrent à la
 const SK='pm-partie',TK='pm-themes';
 const ids=l=>l.map(i=>DATA.V[i].n).join();
 function saveQ(){if(rdv){saveRdv(rdv.g,ans);return;}
-  try{localStorage.setItem(SK,JSON.stringify({q:ids(L),a:ans,e:showEach,d:myDep?myDep[0]:null,k:kind}));}catch(e){}
+  try{localStorage.setItem(SK,JSON.stringify({q:ids(L),a:ans,e:showEach,d:myDep?myDep[0]:null,k:kind,b:kind?before:undefined}));}catch(e){}
   if(kind){const t=loadT();const n=vk(ans.length-1).n,x=ans[ans.length-1];if(x)t[n]=x;else delete t[n];try{localStorage.setItem(TK,JSON.stringify(t));}catch(e){}}}
 function clearQ(){try{localStorage.removeItem(SK);}catch(e){}clearRdv();paintResume();}
 function loadQ(){
@@ -1052,7 +1063,7 @@ function paintResume(){
 function resumeQ(){
   const s=loadQ();if(!s){paintResume();return;}
   if(!myDep&&s.d)myDep=DATA.D.find(d=>d[0]===s.d)||null;
-  setMode(s.e===true);setL(s.l,s.k);go(s.a);
+  setMode(s.e===true);setL(s.l,s.k);go(s.a,s.b);
 }
 
 // ============================================================
@@ -1075,7 +1086,7 @@ function paintPick(){
 }
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 // Déséquilibre d'une liste : 0 si chaque groupe répond « oui » aussi souvent que « non » aux questions posées.
-const DIR=DATA.V.map(v=>GORD.map(g=>{const x=v.g[g];return !x||x[0]+x[1]<5?0:Math.sign(x[0]-x[1])*(Q[v.n].r?-1:1);}));
+const DIR=DATA.V.map(v=>GORD.map(g=>{return posG(v.g[g])*(Q[v.n].r?-1:1);}));
 function tilt(l){return GORD.reduce((r,g,j)=>{let a=0,n=0;l.forEach(i=>{const d=DIR[i][j];if(d){a+=d;n++;}});return r+(n?(a/n)**2:0);},0);}
 // Parmi 300 tirages au hasard, garde le plus équilibré : « oui » ou « non » à tout ne rapproche alors d'aucun camp.
 // Questions pointues ou très locales : gardées dans les thèmes, mais tirées en dernier et jamais dans le quiz classique.
@@ -1138,9 +1149,9 @@ function delTh(){
   try{localStorage.removeItem(TK);}catch(e){}S('rc');restart(true);
 }
 function setMode(v){showEach=v;document.getElementById('optE').classList.toggle('on',v);document.getElementById('optF').classList.toggle('on',!v);document.getElementById('modeSum').textContent=v?'Affiché après chaque réponse':'Affiché seulement à la fin';}
-function go(prev){
+function go(prev,was){   // was : réponses par thème remplacées avant la reprise, pour « Annuler »
   up={pr:[],pos:null,lv:null,vals:[]};
-  before=[];ans=prev?prev.slice():[];cur=ans.length;busy=false;
+  before=Array.isArray(was)?was.slice():[];ans=prev?prev.slice():[];cur=ans.length;busy=false;
   S('ob');document.getElementById('hdr').style.display='flex';V('qz');
   const old=document.getElementById('aC');if(old)old.remove();
   upPg();if(cur>=NV)calcM();else document.getElementById('stk').appendChild(mk());
@@ -1440,6 +1451,7 @@ function moreDeps(){
   gdShown+=5;
   document.getElementById('gdMore').style.display=gdShown<gdList.length?'block':'none';
 }
+function res2M(){S('res');V('ms');}
 function back2M(){S('gd');S('res');V('ms');}
 
 // ============================================================
@@ -1462,7 +1474,7 @@ function clearRdv(){rdvMem={};try{localStorage.removeItem(RK);}catch(e){}}
 // Position d'un groupe pour le rencard, dans le sens du vote : la règle des matches, ou au moins 3 voix unanimes. Sans cela,
 // les petits groupes (GDR, LIOT) auraient trop peu de votes. Quand 5 voix ou plus sont exprimées, 3 voix unanimes
 // tirées au hasard donnent la majorité du groupe dans plus de 99 % des cas.
-function posV(g,i){const [p,c]=DATA.V[i].g[g]||[0,0];return p+c>=5||(p+c>=3&&!(p&&c))?Math.sign(p-c):0;}
+function posV(g,i){const [p,c,a]=DATA.V[i].g[g]||[0,0,0];return a>p+c?0:p+c>=5||(p+c>=3&&!(p&&c))?Math.sign(p-c):0;}
 const posR=(g,k)=>posV(g,L[k]);   // même usage que gPos : k = rang dans L
 const posOf=(g,i)=>posV(g,i)*(Q[DATA.V[i].n].r?-1:1);   // 1 = le groupe répond « oui » à la question posée
 // RT questions par thème où le groupe a une position, d'abord les votes à 5 voix ou plus, les questions pointues (TECH) en dernier. Un thème à court de questions
@@ -1545,17 +1557,18 @@ function showRes(){
   S('ms');S('gd');
   if(!Object.keys(gScore).length)computeAll();
   const res=document.getElementById('res');res.classList.remove('off');res.style.display='flex';window.scrollTo(0,0);
-  const rk=ranked(),order=rk.concat(GORD.filter(g=>!rk.includes(g))),top=rk[0]||null,tp=top?Math.round(gScore[top].pct):0;
+  const rk=ranked(),order=rk.concat(GORD.filter(g=>!rk.includes(g))),top=rk[0]||null,tp0=top?gScore[top].pct:0,tp=Math.round(tp0);
   const near=rk.filter(g=>g!==top&&gScore[top].pct-gScore[g].pct<5);   // moins de 5 points : pas de vrai gagnant
   document.getElementById('mN').textContent=NV;
   const best=dScore.slice().sort((a,b)=>b.lb-a.lb);
   const emo=tp>=85?'❤️':tp>=75?'⭐':tp>=65?'💛':'🧭';
   document.getElementById('rEm').textContent=emo;
-  document.getElementById('rNm').innerHTML=!top?'Pas assez de réponses':near.length>2?'Plusieurs groupes à égalité ou presque':[top,...near].map(g=>`<span style="color:var(--t-${g})">${GM[g].n}</span>`).join('<br>');
+  document.getElementById('rNm').innerHTML=!top?'Pas assez de réponses':tp0<PMIN?'Aucun groupe ne se détache':near.length>2?'Plusieurs groupes à égalité ou presque':[top,...near].map(g=>`<span style="color:var(--t-${g})">${GM[g].n}</span>`).join('<br>');
   const pl={tg:'très à gauche',g:'à gauche',cg:'au centre-gauche',c:'au centre',cd:'au centre-droit',d:'à droite',td:'très à droite'};
   const tl={eco:"l'économie",sec:'la sécurité',env:"l'environnement",soc:'le social',imm:"l'immigration",ins:'les institutions'};
   const pc=g=>`${g}\u00a0${Math.round(gScore[g].pct)}\u00a0%`;
-  let desc=!top?`Il faut au moins ${MINV} réponses « oui » ou « non » pour te comparer aux groupes.`:near.length?`Ces groupes sont à moins de 5 points d'écart, sans vrai gagnant : ${[top,...near].map(pc).join(', ')}.`:`Tu votes comme ce groupe ${tp} % du temps (${gScore[top].k} votes sur ${gScore[top].n}).`;
+  const low=top&&tp0<PMIN;
+  let desc=!top?`Il faut au moins ${MINV} réponses « oui » ou « non » pour te comparer aux groupes.`:low?`Le plus proche : ${GM[top].n}, avec ${tp} % d'accord. Il en faut au moins ${PMIN} % pour conclure.`:near.length?`Ces groupes sont à moins de 5 points d'écart, sans vrai gagnant : ${[top,...near].map(pc).join(', ')}.`:`Tu votes comme ce groupe ${tp} % du temps (${gScore[top].k} votes sur ${gScore[top].n}).`;
   if(best[0])desc+=` Le député le plus proche de toi : ${best[0].d[1]} (${best[0].d[2]||'NI'}, ${Math.round(best[0].pct)}%).`;
   if(up.pos&&up.pos!=='ns')desc+=` Tu te situes ${pl[up.pos]||''}, avec ${tl[up.pr[0]]||'tes priorités'} en tête.`;
   const lg=LVMAP[up.lv];
@@ -1593,6 +1606,7 @@ function showRes(){
   });
 }
 function confetti(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const c=document.getElementById('fw'),ctx=c.getContext('2d');
   c.width=window.innerWidth;c.height=window.innerHeight;
   const ps=Array.from({length:80},()=>({x:Math.random()*c.width,y:-20,r:Math.random()*6+2,col:['#e8c84a','#ED2939','#002395','#4ade80','#c084fc','#fb923c'][Math.floor(Math.random()*6)],ta:0,ts:Math.random()*.1+.04,vx:Math.random()*2-1}));
@@ -1605,7 +1619,7 @@ function confetti(){
 function share(){
   const url=window.location.href;
   let text='Découvre quel groupe de l\'Assemblée vote comme toi, sur de vrais votes !';
-  if(Object.keys(gScore).length&&ans.length===NV){const t=ranked()[0];if(t)text=`Je vote comme ${GM[t].n} à ${Math.round(gScore[t].pct)}% sur PoliMatch. Et toi ?`;}
+  if(Object.keys(gScore).length&&ans.length===NV){const t=ranked()[0];if(t&&gScore[t].pct>=PMIN)text=`Je vote comme ${GM[t].n} à ${Math.round(gScore[t].pct)}% sur PoliMatch. Et toi ?`;}
   if(navigator.share){navigator.share({title:'PoliMatch',text,url}).catch(()=>{});}
   else if(navigator.clipboard){navigator.clipboard.writeText(text+' '+url).then(()=>{const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}).catch(()=>window.prompt('Copie ce lien :',url));}
   else window.prompt('Copie ce lien :',url);
@@ -1620,7 +1634,25 @@ function restart(keep){   // keep : retour à l'accueil sans effacer la partie e
   rdv=null;document.getElementById('rdBar').classList.add('off');document.body.classList.remove('rdon');
   ['qz','ms','gd','res','el','bt','rc','rd'].forEach(S);paintTh();V('ob');
 }
-function V(id){const e=document.getElementById(id);if(!e)return;e.classList.remove('off');e.style.display='flex';window.scrollTo(0,0);}
+function V(id){const e=document.getElementById(id);if(!e)return;e.classList.remove('off');e.style.display='flex';window.scrollTo(0,0);hist(id);}
+// Bouton retour du téléphone : une seule entrée d'historique (pm) est gardée tant qu'on n'est pas à l'accueil.
+// Revenir en arrière la consomme : on ferme alors l'écran affiché, puis V() en remet une si on n'est pas à l'accueil.
+const pmH=()=>!!(history.state&&history.state.pm);
+function hist(id){if(id==='ob'){if(pmH())history.back();}else if(!pmH())history.pushState({pm:1},'');}
+const seenSc=id=>!document.getElementById(id).classList.contains('off');
+window.addEventListener('popstate',()=>{
+  if(pmH())return;
+  const info=document.getElementById('qiov'),rev=document.getElementById('rov').classList.contains('open');
+  if(info.classList.contains('open')){info.classList.remove('open');hist('qz');}
+  else if(seenSc('qz')){if(busy&&!rev)hist('qz');else if(rdv)quitRdv();else restart(true);}   // la partie est gardée : « Reprendre » à l'accueil
+  else if(seenSc('bt'))closeBt();
+  else if(seenSc('el'))closeEl();
+  else if(seenSc('rc'))closeRc();
+  else if(seenSc('gd'))back2M();
+  else if(seenSc('rd'))closeRdv();
+  else if(seenSc('res'))res2M();
+  else if(seenSc('ms'))restart(true);
+});
 function S(id){const e=document.getElementById(id);if(!e)return;e.classList.add('off');e.style.display='none';}
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){document.getElementById('qiov').classList.remove('open');return;}
@@ -1653,7 +1685,7 @@ paintTheme();
 const PS='https://www.publicsenat.fr/actualites/politique/',LC='https://lcp.fr/actualites/';
 const PSR=PS+'reculer-ou-avancer-lage-legal-avec-ou-sans-capitalisation-ce-que-proposent-les-principaux-candidats-a-lelection-presidentielle-sur-les-retraites';
 const EL={
- maj:'28 décembre 2026',
+ maj:'31 décembre 2026',
  th:{eco:'Économie & impôts',soc:'Social & santé',ret:'Retraites',ene:'Énergie & écologie',imm:'Immigration',sec:'Sécurité & justice',eur:'Europe & défense'},
  dates:[
   ['Au plus tard le 31 janvier','Décret qui convoque les électeurs. Les élus peuvent ensuite parrainer un candidat.'],
@@ -1769,7 +1801,7 @@ const EL={
    imm:['Arrêter l\'immigration légale et illégale. Faire partir les étrangers en situation irrégulière, délinquants ou chômeurs de longue durée.','Site de campagne','https://www.ericzemmour.fr/priorites'],
    sec:['Peines planchers, fin de l\'excuse de minorité, 100 000 places de prison en 24 mois.','Site de campagne','https://www.ericzemmour.fr/priorites']}]
  ],
- o:[['François Asselineau','Union populaire républicaine'],['Delphine Batho','Génération écologie'],['Olivier Becht','apparenté Ensemble pour la République'],['Augustin Billetdoux','sans parti déclaré'],['Juan Branco','Les Ruches'],['Joël Chevé','La France adulte'],['Christian Collovati','sans parti déclaré'],['Sylvain Durif','sans parti'],['Clara Egger','Solution démocratique'],['Anasse Kazib','Révolution permanente'],['Selma Labib','NPA-Révolutionnaires'],['Francis Lalanne','France Libre'],['Jean Lassalle','Résistons'],['Jean-François Legendre','À nous maintenant'],['Mira Markovic','Parti animaliste'],['Benoît Mathieu','sans parti'],['Antoine Mikolajczak','Équinoxe'],['Manolo Mlekuz','Trajectoire'],['Florian Philippot','Les Patriotes'],['Natacha Polony','société civile'],['Erwan Rohou','Mouvement écologiste indépendant']]
+ o:[['François Asselineau','Union populaire républicaine'],['Delphine Batho','Génération écologie'],['Olivier Becht','apparenté Ensemble pour la République'],['Augustin Billetdoux','sans parti déclaré'],['Juan Branco','Les Ruches'],['Joël Chevé','La France adulte'],['Christian Collovati','sans parti déclaré'],['Emmanuel Dubuisson','Les Gaulois'],['Sylvain Durif','sans parti'],['Clara Egger','Solution démocratique'],['Anasse Kazib','Révolution permanente'],['Selma Labib','NPA-Révolutionnaires'],['Francis Lalanne','France Libre'],['Jean Lassalle','Résistons'],['Jean-François Legendre','À nous maintenant'],['Mira Markovic','Parti animaliste'],['Benoît Mathieu','sans parti'],['Antoine Mikolajczak','Équinoxe'],['Manolo Mlekuz','Trajectoire'],['Florian Philippot','Les Patriotes'],['Gilles Platret','divers droite'],['Natacha Polony','société civile'],['Erwan Rohou','Mouvement écologiste indépendant']]
 };
 let elFrom='ob',elTh='eco';
 const lnk=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`;
@@ -1788,7 +1820,7 @@ function openEl(from){
   document.getElementById('elAut2').innerHTML=EL.autres2.map(row).join('');
   document.getElementById('elCrit').textContent=`Choisis un thème pour comparer. Ordre alphabétique. Ces ${EL.c.length} candidats sont ceux testés dans un même sondage national en décembre 2026 (source en bas de page). Ce critère ne dit rien de la qualité des autres candidatures.`;
   document.getElementById('elAutres').innerHTML=EL.o.map(x=>`<li>${esc(x[0])} <span>· ${esc(x[1])}</span></li>`).join('')+'<li>Xavier Bertrand <span>· Nous France. A dit vouloir être candidat, annonce officielle attendue.</span></li>';
-  document.getElementById('elMeth').innerHTML=`Un court résumé par candidat et par thème, avec sa source. Il ne remplace pas la lecture du programme, qui peut changer. PoliMatch ne soutient aucun candidat, et <strong>tes réponses au quiz ne servent pas à en recommander un</strong> : elles comparent des votes de députés, pas des programmes. Après le quiz, on t'indique seulement quel candidat est soutenu par les partis proches de tes réponses. Le test sans les noms compte les propositions que tu as gardées, toutes au même poids.<br><br>Dates : ${lnk('https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1','Élysée')}, ${lnk('https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=fr','Service-public')}, ${lnk('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/','Toute l\'Europe')}.<br>Parrainages : ${lnk('https://blog.landot-avocats.net/2026/12/23/parrainages-2027-la-chasse-aux-500-signatures-sera-bientot-ouverte-avec-un-nouveau-mode-demploi-mise-a-jour-des-nouvelles-dates-de-la-presidentielle/','cabinet Landot, avec les textes de loi')}.<br>Candidats : ${lnk(LC+'presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932','LCP')}, ${lnk(PS+'election-presidentielle-2027-qui-sont-les-candidats-declares-ou-presque','Public Sénat')}, ${lnk('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/','Toute l\'Europe')}. Les médias ne comptent pas tous le même nombre de candidats.<br>Choix des 13 candidats : ${lnk('https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf','notice déposée à la Commission des sondages')}.<br>Propositions : uniquement les sites et documents des candidats ou de leur parti, et des médias identifiés. Sources relues les 27 et 28 décembre 2026.`;
+  document.getElementById('elMeth').innerHTML=`Un court résumé par candidat et par thème, avec sa source. Il ne remplace pas la lecture du programme, qui peut changer. PoliMatch ne soutient aucun candidat, et <strong>tes réponses au quiz ne servent pas à en recommander un</strong> : elles comparent des votes de députés, pas des programmes. Après le quiz, on t'indique seulement quel candidat est soutenu par les partis proches de tes réponses. Le test sans les noms compte les propositions que tu as gardées, toutes au même poids.<br><br>Dates : ${lnk('https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1','Élysée')}, ${lnk('https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=fr','Service-public')}, ${lnk('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/','Toute l\'Europe')}.<br>Parrainages : ${lnk('https://blog.landot-avocats.net/2026/12/23/parrainages-2027-la-chasse-aux-500-signatures-sera-bientot-ouverte-avec-un-nouveau-mode-demploi-mise-a-jour-des-nouvelles-dates-de-la-presidentielle/','cabinet Landot, avec les textes de loi')}.<br>Candidats : ${lnk(LC+'presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932','LCP')}, ${lnk(PS+'election-presidentielle-2027-qui-sont-les-candidats-declares-ou-presque','Public Sénat')}, ${lnk('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/','Toute l\'Europe')}, ${lnk('https://repere2027.fr/candidats/','Repère 2027')}. Les médias ne comptent pas tous le même nombre de candidats.<br>Choix des 13 candidats : ${lnk('https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf','notice déposée à la Commission des sondages')}.<br>Propositions : uniquement les sites et documents des candidats ou de leur parti, et des médias identifiés. Propositions relues les 27 et 28 décembre 2026, liste des candidats le 31 décembre.`;
   elCands();V('el');
 }
 function closeEl(){S('el');V(elFrom);}
@@ -1811,6 +1843,7 @@ const PY={
   RN:['Rassemblement national','Le Pen','Candidate du parti. La Cour de cassation examine son recours le 4 mars 2027, ce qui peut avoir un effet sur sa candidature.','LCP',LC+'presidentielle-2027-la-cour-de-cassation-se-penchera-finalement-bien-sur-le-sort']
 };
 const FAM={LFI:'la gauche',GDR:'la gauche',ECOS:'la gauche',SOC:'la gauche',LIOT:'le centre',DEM:'le centre',EPR:'le centre',HOR:'le centre droit',DR:'la droite',UDR:'la droite',RN:'la droite nationale'};
+const PMIN=70;   // sous 70 % d'accord, aucun parti n'est annoncé : au quiz de 25, répondre au hasard dépasse 60 % environ 7 fois sur 10, 70 % environ 1 fois sur 7
 const pyRk=()=>ranked().filter(g=>PY[g][0]);   // LIOT n'est pas un parti : il reste dans les matches seulement
 const pyN=g=>PY[g][0], pc0=g=>Math.round(gScore[g].pct);
 const candN=n=>{const c=EL.c.find(x=>x[0]===n);return `${c[1]} ${n==='Villepin (de)'?'de Villepin':n}`;};
@@ -1833,17 +1866,17 @@ function paintPy(){
   const $=id=>document.getElementById(id),rk=pyRk(),top=rk[0],sub=kind?'sur ce thème seulement':'';
   ['pyW','pyC','pyM'].forEach(id=>$(id).classList.toggle('off',!top));$('pyMr').innerHTML='';
   if(!top){$('pyK').textContent='Résultat';$('pyT').textContent='Pas assez de réponses';$('pyS').textContent=`Réponds « oui » ou « non » à au moins ${MINV} questions pour découvrir le parti le plus proche.`;return;}
-  const tp=gScore[top].pct,cl=rk.filter(g=>tp-gScore[g].pct<5),weak=tp<60;
+  const tp=gScore[top].pct,cl=rk.filter(g=>tp-gScore[g].pct<5),weak=tp<PMIN;
   const fam=[...new Set(GORD.filter(g=>cl.includes(g)).map(g=>FAM[g]))];
   $('pyK').textContent=weak?'Ton résultat':cl.length>1?'Les partis les plus proches de toi':'Le parti le plus proche de toi';
   $('pyT').innerHTML=weak?'Aucun parti ne se détache':cl.length<3?cl.map(g=>esc(pyN(g))).join('<br>'):`Tu penches vers ${etL(fam)}`;
-  $('pyS').textContent=(weak?`Le moins éloigné est ${pyN(top)}, avec ${pc0(top)} % d'accord. Répondre au hasard donne environ 50 %. Tes idées ne suivent pas un seul camp, et c'est fréquent.`
+  $('pyS').textContent=(weak?`Le plus proche : ${pyN(top)}, avec ${pc0(top)} % d'accord, mais il en faut au moins ${PMIN} % pour conclure : en répondant au hasard, on atteint souvent 60 %. Ne suivre aucun camp est fréquent.`
     :cl.length===1?`Tu réponds comme ses députés ont voté ${gScore[top].k} fois sur ${gScore[top].n}, soit ${pc0(top)} %.`
     :`Moins de 5 points les séparent : ce quiz ne suffit pas à dire lequel est premier.`)+(sub?` Attention, ce résultat porte ${sub}.`:'');
   // pourquoi
   const yes=pyWhy(top,true,3,cl),no=pyWhy(top,false,2,cl);
   let h='';
-  if(cl.length>1||weak)h+=`<div class="slbl">${weak?'Les moins éloignés':'Tes plus proches'}</div>`+(weak?rk.slice(0,3):cl).map(g=>`<button class="pyb" style="color:var(--t-${g})" onclick="openGD('${g}')">${esc(pyN(g))}<span>${pc0(g)} % ›</span></button>`).join('');
+  if(cl.length>1||weak)h+=`<div class="slbl">${weak?'Les plus proches, sans conclusion':'Tes plus proches'}</div>`+(weak?rk.slice(0,3):cl).map(g=>`<button class="pyb" style="color:var(--t-${g})" onclick="openGD('${g}')">${esc(pyN(g))}<span>${pc0(g)} % ›</span></button>`).join('');
   else h+='<div class="slbl">Pourquoi</div>';
   if(!weak){
     const all=cl.length>1?(cl.length>2?'Ces partis':'Ces deux partis'):'Ce parti';
@@ -1871,7 +1904,7 @@ function pyMine(g){
   document.querySelectorAll('#pyMc .chip').forEach(b=>{const o=b.id==='pyc-'+g;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);});
   const rk=pyRk(),s=gScore[g],n=esc(pyN(g)),k=rk.indexOf(g),r=document.getElementById('pyMr');
   if(k<0){r.innerHTML=`<p class="elp" style="margin-top:14px">Ce parti a pris position sur trop peu de tes questions pour comparer.</p>`;return;}
-  const gap=gScore[rk[0]].pct-s.pct,v=s.pct<50?'Tes réponses ne vont pas dans son sens.':s.pct<60?'Tes réponses ne tranchent pas : tu es d\'accord une fois sur deux ou à peine plus.':gap<5?'Tes réponses vont dans son sens. Il fait partie des plus proches de toi.':'Tes réponses vont plutôt dans son sens, mais d\'autres sont plus proches.';
+  const gap=gScore[rk[0]].pct-s.pct,v=s.pct<50?'Tes réponses ne vont pas dans son sens.':s.pct<60?'Tes réponses ne tranchent pas : tu es d\'accord une fois sur deux ou à peine plus.':s.pct<PMIN?'Tes réponses penchent un peu dans son sens, mais trop peu pour conclure.':gap<5?'Tes réponses vont dans son sens. Il fait partie des plus proches de toi.':'Tes réponses vont plutôt dans son sens, mais d\'autres sont plus proches.';
   const y=pyWhy(g,true,2),no=pyWhy(g,false,2);
   r.innerHTML=`<p style="font-size:.9rem;font-weight:800;line-height:1.45;margin-top:16px">${v}</p><p class="elp" style="margin-top:4px">${n} : ${s.k} accords sur ${s.n} votes (${pc0(g)} %), ${k+1}${k?'e':'er'} parti sur ${rk.length}.</p>`
     +(y.length?'<div class="pyl">Vous êtes d\'accord</div>'+y.map(i=>pyRow(i,true,`Toi et ce parti : ${yn(ans[i],i)}`)).join(''):'')
