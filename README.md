@@ -23,8 +23,9 @@ Site : https://guerrierkinf-lab.github.io/polimatch/ (GitHub Pages, branche `mai
 - `Q` : fiche détaillée des 25 votes du quiz classique (`th` thème, `q` question, `c` contexte court, `m` mesures, `a` arguments, `n` note, `src` sources). Les clés sont les numéros de scrutin.
 - `FI` : « Le chiffre à connaître », par numéro de scrutin (voir plus bas).
 - `GM`, `GORD` : couleurs et ordre des groupes. `TH` : thèmes.
-- Écrans : accueil (`ob`), quiz (`qz`), matchs (`ms`), détail d'un groupe (`gd`), récapitulatif par thème (`rc`), verdict d'un rencard (`rd`), résultats (`res`), élections (`el`), choix des propositions sans les noms (`bt`).
+- Écrans : accueil (`ob`), quiz (`qz`), matchs (`ms`), détail d'un groupe (`gd`), récapitulatif par thème (`rc`), verdict d'un rencard (`rd`), résultats (`res`), élections (`el`), fiche d'un candidat (`fc`), choix des propositions sans les noms (`bt`).
 - `EL` : page élections (dates, candidats, propositions par thème avec source). Mise à jour à la main ; changer `EL.maj` à chaque relecture. Remplacer les candidats déclarés par la liste officielle du Conseil constitutionnel, attendue le 9 mars 2027.
+- `EP` : programme de chaque candidat de `EL.c` (même clé) : `l` liens officiels, `e` état du programme, `m` mesures en plus du résumé, par thème, avec source et date. Trois mesures au plus par thème pour tous les candidats ; pas de mesure sans source ouverte et lue ; sources : le candidat, son parti ou un média identifié, jamais un comparateur. `edu` (École) n'apparaît que dans la fiche (écran `fc`), pas dans la comparaison ni dans le choix sans les noms. Dans `EL.o`, le troisième champ est le site du candidat ou de son parti.
 - Bouton retour du téléphone : `hist()` garde une entrée d'historique hors de l'accueil, et `popstate` ferme l'écran affiché. Tout nouvel écran doit être ouvert avec `V()` et ajouté à la liste de `popstate`.
 - `icons/partage.png` : image d'aperçu du lien partagé (1200 × 630).
 - Partie en cours : réponses gardées dans `localStorage` (`pm-partie`), sur l'appareil seulement. « Recommencer » les efface ; elles sont ignorées si une des questions n'existe plus.

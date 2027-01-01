@@ -401,8 +401,13 @@ body.rdon .stk{height:clamp(240px,calc(var(--H,100vh) - 314px),470px)}
 .elc h3{font-size:.92rem;font-weight:800;line-height:1.3}.elc .pt{font-size:.74rem;color:var(--muted);margin-top:2px}
 .elc p{font-size:.82rem;line-height:1.55;color:var(--txt2);margin-top:7px}.elc .nt{font-size:.74rem;color:var(--muted)}
 .elsrc{display:inline-block;padding:8px 0 4px;font-size:.76rem;font-weight:600;color:var(--accent)}
-.elo{list-style:none;font-size:.82rem;line-height:1.5}.elo li{padding:7px 0;border-bottom:1px solid var(--border)}.elo li:last-child{border:none}.elo span{color:var(--muted);font-size:.76rem}
+.elo{list-style:none;font-size:.82rem;line-height:1.5}.elo li{padding:7px 0;border-bottom:1px solid var(--border)}.elo li:last-child{border:none}.elo a{color:var(--accent);font-size:.76rem;font-weight:600;display:inline-block;padding:6px 0}.elo span{color:var(--muted);font-size:.76rem}
 .elp{font-size:.8rem;line-height:1.6;color:var(--txt2)}.elp a{color:var(--accent)}
+/* ===== PROGRAMME D'UN CANDIDAT ===== */
+.elm{margin:8px 0 2px;padding-left:18px;font-size:.82rem;line-height:1.55;color:var(--txt2)}.elm li{margin-bottom:7px}.elm a{color:var(--accent);font-size:.74rem;font-weight:600;display:inline-block;padding:3px 0}
+.elx{margin-top:2px}.elx summary{cursor:pointer;font-size:.8rem;font-weight:700;padding:11px 0;min-height:44px}
+.elb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.elf,.eloff{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--border);border-radius:99px;background:var(--sub);color:var(--text);font-family:inherit;font-size:.78rem;font-weight:700;text-decoration:none;cursor:pointer}.eloff{color:var(--accent)}#fcL .eloff{margin:0 8px 8px 0}
 /* ===== PARTI LE PLUS PROCHE, TEST SANS LES NOMS ===== */
 .pyl{font-size:.8rem;font-weight:800;margin:16px 0 4px}.pyr{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border);font-size:.8rem;line-height:1.45}.pyr:last-child{border-bottom:none}
 .pyr a{color:var(--accent)}.pyr .mind{flex:none}.pyr small{display:block;font-size:.7rem;color:var(--muted);margin-top:2px}
@@ -487,6 +492,13 @@ body.rdon .stk{height:clamp(240px,calc(var(--H,100vh) - 314px),470px)}
 </div>
 
 <!-- ÉLECTIONS -->
+<div class="sc off" id="fc">
+  <div style="display:flex;justify-content:space-between;align-items:center"><button class="btn-g" style="width:auto;padding:11px 18px" onclick="closeFc()">← Retour</button><button class="thb" type="button" role="switch" aria-label="Mode nuit" onclick="togTheme()"></button></div>
+  <div><h1 style="font-size:1.6rem;font-weight:800;line-height:1.2;letter-spacing:-.5px;margin-bottom:8px" id="fcT"></h1><p class="elp" id="fcS"></p></div>
+  <div class="cbox"><div class="slbl">À lire à la source</div><div id="fcL"></div></div>
+  <div class="cbox"><div class="slbl">Ce que propose ce programme</div><p class="elp">Une sélection de mesures, trois de plus au maximum par thème, comme pour tous les candidats. Un thème court ne veut pas dire que le candidat n'a rien à en dire.</p><div id="fcB"></div></div>
+  <button class="btn-g" onclick="closeFc()">← Retour aux candidats</button>
+</div>
 <div class="sc off" id="bt">
   <div style="display:flex;justify-content:space-between;align-items:center"><button class="btn-g" style="width:auto;padding:11px 18px" onclick="closeBt()">← Retour</button><button class="thb" type="button" role="switch" aria-label="Mode nuit" onclick="togTheme()"></button></div>
   <div><h1 style="font-size:1.6rem;font-weight:800;line-height:1.2;letter-spacing:-.5px;margin-bottom:8px" id="btT"></h1><p class="elp" id="btS"></p></div>
@@ -499,7 +511,7 @@ body.rdon .stk{height:clamp(240px,calc(var(--H,100vh) - 314px),470px)}
   <div class="cbox"><div class="slbl">Les dates</div><div id="elDates"></div></div>
   <div class="cbox"><div class="slbl">Choisir sans voir les noms</div><p class="elp" style="margin-bottom:12px">Choisis des thèmes, garde les propositions qui te plaisent, puis découvre de quels candidats elles viennent.</p><button class="btn" onclick="openBt('el')">Faire le test</button></div>
   <div class="cbox"><div class="slbl">Ce que proposent les candidats</div><p class="elp" id="elCrit" style="margin-bottom:12px"></p><div class="elths" id="elThs"></div><div id="elCands"></div></div>
-  <div class="cbox"><div class="slbl">Les autres candidats déclarés</div><p class="elp" style="margin-bottom:8px">Par ordre alphabétique. Leur programme n'est pas encore résumé ici.</p><ul class="elo" id="elAutres"></ul></div>
+  <div class="cbox"><div class="slbl">Les autres candidats déclarés</div><p class="elp" style="margin-bottom:8px">Par ordre alphabétique. Leur programme n'est pas encore résumé ici. Le lien mène au site du candidat ou de son parti, quand nous l'avons trouvé.</p><ul class="elo" id="elAutres"></ul></div>
   <div class="cbox"><div class="slbl">Les autres élections</div><div id="elAut2"></div></div>
   <div class="cbox"><div class="slbl">Méthode</div><div id="elMeth" class="elp"></div></div>
   <button class="btn-g" onclick="closeEl()">← Retour</button>
@@ -1632,7 +1644,7 @@ function restart(keep){   // keep : retour à l'accueil sans effacer la partie e
     document.getElementById('rov').classList.remove('open');document.getElementById('qiov').classList.remove('open');
   const old=document.getElementById('aC');if(old)old.remove();
   rdv=null;document.getElementById('rdBar').classList.add('off');document.body.classList.remove('rdon');
-  ['qz','ms','gd','res','el','bt','rc','rd'].forEach(S);paintTh();V('ob');
+  ['qz','ms','gd','res','el','fc','bt','rc','rd'].forEach(S);paintTh();V('ob');
 }
 function V(id){const e=document.getElementById(id);if(!e)return;e.classList.remove('off');e.style.display='flex';window.scrollTo(0,0);hist(id);}
 // Bouton retour du téléphone : une seule entrée d'historique (pm) est gardée tant qu'on n'est pas à l'accueil.
@@ -1646,6 +1658,7 @@ window.addEventListener('popstate',()=>{
   if(info.classList.contains('open')){info.classList.remove('open');hist('qz');}
   else if(seenSc('qz')){if(busy&&!rev)hist('qz');else if(rdv)quitRdv();else restart(true);}   // la partie est gardée : « Reprendre » à l'accueil
   else if(seenSc('bt'))closeBt();
+  else if(seenSc('fc'))closeFc();
   else if(seenSc('el'))closeEl();
   else if(seenSc('rc'))closeRc();
   else if(seenSc('gd'))back2M();
@@ -1685,7 +1698,7 @@ paintTheme();
 const PS='https://www.publicsenat.fr/actualites/politique/',LC='https://lcp.fr/actualites/';
 const PSR=PS+'reculer-ou-avancer-lage-legal-avec-ou-sans-capitalisation-ce-que-proposent-les-principaux-candidats-a-lelection-presidentielle-sur-les-retraites';
 const EL={
- maj:'31 décembre 2026',
+ maj:'1er janvier 2027',
  th:{eco:'Économie & impôts',soc:'Social & santé',ret:'Retraites',ene:'Énergie & écologie',imm:'Immigration',sec:'Sécurité & justice',eur:'Europe & défense'},
  dates:[
   ['Au plus tard le 31 janvier','Décret qui convoque les électeurs. Les élus peuvent ensuite parrainer un candidat.'],
@@ -1708,7 +1721,7 @@ const EL={
    ene:['Obliger TotalEnergies à vendre ses carburants à prix coûtant et réquisitionner ses profits.','Discours, 26 sept. 2026','https://www.lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html'],
    imm:['Liberté de circulation et d\'installation pour tous les travailleurs.','Éditorial, 3 août 2026','https://www.lutte-ouvriere.org/portail/editoriaux/menace-vient-immigres-ceuta-propres-dirigeants-196142.html']}],
   ['Attal','Gabriel','Renaissance',{
-   eco:['Baisser les cotisations pour augmenter le salaire net : 250 € de plus par mois au salaire médian. Financement par des économies, notamment sur l\'assurance chômage.','Site de campagne','https://attalpresident.fr/programme/mesures/droit-au-brut'],
+   eco:['Supprimer la CSG sur les 3 000 premiers euros bruts de chaque salaire : jusqu\'à 270 € nets de plus par mois dès l\'été 2027. Financement par des économies, notamment sur l\'assurance chômage.','Site de campagne','https://attalpresident.fr/programme/mesures/droit-au-brut'],
    soc:['Une réponse médicale en 48 heures pour les soins non urgents, avec 20 000 assistants médicaux et 3 000 docteurs juniors dans les zones qui manquent de médecins.','Site de campagne','https://attalpresident.fr/programme/mesures/reponse-medicale-48-heures'],
    eur:['Porter l\'effort de défense à 3 % du PIB en 2032, puis à 3,5 % en 2035.','Site de campagne','https://attalpresident.fr/programme/mesures/effort-de-defense-3-pour-cent-2032-3-5-pour-cent-2035'],
    ret:['Supprimer l\'âge légal et ne garder que la durée de cotisation, dans un système universel. Ajouter une part de capitalisation.','Site de campagne','https://attalpresident.fr/programme/mesures/retraite-duree-cotisation'],
@@ -1737,7 +1750,7 @@ const EL={
    ret:['Départ entre 60 et 62 ans selon l\'âge d\'entrée dans la vie active. Ajouter une capitalisation obligatoire.','Public Sénat',PS+'presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen'],
    ene:['Supprimer les subventions aux énergies renouvelables et suspendre les nouveaux projets. Miser sur le nucléaire, l\'hydroélectricité et la géothermie.','Vert, 7 oct. 2026','https://vert.eco/chaleurs-actuelles/marine-le-pen-presente-le-contre-budget-du-rn-pour-2027-une-attaque-contre-les-renouvelables-et-les-agences-environnementales/'],
    imm:['Inscrire la préférence nationale dans la Constitution. Taxe de 1 000 € par an pour l\'embauche d\'un salarié non européen.','Public Sénat, 9 oct. 2026','https://www.publicsenat.fr/actualites/politique/preference-nationale-la-proposition-du-rn-de-taxer-lembauche-de-travailleurs-etrangers-inquiete-les-entrepreneurs'],
-   sec:['Annonce une « tolérance zéro » dans l\'espace public. L\'article ne détaille pas de mesure.','Europe 1, 25 oct. 2026','https://www.europe1.fr/politique/congres-du-rn-a-orleans-ce-quil-faut-retenir-du-premier-discours-de-campagne-de-marine-le-pen-1181118']},
+   sec:['Pas d\'aménagement de peine au-delà de six mois de prison pour les atteintes à l\'intégrité physique.','LCP, 15 nov. 2026','https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel']},
    'Condamnée en appel, elle a formé un recours que la Cour de cassation doit examiner le 4 mars 2027. La décision peut avoir un effet sur sa candidature.',LC+'presidentielle-2027-la-cour-de-cassation-se-penchera-finalement-bien-sur-le-sort'],
   ['Lisnard','David','Nouvelle Énergie',{
    eco:['80 milliards d\'euros d\'économies d\'ici 2028 et 450 000 postes publics en moins. Baisser de trois points la CSG des actifs.','LCP, 14 déc. 2026','https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793'],
@@ -1801,16 +1814,160 @@ const EL={
    imm:['Arrêter l\'immigration légale et illégale. Faire partir les étrangers en situation irrégulière, délinquants ou chômeurs de longue durée.','Site de campagne','https://www.ericzemmour.fr/priorites'],
    sec:['Peines planchers, fin de l\'excuse de minorité, 100 000 places de prison en 24 mois.','Site de campagne','https://www.ericzemmour.fr/priorites']}]
  ],
- o:[['François Asselineau','Union populaire républicaine'],['Delphine Batho','Génération écologie'],['Olivier Becht','apparenté Ensemble pour la République'],['Augustin Billetdoux','sans parti déclaré'],['Juan Branco','Les Ruches'],['Joël Chevé','La France adulte'],['Christian Collovati','sans parti déclaré'],['Emmanuel Dubuisson','Les Gaulois'],['Sylvain Durif','sans parti'],['Clara Egger','Solution démocratique'],['Anasse Kazib','Révolution permanente'],['Selma Labib','NPA-Révolutionnaires'],['Francis Lalanne','France Libre'],['Jean Lassalle','Résistons'],['Jean-François Legendre','À nous maintenant'],['Mira Markovic','Parti animaliste'],['Benoît Mathieu','sans parti'],['Antoine Mikolajczak','Équinoxe'],['Manolo Mlekuz','Trajectoire'],['Florian Philippot','Les Patriotes'],['Gilles Platret','divers droite'],['Natacha Polony','société civile'],['Erwan Rohou','Mouvement écologiste indépendant']]
+ o:[['François Asselineau','Union populaire républicaine'],['Delphine Batho','Génération écologie'],['Olivier Becht','apparenté Ensemble pour la République','https://becht2027.fr'],['Augustin Billetdoux','sans parti déclaré'],['Juan Branco','Les Ruches','https://ruches.org/le-projet'],['Joël Chevé','La France adulte'],['Christian Collovati','sans parti déclaré'],['Emmanuel Dubuisson','Les Gaulois'],['Sylvain Durif','sans parti'],['Clara Egger','Solution démocratique'],['Anasse Kazib','Révolution permanente'],['Selma Labib','NPA-Révolutionnaires'],['Francis Lalanne','France Libre','https://dieudolalanne2027.com'],['Jean Lassalle','Résistons'],['Jean-François Legendre','À nous maintenant'],['Mira Markovic','Parti animaliste','https://parti-animaliste.fr/mira-markovic-2027'],['Benoît Mathieu','sans parti','https://benoitmathieu2027.fr'],['Antoine Mikolajczak','Équinoxe'],['Manolo Mlekuz','Trajectoire'],['Florian Philippot','Les Patriotes','https://les-patriotes.fr'],['Gilles Platret','divers droite'],['Natacha Polony','société civile','https://natachapolony2027.fr'],['Erwan Rohou','Mouvement écologiste indépendant']]
+};
+const TE='https://www.touteleurope.eu/vie-politique-des-etats-membres/',FR='https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions',LFH='https://lafrancehumaniste.fr/programme/reussir-a-nouveau/',EZ='https://www.ericzemmour.fr/priorites',AM='https://attalpresident.fr/programme/mesures/',LO='https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf',LM=LC+'presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841',TL='https://thelocal.fr/20261109/nuclear-minimum-wage-and-citizenship-jean-luc-melenchons-2027-manifesto',GL='https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf',E1Z='https://www.europe1.fr/politique/en-direct-primaire-pouvoir-dachat-fiscalite-ecole-ce-quil-faut-retenir-de-lemission-objectif-elysee-2027-avec-eric-zemmour-1245655';
+// EP : programme de chaque candidat. l = liens officiels [libellé, url] ; e = état du programme (facultatif) ;
+// m = mesures en plus du résumé de EL, par thème : [mesure, url, date si article]. Trois au plus par thème, pour tous. « edu » n'existe que dans la fiche.
+const EP={
+ 'Arthaud':{l:[['Son site de campagne','https://www.nathalie-arthaud.info/'],['Ses positions','https://www.nathalie-arthaud.info/presidentielle/qui-sommes-nous.html']],
+  e:'Elle présente surtout des revendications et des objectifs de lutte, avec peu de mesures chiffrées.',
+  m:{
+   eco:[['Supprimer le secret commercial et bancaire.',LO]],
+   eur:[['Mettre l\'argent dans la santé plutôt que dans l\'armée.',LO]]}},
+ 'Attal':{l:[['Son programme','https://attalpresident.fr/programme']],
+  e:'Son site indique que le programme est encore en construction.',
+  m:{
+   eco:[['Geler les dépenses de l\'État, pour 15 milliards d\'euros, afin de financer la baisse de la CSG.',AM+'droit-au-brut'],['Taxer les produits chinois vendus à perte, comme l\'acier ou les voitures électriques.',AM+'taxer-produits-chinois-vendus-a-perte']],
+   soc:[['Vaccin contre les papillomavirus obligatoire de 11 à 14 ans, pour les filles et les garçons.',AM+'vaccination-papillomavirus-obligatoire'],['Ouvrir les données de santé aux chercheurs en 30 jours, en les gardant en France.',AM+'donnees-de-sante-chercheurs-30-jours']],
+   ret:[['Un plan d\'épargne retraite de 1 000 € ouvert par l\'État à la naissance de chaque enfant.',AM+'mille-euros-par-nouveau-ne'],['Orienter la moitié de l\'intéressement vers l\'épargne retraite.',AM+'interessement-vers-epargne-retraite']],
+   ene:[['Ramener les énergies fossiles de près de 60 % à 30 % en 2035.',AM+'plan-messmer-2'],['Réduire de moitié les émissions de gaz à effet de serre en dix ans.',AM+'diviser-par-deux-les-emissions'],['Des prix de l\'électricité stables pendant cinq ans pour les entreprises.',AM+'stabilite-prix-electricite']],
+   imm:[['Un système à points, inspiré du Canada, pour décider des admissions au séjour.',AM+'immigration-systeme-a-points'],['Regroupement familial après 24 mois de présence au lieu de 18, avec maîtrise du français.',AM+'durcir-regroupement-familial']],
+   sec:[['Recruter 3 000 magistrats et greffiers.',AM+'trois-mille-magistrats-greffiers'],['Supprimer le juge de l\'application des peines pour libérer 450 postes de magistrat.',AM+'suppression-juge-application-peines'],['Un premier acte d\'enquête sous 48 heures pour toute plainte pour viol ou agression sexuelle sur mineur.',AM+'premiers-actes-quarante-huit-heures']],
+   eur:[['Diviser au moins par deux la dépendance militaire aux fournisseurs hors d\'Europe.',AM+'diviser-par-deux-dependance-militaire'],['Utiliser les avoirs russes gelés en Europe pour soutenir l\'Ukraine.',AM+'saisir-avoirs-russes-geles']],
+   edu:[['Moins de 20 élèves par classe en primaire d\'ici cinq ans.',AM+'vingt-eleves-par-classe'],['200 € nets de plus par mois pour les enseignants dès 2027, jusqu\'à 500 € en milieu de carrière.',AM+'revalorisation-salaires-professeurs'],['Rétablir les groupes de niveau en français et en mathématiques au collège.',AM+'groupes-de-niveau-college']]}},
+ 'Dupont-Aignan':{l:[['Son projet','https://www.debout-la-france.fr/notre-projet/']],
+  e:'Son parti indique que le projet est en cours d\'actualisation pour 2027. Certaines pages peuvent encore changer.',
+  m:{
+   eco:[['Heures supplémentaires sans impôt, dans la limite de 300 heures par an.','https://www.debout-la-france.fr/projet/economie-travail/'],['Supprimer les droits de succession sur la résidence principale et sur les 100 premiers hectares de terres agricoles.','https://www.debout-la-france.fr/projet/economie-travail/']],
+   soc:[['Fin de l\'obligation vaccinale pour les enfants.','https://www.debout-la-france.fr/projet/sante/'],['Remplacer l\'aide médicale d\'État par un dispensaire d\'urgence dans chaque département.','https://www.debout-la-france.fr/projet/immigration-et-assimilation/']],
+   ret:[['Indexer les retraites au moins sur l\'inflation.','https://www.debout-la-france.fr/projet/retraites/']],
+   ene:[['Diviser par deux le prix de l\'électricité dès la première année.','https://www.debout-la-france.fr/projet/economie-travail/'],['Abandonner l\'objectif de 50 % de nucléaire dans la production électrique en 2035.','https://www.debout-la-france.fr/projet/environnement-energie/'],['Lancer un vaste plan d\'isolation des bâtiments des particuliers.','https://www.debout-la-france.fr/projet/environnement-energie/']],
+   imm:[['Recruter 10 000 agents spécialisés pour le contrôle aux frontières.','https://www.debout-la-france.fr/projet/immigration-et-assimilation/'],['Limiter strictement le regroupement familial et supprimer le régime particulier des Algériens.','https://www.debout-la-france.fr/projet/immigration-et-assimilation/']],
+   sec:[['10 000 policiers et gendarmes de plus en cinq ans.','https://www.debout-la-france.fr/projet/securite/'],['Créer 40 000 places de prison.','https://www.debout-la-france.fr/projet/securite/'],['Augmenter le nombre de magistrats et de greffiers.','https://www.debout-la-france.fr/projet/justice/']],
+   eur:[['Sortir du commandement intégré de l\'OTAN.','https://www.debout-la-france.fr/projet/defense/'],['Porter le budget de la défense à 2,5 % du PIB.','https://www.debout-la-france.fr/projet/defense/']],
+   edu:[['Augmenter de 30 % les heures de français et de mathématiques.','https://www.debout-la-france.fr/projet/instruction-publique/'],['Revenir à la méthode syllabique pour apprendre à lire.','https://www.debout-la-france.fr/projet/instruction-publique/'],['Augmenter de 15 % en quatre ans le salaire net des professeurs.','https://www.debout-la-france.fr/projet/instruction-publique/']]}},
+ 'Glucksmann':{l:[['Son site de campagne','https://glucks2027.fr/'],['Son plan écologie (PDF)',GL],['Le projet de Place publique','https://place-publique.eu/pages/6mRSwq5tuSrSi68Cw1IADX/l-acte-i']],
+  m:{
+   eco:[['Contribution exceptionnelle des plus hauts patrimoines pour le climat : 50 milliards d\'euros attendus.',GL,'nov. 2026'],['Taxer les 1 % des plus gros héritages : 15 milliards d\'euros par an, rendus aux salariés par une baisse de la CSG.',PS+'primaire-de-la-gauche-echanges-tendus-sur-les-alliances-avec-lfi-gaza-ukraine-que-retenir-du-1er-debat-entre-les-candidats','24 sept. 2026'],['Payer au moins 1 000 € par mois les stages de plus de deux mois.','https://www.publicsenat.fr/actualites/economie/presidentielle-que-proposent-les-candidats-pour-augmenter-les-salaires','30 oct. 2026']],
+   soc:[['Service civique obligatoire de dix mois pour tous les jeunes, par exemple dans les EHPAD, les écoles ou les associations.',PS+'fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann','24 août 2026']],
+   ret:[['Départ plus tôt pour les carrières hachées et les métiers difficiles, plus tard pour ceux qui vivent plus longtemps en bonne santé.',PS+'fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann','24 août 2026']],
+   ene:[['Au moins doubler les énergies renouvelables d\'ici 2035 et prolonger les réacteurs nucléaires existants.',GL,'nov. 2026'],['Un chèque énergie de 500 € pour six millions de familles.',GL,'nov. 2026'],['1 million de voitures électriques sur cinq ans, à 100 € par mois et sans apport.',GL,'nov. 2026']],
+   imm:[['Mieux répartir les demandeurs d\'asile entre les pays européens et ne plus confier l\'asile à des pays tiers.',TE+'programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/','8 déc. 2026']],
+   eur:[['Préférence européenne dans les achats publics.',TE+'programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/','8 déc. 2026'],['Supprimer le droit de veto des États au sein de l\'Union européenne.',LC+'presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme','26 mai 2026']],
+   edu:[['Augmenter tous les enseignants de 10 %, jusqu\'à 25 % selon la carrière, et réduire le nombre d\'élèves par classe en primaire.',PS+'presidentielle-2027-que-proposent-les-candidats-pour-lecole','31 août 2026'],['Un séjour collectif garanti à chaque enfant.',PS+'fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann','24 août 2026'],['Appliquer la mixité sociale à l\'enseignement privé.',LC+'presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme','26 mai 2026']]}},
+ 'Le Pen':{l:[['Son site de campagne','https://marinelepen.com/']],
+  e:'Son site de campagne ne présente pas encore de programme détaillé. Ces mesures viennent de ses annonces, rapportées par des médias.',
+  m:{
+   eco:[['Revenir à un budget équilibré, hors charge de la dette, en 18 mois.','https://www.europe1.fr/politique/budget-2027-marine-le-pen-promet-140-milliards-deuros-nets-deconomies-dici-2032-pour-eviter-a-la-france-le-defaut-de-paiement-1126400','6 oct. 2026']],
+   soc:[['Permis de conduire gratuit pour les jeunes sans casier judiciaire.',LC+'permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel','15 nov. 2026'],['Climatiser les hôpitaux et les EHPAD.',LC+'permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel','15 nov. 2026']],
+   ret:[['Abroger la réforme de 2023 au 1er janvier 2028.',PS+'presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen','17 nov. 2026'],['40 années de cotisation pour ceux qui ont commencé avant 20 ans.',PS+'presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen','17 nov. 2026'],['Pension réduite de 5 % par trimestre manquant, dans la limite de 50 %.',PS+'presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen','17 nov. 2026']],
+   ene:[['Autoriser de nouveau la recherche d\'hydrocarbures en France, en abrogeant la loi Hulot.','https://www.europe1.fr/politique/congres-du-rn-a-orleans-ce-quil-faut-retenir-du-premier-discours-de-campagne-de-marine-le-pen-1181118','25 oct. 2026'],['3,4 milliards d\'euros d\'économies sur les opérateurs de l\'État, dont des agences environnementales.','https://vert.eco/chaleurs-actuelles/marine-le-pen-presente-le-contre-budget-du-rn-pour-2027-une-attaque-contre-les-renouvelables-et-les-agences-environnementales/','7 oct. 2026']],
+   sec:[['Une « tolérance zéro » dans l\'espace public.','https://www.europe1.fr/politique/congres-du-rn-a-orleans-ce-quil-faut-retenir-du-premier-discours-de-campagne-de-marine-le-pen-1181118','25 oct. 2026'],['Plus de policiers sur le terrain et des peines plus fermes.',LC+'permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel','15 nov. 2026']],
+   eur:[['Préférence européenne dans les achats publics.',TE+'programmes-de-la-presidentielle-2027-l-europe-des-nations-de-marine-le-pen/','17 déc. 2026'],['Renforcer les frontières extérieures de l\'Union européenne.',TE+'programmes-de-la-presidentielle-2027-l-europe-des-nations-de-marine-le-pen/','17 déc. 2026']],
+   edu:[['Climatiser toutes les écoles.',LC+'permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel','15 nov. 2026']]}},
+ 'Lisnard':{l:[['Le programme de son parti','https://www.unenouvelleenergie.fr/notre-programme/'],['Son site de campagne','https://www.lisnard2027.fr/']],
+  e:'Son site de campagne renvoie pour l\'instant au programme de son parti.',
+  m:{
+   eco:[['Un contrat de travail unique pour les nouveaux emplois, à la place du CDI et du CDD.','https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/'],['Supprimer plusieurs contributions des entreprises, dont la C3S et la CVAE.','https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/'],['Une règle qui limite les déficits publics.','https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/']],
+   soc:[['Mieux rembourser les soins dans les zones qui manquent de médecins.','https://www.unenouvelleenergie.fr/notre-programme/sante/'],['Déplafonner le quotient familial.','https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/']],
+   ret:[['Une retraite de base pour tous dès 65 ans, complétée par la capitalisation.','https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/']],
+   ene:[['Soumettre les projets d\'énergies renouvelables aux règles ordinaires.','https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/'],['Faire de la France le leader « bas carbone » du G20.','https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/']],
+   imm:[['Porter la durée maximale de rétention administrative à 24 mois.','https://www.unenouvelleenergie.fr/notre-programme/immigration/']],
+   sec:[['50 % des forces de sécurité présentes sur le terrain, contre 37 % aujourd\'hui selon le programme.','https://www.unenouvelleenergie.fr/notre-programme/securite/'],['Supprimer les réductions de peine automatiques.','https://www.unenouvelleenergie.fr/notre-programme/securite/'],['Permettre aux communes volontaires d\'armer leur police municipale.','https://www.unenouvelleenergie.fr/notre-programme/securite/']],
+   eur:[['Négocier un « traité de démocratisation de l\'Europe ».','https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/'],['Renforcer la coopération entre les États européens volontaires.','https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/']],
+   edu:[['Abroger la carte scolaire.','https://www.unenouvelleenergie.fr/notre-programme/education/'],['Un certificat de fin de primaire obligatoire pour entrer au collège.','https://www.unenouvelleenergie.fr/notre-programme/education/'],['Augmenter de 20 % en cinq ans la rémunération des enseignants.','https://www.unenouvelleenergie.fr/notre-programme/education/']]}},
+ 'Mélenchon':{l:[['Son programme','https://melenchon2027.fr/programme/livre/introduction/'],['Dossier de presse (PDF)','https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE_0611_PROGRAMME_ST.pdf']],
+  m:{
+   eco:[['Taxe Zucman sur les patrimoines d\'au moins 100 millions d\'euros.',TL,'9 nov. 2026'],['Dans une entreprise, le plus haut salaire limité à 20 fois le plus bas.',LM,'6 nov. 2026'],['Bloquer les prix des produits de première nécessité.',PS+'presidentielle-2027-avec-la-nouvelle-france-jean-luc-melenchon-fait-de-lecologie-la-cle-de-voute-de-son-programme','6 nov. 2026']],
+   soc:[['Rembourser les séances de psychothérapie des moins de 26 ans.',LM,'6 nov. 2026'],['Jusqu\'à trois jours d\'arrêt maladie sans passer par un médecin.',TL,'9 nov. 2026'],['Augmenter les APL de 10 %.',LM,'6 nov. 2026']],
+   ret:[['Revenir d\'abord à 62 ans, avant les 60 ans.',PS+'presidentielle-2027-avec-la-nouvelle-france-jean-luc-melenchon-fait-de-lecologie-la-cle-de-voute-de-son-programme','6 nov. 2026'],['Supprimer les avantages fiscaux de la retraite par capitalisation.',LM,'6 nov. 2026']],
+   ene:[['Baisser de 65 % les émissions de gaz à effet de serre d\'ici 2033.',LM,'6 nov. 2026'],['Interdire les vols de nuit entre 23 h et 6 h.',LM,'6 nov. 2026'],['Service écologique obligatoire pour les jeunes, payé au SMIC.',LM,'6 nov. 2026']],
+   imm:[['Abroger les lois les plus récentes sur l\'asile et l\'immigration.',TL,'9 nov. 2026']],
+   sec:[['Remettre un récépissé à chaque contrôle d\'identité.',TL,'9 nov. 2026'],['Formation obligatoire des policiers à la lutte contre les discriminations.',LM,'6 nov. 2026']],
+   eur:[['Permettre à la Banque centrale européenne d\'acheter directement de la dette publique.',LM,'6 nov. 2026'],['Refuser de consacrer 5 % du PIB à la défense, comme le demandent les États-Unis.',LM,'6 nov. 2026']],
+   edu:[['19 élèves par classe en moyenne à la fin du quinquennat, avec 160 000 enseignants recrutés.',PS+'presidentielle-2027-que-proposent-les-candidats-pour-lecole','31 août 2026'],['Rendre la cantine gratuite, avec des produits biologiques et paysans.',PS+'presidentielle-2027-que-proposent-les-candidats-pour-lecole','31 août 2026'],['Mieux financer les repas à 1 € et construire des logements sociaux pour les étudiants.',LM,'6 nov. 2026']]}},
+ 'Philippe':{l:[['Son programme','https://www.edouardphilippe.fr/programme']],
+  m:{
+   eco:[['Heures au-delà de 35 heures sans impôt ni cotisations salariales.','https://www.edouardphilippe.fr/programme/travail'],['Limiter à 12 mois l\'indemnisation du chômage des moins de 50 ans.','https://www.edouardphilippe.fr/programme/travail'],['Trois jours de carence pour tous, dans le privé comme dans le public.','https://www.edouardphilippe.fr/programme/travail']],
+   soc:[['Un bilan de santé mentale à l\'école pour chaque enfant, à 6 et 12 ans.','https://www.edouardphilippe.fr/programme/sante'],['Remettre l\'Assurance maladie à l\'équilibre sans nouvel impôt.','https://www.edouardphilippe.fr/programme/sante'],['Vaccin contre la grippe obligatoire pour les soignants et les résidents d\'EHPAD.','https://www.edouardphilippe.fr/programme/sante']],
+   ret:[['Départ avant 65 ans maintenu pour un Français sur trois, par exemple à 62 ans en cas d\'invalidité.','https://www.edouardphilippe.fr/programme/retraites'],['500 € versés par l\'État sur un plan d\'épargne retraite dès le premier emploi.','https://www.edouardphilippe.fr/programme/retraites']],
+   ene:[['Porter le fret ferroviaire à 20 % à la fin du quinquennat, contre moins de 10 % aujourd\'hui.','https://www.edouardphilippe.fr/programme/energie'],['Grand plan pour la géothermie et le biométhane.','https://www.edouardphilippe.fr/programme/energie']],
+   imm:[['Dénoncer l\'accord franco-algérien de 1968.','https://www.edouardphilippe.fr/programme/immigration'],['Suspendre le droit du sol à Mayotte.','https://www.edouardphilippe.fr/programme/immigration']],
+   sec:[['Un « état d\'urgence narco » dans les zones les plus touchées par le trafic de drogue.','https://www.edouardphilippe.fr/programme/securite'],['Suspendre automatiquement le RSA des délinquants condamnés.','https://www.edouardphilippe.fr/programme/securite'],['Rétablir les peines planchers et supprimer le juge d\'application des peines.','https://www.edouardphilippe.fr/programme/justice']],
+   eur:[['Au moins 1 % de la richesse de chaque pays de l\'Union européenne consacré à des équipements militaires fabriqués en Europe.','https://www.edouardphilippe.fr/programme/defense'],['Une loi pour avoir plus de soldats, de munitions et de drones.','https://www.edouardphilippe.fr/programme/defense']],
+   edu:[['Augmenter de 20 % en moyenne le salaire des enseignants.','https://www.edouardphilippe.fr/programme/ecole'],['Un soutien scolaire ouvert à tous les élèves.','https://www.edouardphilippe.fr/programme/ecole'],['Interdire strictement le téléphone portable à l\'école, au collège et au lycée.','https://www.edouardphilippe.fr/programme/ecole']]}},
+ 'Retailleau':{l:[['Son projet','https://www.avecretailleau.fr/projet']],
+  e:'Son site annonce encore « à venir » les volets santé, sécurité, justice et écologie.',
+  m:{
+   eco:[['Réduire le déficit de 146 milliards d\'euros.','https://www.avecretailleau.fr/projet/theme/comptes-publics'],['56 milliards d\'euros d\'économies en revoyant le fonctionnement de l\'État et en supprimant des agences.','https://www.avecretailleau.fr/projet/theme/comptes-publics'],['Rendre 500 € par an à tous les salariés.','https://www.avecretailleau.fr/projet/theme/travail']],
+   ret:[['Supprimer l\'âge de 67 ans, aujourd\'hui nécessaire pour une retraite sans décote quand il manque des trimestres.','https://www.avecretailleau.fr/projet/theme/retraites'],['Traiter la pénibilité métier par métier.','https://www.avecretailleau.fr/projet/theme/retraites']],
+   ene:[['Stabiliser le prix de l\'électricité.','https://www.avecretailleau.fr/projet/theme/electricite']],
+   imm:[['Faire payer aux étrangers le coût de leur venue.','https://www.avecretailleau.fr/projet/theme/immigration'],['Interdire les régularisations automatiques.','https://www.avecretailleau.fr/projet/theme/immigration'],['Prestations sociales après cinq ans de séjour et de travail.','https://www.avecretailleau.fr/projet/theme/institutions']],
+   sec:[['Inscrire le droit à la sécurité dans la Constitution.','https://www.avecretailleau.fr/projet/theme/institutions']],
+   eur:[['Écarter le droit européen quand il dépasse ses compétences.','https://www.avecretailleau.fr/projet/theme/institutions']],
+   edu:[['Créer mille écoles autonomes dans l\'école publique.','https://www.avecretailleau.fr/projet/theme/education'],['Créer des internats disciplinaires.','https://www.avecretailleau.fr/projet/theme/education'],['Mieux payer les professeurs. Pas de chiffre sur la page lue.','https://www.avecretailleau.fr/projet/theme/education']]}},
+ 'Riner':{l:[['Son site de campagne','https://www.riner2027.fr/']],
+  e:'Son site présente des engagements, sans chiffres ni calendrier. Un programme détaillé est annoncé pour plus tard.',
+  m:{
+   eco:[['Stabiliser puis réduire la dette.','https://www.riner2027.fr/'],['Emprunter surtout auprès des Français.','https://www.riner2027.fr/']],
+   soc:[['Assouplir les 35 heures sans les remettre en question.',LC+'retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935','10 nov. 2026'],['Mieux accompagner les personnes handicapées. Pas de mesure précise.','https://www.riner2027.fr/']],
+   ene:[['Faire de la transition écologique une chance pour l\'industrie et l\'emploi. Pas de mesure précise.','https://www.riner2027.fr/']],
+   eur:[['Investir dans la défense et la cybersécurité. Pas de montant.','https://www.riner2027.fr/']],
+   edu:[['Réinvestir dans l\'enseignement et valoriser les professeurs. Pas de montant.','https://www.riner2027.fr/'],['Accès au sport et à la culture pour tous, dans tous les territoires.','https://www.riner2027.fr/']]}},
+ 'Roussel':{l:[['Ses propositions',FR]],
+  m:{
+   eco:[['Plafonner le litre de gazole et de sans-plomb à 1,60 €.',FR],['Un fonds public de 500 milliards d\'euros sur cinq ans pour doubler la production industrielle.',FR]],
+   soc:[['Remettre 1 million de logements vides sur le marché.',FR],['Obliger les entreprises à payer les femmes autant que les hommes en un an.',FR]],
+   ret:[['Financer les retraites par une contribution des revenus financiers des entreprises et la fin des exonérations de cotisations.',FR]],
+   ene:[['Baisser de 30 % les prix du gaz et de l\'électricité, en sortant du marché de l\'énergie et en réduisant la TVA.',FR],['Produire en France un million de véhicules électriques à moins de 100 € par mois.',FR]],
+   edu:[['Recruter 90 000 enseignants pour réduire le nombre d\'élèves par classe.',FR],['Ouvrir 300 000 places dans l\'enseignement supérieur public.',FR],['Supprimer Parcoursup et MonMaster.',FR]]}},
+ 'Villepin (de)':{l:[['Son programme',LFH],['Questions fréquentes','https://lafrancehumaniste.fr/questions-frequentes.html']],
+  m:{
+   eco:[['Supprimer les impôts de production.',LFH+'chapitre-23.html']],
+   soc:[['Objectif de zéro accident du travail mortel en 2032.',LFH+'chapitre-16.html']],
+   ret:[['Un étage de capitalisation publique, à hauteur de 15 milliards d\'euros par an.',LFH+'chapitre-16.html']],
+   ene:[['Placer 15 % du territoire sous protection forte, contre 5,9 % aujourd\'hui selon le programme.',LFH+'chapitre-22.html'],['Réduire de moitié l\'usage des pesticides d\'ici 2030.',LFH+'chapitre-22.html'],['Donner aux industriels l\'accès au prix de production de l\'électricité française, pour 95 % de leur facture.',LFH+'chapitre-23.html']],
+   imm:[['Conclure des traités avec les pays d\'origine pour qu\'ils reprennent davantage les personnes expulsées.',LFH+'chapitre-6.html'],['Spécialiser la moitié des centres de rétention.',LFH+'chapitre-6.html']],
+   sec:[['3 milliards d\'euros par an jusqu\'en 2032 contre les violences faites aux femmes et aux enfants.',LFH+'chapitre-7.html'],['5 000 places de plus dans les EPIDE, des centres d\'insertion pour les jeunes.',LFH+'chapitre-7.html']],
+   eur:[['Viser 3,5 % du PIB pour la défense dans la loi 2031-2036.',LFH+'chapitre-6.html'],['Passer de 1 600 à 5 000 places en service militaire volontaire.',LFH+'chapitre-6.html'],['Étendre la taxe carbone aux frontières de l\'Europe.',LFH+'chapitre-10.html']],
+   edu:[['Augmenter d\'environ 20 % la dépense par élève en dix ans.',LFH+'chapitre-20.html'],['Revaloriser d\'au moins 10 % les métiers de l\'enseignement.',LFH+'chapitre-20.html'],['100 heures de pratique artistique par an pour les élèves.',LFH+'chapitre-20.html']]}},
+ 'Zemmour':{l:[['Ses priorités',EZ]],
+  m:{
+   eco:[['140 milliards d\'euros de baisses d\'impôts et 140 milliards pour supprimer le déficit.',E1Z,'26 nov. 2026'],['Supprimer l\'impôt sur la fortune immobilière.',EZ]],
+   soc:[['Réduire l\'indemnisation du chômage de 18 mois à un an.',E1Z,'26 nov. 2026']],
+   ret:[['Passer peu à peu à la capitalisation pour les personnes nées après 1980. Pas de changement de système pour les autres.',E1Z,'26 nov. 2026']],
+   ene:[['Baisser les taxes sur l\'électricité.','https://www.ericzemmour.fr/simulateur']],
+   imm:[['Faire partir environ deux millions de personnes en cinq ans.',E1Z,'26 nov. 2026']],
+   sec:[['Présomption de légitime défense pour les policiers.',E1Z,'26 nov. 2026'],['Fin des aménagements de peine et loi « anti-casseurs ».',EZ]],
+   eur:[['Supprimer massivement des règles européennes.','https://www.europe1.fr/politique/presidentielle-2027-eric-zemmour-appelle-a-un-vote-du-sursaut-lors-de-son-discours-de-rentree-1075178','13 sept. 2026']],
+   edu:[['Fin du collège unique et examens exigeants à chaque cycle.',EZ],['Sélection à l\'entrée de la sixième et de la troisième.',E1Z,'26 nov. 2026'],['Des classes de niveau.',E1Z,'26 nov. 2026']]}}
 };
 let elFrom='ob',elTh='eco';
 const lnk=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`;
+// Nom affiché d'une source de EP, d'après son site. Tout autre site est celui du candidat ou de son parti.
+const SRC={'lcp.fr':'LCP','publicsenat.fr':'Public Sénat','europe1.fr':'Europe 1','touteleurope.eu':'Toute l\'Europe','vert.eco':'Vert','thelocal.fr':'The Local, en anglais'};
+const srcN=x=>{const h=new URL(x[1]).hostname.replace(/^www\./,'');return (SRC[h]||h)+(x[2]?', '+x[2]:'');};
+const meas=l=>`<ul class="elm">${l.map(x=>`<li>${esc(x[0])} <a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(srcN(x))} ↗</a></li>`).join('')}</ul>`;
+const offL=n=>EP[n].l.map(x=>`<a class="eloff" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`).join('');
+// Fiche d'un candidat : liens officiels, puis tous les thèmes
+let fcB=null;
+function openFc(n){
+  const c=EL.c.find(x=>x[0]===n),e=EP[n],$=i=>document.getElementById(i);fcB=n;
+  $('fcT').textContent=candN(n);$('fcS').textContent=c[2];
+  $('fcL').innerHTML=offL(n)+(e.e?`<p class="elp" style="margin-top:12px">${esc(e.e)}</p>`:'')+(c[4]?`<p class="elp" style="margin-top:12px">À savoir : ${esc(c[4])} ${lnk(c[5],'LCP')}</p>`:'');
+  $('fcB').innerHTML=Object.entries({...EL.th,edu:'École'}).map(([k,t])=>{const p=c[3][k],m=e.m[k]||[];
+    return `<div class="elc"><h3>${esc(t)}</h3>`+(p?`<p>${esc(p[0])}</p><a class="elsrc" href="${esc(p[2])}" target="_blank" rel="noopener">${esc(p[1])} ↗</a>`:'')+(m.length?meas(m):'')+(p||m.length?'':'<p class="nt">Pas de proposition trouvée dans une source fiable à ce jour.</p>')+'</div>';}).join('');
+  S('el');V('fc');
+}
+function closeFc(){S('fc');V('el');const b=document.querySelector(`#elCands [data-n="${fcB}"]`);if(b)setTimeout(()=>{b.scrollIntoView({block:'center'});b.focus({preventScroll:true});},60);}   // après la position remise par le navigateur
 function elCands(){
   document.getElementById('elThs').innerHTML=Object.keys(EL.th).map(k=>`<button class="chip${k===elTh?' on':''}" aria-pressed="${k===elTh}" onclick="elTh='${k}';elCands()">${esc(EL.th[k])}</button>`).join('');
-  document.getElementById('elCands').innerHTML=EL.c.map(c=>{const p=c[3][elTh];
+  document.getElementById('elCands').innerHTML=EL.c.map(c=>{const p=c[3][elTh],m=EP[c[0]].m[elTh]||[];
     return `<div class="elc"><h3>${esc(c[1])} ${esc(c[0]==='Villepin (de)'?'de Villepin':c[0])}</h3><div class="pt">${esc(c[2])}</div>`+
       (p?`<p>${esc(p[0])}</p><a class="elsrc" href="${esc(p[2])}" target="_blank" rel="noopener">${esc(p[1])} ↗</a>`:'<p class="nt">Pas de proposition confirmée par une source fiable à ce jour.</p>')+
-      (c[4]?`<p class="nt">À savoir : ${esc(c[4])} ${lnk(c[5],'LCP')}</p>`:'')+'</div>';}).join('');
+      (m.length?`<details class="elx"><summary>${m.length} autre${m.length>1?'s':''} mesure${m.length>1?'s':''}</summary>${meas(m)}</details>`:'')+
+      (c[4]?`<p class="nt">À savoir : ${esc(c[4])} ${lnk(c[5],'LCP')}</p>`:'')+`<div class="elb"><button class="elf" data-n="${esc(c[0])}" onclick="openFc(this.dataset.n)">Toutes ses mesures</button>${offL(c[0])}</div></div>`;}).join('');
 }
 function openEl(from){
   elFrom=from;S(from);
@@ -1819,8 +1976,8 @@ function openEl(from){
   document.getElementById('elDates').innerHTML=EL.dates.map(row).join('');
   document.getElementById('elAut2').innerHTML=EL.autres2.map(row).join('');
   document.getElementById('elCrit').textContent=`Choisis un thème pour comparer. Ordre alphabétique. Ces ${EL.c.length} candidats sont ceux testés dans un même sondage national en décembre 2026 (source en bas de page). Ce critère ne dit rien de la qualité des autres candidatures.`;
-  document.getElementById('elAutres').innerHTML=EL.o.map(x=>`<li>${esc(x[0])} <span>· ${esc(x[1])}</span></li>`).join('')+'<li>Xavier Bertrand <span>· Nous France. A dit vouloir être candidat, annonce officielle attendue.</span></li>';
-  document.getElementById('elMeth').innerHTML=`Un court résumé par candidat et par thème, avec sa source. Il ne remplace pas la lecture du programme, qui peut changer. PoliMatch ne soutient aucun candidat, et <strong>tes réponses au quiz ne servent pas à en recommander un</strong> : elles comparent des votes de députés, pas des programmes. Après le quiz, on t'indique seulement quel candidat est soutenu par les partis proches de tes réponses. Le test sans les noms compte les propositions que tu as gardées, toutes au même poids.<br><br>Dates : ${lnk('https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1','Élysée')}, ${lnk('https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=fr','Service-public')}, ${lnk('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/','Toute l\'Europe')}.<br>Parrainages : ${lnk('https://blog.landot-avocats.net/2026/12/23/parrainages-2027-la-chasse-aux-500-signatures-sera-bientot-ouverte-avec-un-nouveau-mode-demploi-mise-a-jour-des-nouvelles-dates-de-la-presidentielle/','cabinet Landot, avec les textes de loi')}.<br>Candidats : ${lnk(LC+'presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932','LCP')}, ${lnk(PS+'election-presidentielle-2027-qui-sont-les-candidats-declares-ou-presque','Public Sénat')}, ${lnk('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/','Toute l\'Europe')}, ${lnk('https://repere2027.fr/candidats/','Repère 2027')}. Les médias ne comptent pas tous le même nombre de candidats.<br>Choix des 13 candidats : ${lnk('https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf','notice déposée à la Commission des sondages')}.<br>Propositions : uniquement les sites et documents des candidats ou de leur parti, et des médias identifiés. Propositions relues les 27 et 28 décembre 2026, liste des candidats le 31 décembre.`;
+  document.getElementById('elAutres').innerHTML=EL.o.map(x=>`<li>${esc(x[0])} <span>· ${esc(x[1])}</span>${x[2]?'<br>'+lnk(x[2],'Son site'):''}</li>`).join('')+'<li>Xavier Bertrand <span>· Nous France. A dit vouloir être candidat, annonce officielle attendue.</span><br>'+lnk('https://www.nousfrance.fr','Son site')+'</li>';
+  document.getElementById('elMeth').innerHTML=`Un court résumé par candidat et par thème, avec sa source. Il ne remplace pas la lecture du programme, qui peut changer. PoliMatch ne soutient aucun candidat, et <strong>tes réponses au quiz ne servent pas à en recommander un</strong> : elles comparent des votes de députés, pas des programmes. Après le quiz, on t'indique seulement quel candidat est soutenu par les partis proches de tes réponses. Le test sans les noms compte les propositions que tu as gardées, toutes au même poids.<br><br>Dates : ${lnk('https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1','Élysée')}, ${lnk('https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=fr','Service-public')}, ${lnk('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/','Toute l\'Europe')}.<br>Parrainages : ${lnk('https://blog.landot-avocats.net/2026/12/23/parrainages-2027-la-chasse-aux-500-signatures-sera-bientot-ouverte-avec-un-nouveau-mode-demploi-mise-a-jour-des-nouvelles-dates-de-la-presidentielle/','cabinet Landot, avec les textes de loi')}.<br>Candidats : ${lnk(LC+'presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932','LCP')}, ${lnk(PS+'election-presidentielle-2027-qui-sont-les-candidats-declares-ou-presque','Public Sénat')}, ${lnk('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/','Toute l\'Europe')}, ${lnk('https://repere2027.fr/candidats/','Repère 2027')}. Les médias ne comptent pas tous le même nombre de candidats.<br>Choix des 13 candidats : ${lnk('https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf','notice déposée à la Commission des sondages')}.<br>Propositions : uniquement les sites et documents des candidats ou de leur parti, et des médias identifiés. Propositions relues les 27 et 28 décembre 2026 et le 1er janvier 2027, liste des candidats le 31 décembre. Les mesures ajoutées dans chaque fiche sont une sélection, trois au plus par thème.`;
   elCands();V('el');
 }
 function closeEl(){S('el');V(elFrom);}
